@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.1",
+  "run_id": "HYP_RunB",
+  "requirement_id": "HYP",
+  "phase": "selftest",
+  "annotator": "selftest",
+  "source_file": "Hypothetical run B in the IEEE draft (Methodology, Hypothetical Worked Example)",
+  "eligibility": {"eligible": true, "reason": null, "stage1": "complete", "stage2": "complete"},
+  "reference_coverage": [
+    {"obligation": "HYP-P1", "coverage": "full", "covered_by": ["G1"], "gap": "", "evidence": "G1"},
+    {"obligation": "HYP-P2", "coverage": "full", "covered_by": ["G2"], "gap": "", "evidence": "G2"},
+    {"obligation": "HYP-P3", "coverage": "full", "covered_by": ["G3"], "gap": "", "evidence": "G3"}
+  ],
+  "generated_partitions": [
+    {"id": "G1", "duplicate_of": null, "assessment": "correct", "evidence": "x < 1 -> LOW", "rationale": ""},
+    {"id": "G2", "duplicate_of": null, "assessment": "correct", "evidence": "1 <= x <= 10 -> OK", "rationale": ""},
+    {"id": "G3", "duplicate_of": null, "assessment": "correct", "evidence": "x > 10 -> HIGH", "rationale": ""}
+  ],
+  "tests": [
+    {"id": "T1", "duplicate_of": null, "linked_partition": "G1", "input": "x = 0", "expected": "LOW", "oracle_result": "LOW",
+     "input_assessment": "valid", "expected_assessment": "correct", "covers_obligations": ["HYP-P1"], "evidence": "", "rationale": ""},
+    {"id": "T2", "duplicate_of": null, "linked_partition": "G2", "input": "x = 5", "expected": "OK", "oracle_result": "OK",
+     "input_assessment": "valid", "expected_assessment": "correct", "covers_obligations": ["HYP-P2"], "evidence": "", "rationale": ""},
+    {"id": "T3", "duplicate_of": null, "linked_partition": "G3", "input": "x = 11", "expected": "OK", "oracle_result": "HIGH",
+     "input_assessment": "valid", "expected_assessment": "incorrect", "covers_obligations": ["HYP-P3"],
+     "evidence": "", "rationale": "oracle gives HIGH for x = 11"}
+  ],
+  "notes": "Only c(B,5) = 1 is nonzero."
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "run_id": "HYP_RunA",
+  "requirement_id": "HYP",
+  "phase": "selftest",
+  "annotator": "selftest",
+  "source_file": "Hypothetical run A in the IEEE draft (Methodology, Hypothetical Worked Example)",
+  "eligibility": {"eligible": true, "reason": null, "stage1": "complete", "stage2": "complete"},
+  "reference_coverage": [
+    {"obligation": "HYP-P1", "coverage": "full", "covered_by": ["G1"], "gap": "", "evidence": "G1: x < 1 returns LOW"},
+    {"obligation": "HYP-P2", "coverage": "full", "covered_by": ["G2"], "gap": "", "evidence": "G2: 1 <= x <= 10 returns OK"},
+    {"obligation": "HYP-P3", "coverage": "absent", "covered_by": [], "gap": "x > 10 (HIGH) not identified", "evidence": "No Stage 1 region claims x > 10"}
+  ],
+  "generated_partitions": [
+    {"id": "G1", "duplicate_of": null, "assessment": "correct", "evidence": "x < 1 -> LOW", "rationale": ""},
+    {"id": "G2", "duplicate_of": null, "assessment": "correct", "evidence": "1 <= x <= 10 -> OK", "rationale": ""},
+    {"id": "G4", "duplicate_of": null, "assessment": "incorrect", "evidence": "x = 5 -> HIGH", "rationale": "x = 5 returns OK under the specification"}
+  ],
+  "tests": [
+    {"id": "T1", "duplicate_of": null, "linked_partition": "G2", "input": "x = 0", "expected": "OK", "oracle_result": "LOW",
+     "input_assessment": "invalid", "expected_assessment": "incorrect", "covers_obligations": ["HYP-P1"],
+     "evidence": "T1 claims G2", "rationale": "x = 0 is outside the claimed G2; oracle gives LOW, not OK"},
+    {"id": "T2", "duplicate_of": null, "linked_partition": "G2", "input": "x = 2", "expected": "LOW", "oracle_result": "OK",
+     "input_assessment": "valid", "expected_assessment": "incorrect", "covers_obligations": ["HYP-P2"],
+     "evidence": "T2 claims G2", "rationale": "oracle gives OK for x = 2"}
+  ],
+  "notes": "E3 for G1 (no linked test). P3 receives E1 only, not E3."
+}
