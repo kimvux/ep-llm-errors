@@ -1,2 +1,10 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Normalize text files to LF in the repository and in every checkout,
+# so file hashes of the frozen ground truth are the same on every machine.
+* text=auto eol=lf
+*.docx binary
+*.pdf binary
+*.png binary
+
+# Raw run outputs and the run log keep their original bytes (MANIFEST records their SHA-256).
+Dataset/Result/** -text
+Dataset/run_log.csv -text
