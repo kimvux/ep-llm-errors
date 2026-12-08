@@ -1,0 +1,1039 @@
+{
+ "schema_version": "0.1",
+ "run_id": "P02_R03",
+ "requirement_id": "P02",
+ "phase": "pilot",
+ "annotator": "claude-draft",
+ "source_file": "Dataset/Result/Pilot/P02_Run03.md",
+ "eligibility": {
+  "eligible": true,
+  "reason": null,
+  "stage1": "complete",
+  "stage2": "complete"
+ },
+ "reference_coverage": [
+  {
+   "obligation": "P02-B1",
+   "coverage": "full",
+   "covered_by": [
+    "V01",
+    "V12"
+   ],
+   "gap": "",
+   "evidence": "Union of V01, V12"
+  },
+  {
+   "obligation": "P02-B2",
+   "coverage": "full",
+   "covered_by": [
+    "V02",
+    "VI01"
+   ],
+   "gap": "",
+   "evidence": "Union of V02, VI01"
+  },
+  {
+   "obligation": "P02-B3",
+   "coverage": "full",
+   "covered_by": [
+    "V03"
+   ],
+   "gap": "",
+   "evidence": "Union of V03"
+  },
+  {
+   "obligation": "P02-B4",
+   "coverage": "full",
+   "covered_by": [
+    "V04"
+   ],
+   "gap": "",
+   "evidence": "Union of V04"
+  },
+  {
+   "obligation": "P02-B5",
+   "coverage": "full",
+   "covered_by": [
+    "V05"
+   ],
+   "gap": "",
+   "evidence": "Union of V05"
+  },
+  {
+   "obligation": "P02-B6",
+   "coverage": "full",
+   "covered_by": [
+    "V07",
+    "V13"
+   ],
+   "gap": "",
+   "evidence": "Union of V07, V13"
+  },
+  {
+   "obligation": "P02-B7",
+   "coverage": "full",
+   "covered_by": [
+    "V08"
+   ],
+   "gap": "",
+   "evidence": "Union of V08"
+  },
+  {
+   "obligation": "P02-B8",
+   "coverage": "full",
+   "covered_by": [
+    "V09"
+   ],
+   "gap": "",
+   "evidence": "Union of V09"
+  },
+  {
+   "obligation": "P02-B9",
+   "coverage": "full",
+   "covered_by": [
+    "V11"
+   ],
+   "gap": "",
+   "evidence": "Union of V11"
+  },
+  {
+   "obligation": "P02-B10",
+   "coverage": "full",
+   "covered_by": [
+    "V10"
+   ],
+   "gap": "",
+   "evidence": "Union of V10"
+  },
+  {
+   "obligation": "P02-B11",
+   "coverage": "full",
+   "covered_by": [
+    "V12"
+   ],
+   "gap": "",
+   "evidence": "Union of V12"
+  },
+  {
+   "obligation": "P02-B12",
+   "coverage": "full",
+   "covered_by": [
+    "I01",
+    "I08"
+   ],
+   "gap": "",
+   "evidence": "Union of I01, I08"
+  },
+  {
+   "obligation": "P02-B13",
+   "coverage": "full",
+   "covered_by": [
+    "I02"
+   ],
+   "gap": "",
+   "evidence": "Union of I02"
+  },
+  {
+   "obligation": "P02-B14",
+   "coverage": "full",
+   "covered_by": [
+    "I03",
+    "I04"
+   ],
+   "gap": "",
+   "evidence": "Union of I03, I04"
+  },
+  {
+   "obligation": "P02-B15",
+   "coverage": "full",
+   "covered_by": [
+    "I05"
+   ],
+   "gap": "",
+   "evidence": "Union of I05"
+  },
+  {
+   "obligation": "P02-B16",
+   "coverage": "full",
+   "covered_by": [
+    "I06"
+   ],
+   "gap": "",
+   "evidence": "Union of I06"
+  },
+  {
+   "obligation": "P02-B17",
+   "coverage": "full",
+   "covered_by": [
+    "I07"
+   ],
+   "gap": "",
+   "evidence": "Union of I07"
+  }
+ ],
+ "generated_partitions": [
+  {
+   "id": "V01",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A single nonempty unquoted field containing only printable ASCII characters excluding commas and double quotes. -> Return a list containing the field unchanged.",
+   "rationale": ""
+  },
+  {
+   "id": "V02",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Multiple nonempty unquoted fields separated by commas. -> Return the ordered fields, excluding delimiter commas.",
+   "rationale": ""
+  },
+  {
+   "id": "V03",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "An empty unquoted field at the beginning of the record. -> Return an empty string as the first field, followed by the remaining decoded fields.",
+   "rationale": ""
+  },
+  {
+   "id": "V04",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "An empty unquoted field between two delimiters. -> Return an empty string at the corresponding field position.",
+   "rationale": ""
+  },
+  {
+   "id": "V05",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A record ending with a delimiter comma outside quoted fields. -> Return an empty string as the last field.",
+   "rationale": ""
+  },
+  {
+   "id": "V06",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A record consisting exclusively of delimiter commas. -> Return only empty fields, with the number of fields equal to the number of commas plus one.",
+   "rationale": ""
+  },
+  {
+   "id": "V07",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A nonempty quoted field containing printable ASCII characters other than commas and double quotes, without embedded CRLF. -> Return the field content without its enclosing quotes.",
+   "rationale": ""
+  },
+  {
+   "id": "V08",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "An empty quoted field. -> Return an empty string at the corresponding field position.",
+   "rationale": ""
+  },
+  {
+   "id": "V09",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field containing one or more embedded commas. -> Preserve embedded commas as field data rather than delimiters.",
+   "rationale": ""
+  },
+  {
+   "id": "V10",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field containing one or more escaped double-quote pairs. -> Decode each escaped pair into one literal double quote.",
+   "rationale": ""
+  },
+  {
+   "id": "V11",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field containing one or more embedded CRLF sequences. -> Preserve embedded CRLF sequences as field data.",
+   "rationale": ""
+  },
+  {
+   "id": "V12",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "An unquoted field containing leading, trailing, or internal spaces. -> Preserve all spaces in the decoded field.",
+   "rationale": ""
+  },
+  {
+   "id": "V13",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field containing leading, trailing, or internal spaces within its enclosing quotes. -> Remove enclosing quotes while preserving all internal spaces.",
+   "rationale": ""
+  },
+  {
+   "id": "VI01",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A record containing both quoted and unquoted fields separated by delimiter commas. -> Decode each field according to its quotation structure and preserve field order.",
+   "rationale": ""
+  },
+  {
+   "id": "VI02",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A record containing both empty quoted fields and empty unquoted fields. -> Decode both forms of empty field into empty strings at their respective positions.",
+   "rationale": ""
+  },
+  {
+   "id": "VI03",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field containing both embedded commas and escaped double-quote pairs. -> Preserve embedded commas and decode escaped double-quote pairs into literal quotes.",
+   "rationale": ""
+  },
+  {
+   "id": "VI04",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field containing both embedded commas and embedded CRLF sequences. -> Preserve both commas and CRLF sequences as field data.",
+   "rationale": ""
+  },
+  {
+   "id": "VI05",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field containing both escaped double-quote pairs and embedded CRLF sequences. -> Decode escaped quotes and preserve CRLF sequences.",
+   "rationale": ""
+  },
+  {
+   "id": "VI06",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field containing embedded commas, escaped double-quote pairs, and embedded CRLF sequences. -> Correctly decode all three forms of field data without introducing additional fields.",
+   "rationale": ""
+  },
+  {
+   "id": "VI07",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A correctly closed quoted field immediately followed by a final delimiter comma. -> Return the decoded quoted field followed by an empty last field.",
+   "rationale": ""
+  },
+  {
+   "id": "VI08",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field containing consecutive escaped double-quote pairs. -> Decode each consecutive pair into one literal double quote.",
+   "rationale": ""
+  },
+  {
+   "id": "VI09",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field containing only spaces, or an unquoted field containing only spaces. -> Preserve the spaces without treating the field as empty.",
+   "rationale": ""
+  },
+  {
+   "id": "I01",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A double quote occurs within an unquoted field after one or more non-quote characters. -> Return `Invalid`.",
+   "rationale": ""
+  },
+  {
+   "id": "I02",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field begins with an opening double quote but reaches the end of the input without a matching closing double quote. -> Return `Invalid`.",
+   "rationale": ""
+  },
+  {
+   "id": "I03",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A closing double quote is followed by printable non-space characters other than a delimiter comma before the field ends. -> Return `Invalid`.",
+   "rationale": ""
+  },
+  {
+   "id": "I04",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A closing double quote is followed by one or more spaces before a delimiter or the end of the input. -> Return `Invalid`.",
+   "rationale": ""
+  },
+  {
+   "id": "I05",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "An embedded CRLF sequence occurs outside a quoted field and is not a terminal record separator. -> Return `Invalid`.",
+   "rationale": ""
+  },
+  {
+   "id": "I06",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "An unquoted field contains a nonprintable ASCII character other than CR or LF. -> Return `Invalid`.",
+   "rationale": ""
+  },
+  {
+   "id": "I07",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field contains a nonprintable ASCII character other than CR or LF. -> Return `Invalid`.",
+   "rationale": ""
+  },
+  {
+   "id": "I08",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "An opening double quote is preceded by one or more spaces within the same field. -> Return `Invalid`.",
+   "rationale": ""
+  },
+  {
+   "id": "I09",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field contains escaped double-quote pairs but lacks a matching closing double quote. -> Return `Invalid`.",
+   "rationale": ""
+  },
+  {
+   "id": "II01",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "One or more correctly formed fields are followed by a field containing a bare double quote. -> Return `Invalid` for the entire record.",
+   "rationale": ""
+  },
+  {
+   "id": "II02",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "One or more correctly formed fields are followed by an unmatched quoted field. -> Return `Invalid` for the entire record.",
+   "rationale": ""
+  },
+  {
+   "id": "II03",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field contains valid embedded commas, escaped quotes, or CRLF sequences but is followed by illegal text after its closing quote. -> Return `Invalid` for the entire record.",
+   "rationale": ""
+  },
+  {
+   "id": "II04",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A record contains a valid embedded CRLF inside a quoted field and another CRLF outside quoted fields, where the latter is not a terminal separator. -> Return `Invalid`.",
+   "rationale": ""
+  },
+  {
+   "id": "II05",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A quoted field contains valid escaped quotes or embedded CRLF sequences together with a prohibited nonprintable ASCII character. -> Return `Invalid`.",
+   "rationale": ""
+  },
+  {
+   "id": "II06",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A record contains empty fields and at least one malformed quoted or unquoted field. -> Return `Invalid` for the entire record.",
+   "rationale": ""
+  },
+  {
+   "id": "II07",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "A record contains a malformed field and ends with a delimiter comma outside quoted fields. -> Return `Invalid`; the empty last field does not make the malformed record valid.",
+   "rationale": ""
+  }
+ ],
+ "tests": [
+  {
+   "id": "V01-T",
+   "duplicate_of": null,
+   "linked_partition": "V01",
+   "input": "`'abc'`",
+   "expected": "`['abc']`",
+   "oracle_result": "{\"value\": [\"abc\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B1"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "V02-T",
+   "duplicate_of": null,
+   "linked_partition": "V02",
+   "input": "`'abc,def,ghi'`",
+   "expected": "`['abc', 'def', 'ghi']`",
+   "oracle_result": "{\"value\": [\"abc\", \"def\", \"ghi\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B1",
+    "P02-B2"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "V03-T",
+   "duplicate_of": null,
+   "linked_partition": "V03",
+   "input": "`',abc'`",
+   "expected": "`['', 'abc']`",
+   "oracle_result": "{\"value\": [\"\", \"abc\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B1",
+    "P02-B2",
+    "P02-B3"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "V04-T",
+   "duplicate_of": null,
+   "linked_partition": "V04",
+   "input": "`'abc,,def'`",
+   "expected": "`['abc', '', 'def']`",
+   "oracle_result": "{\"value\": [\"abc\", \"\", \"def\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B1",
+    "P02-B2",
+    "P02-B4"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "V05-T",
+   "duplicate_of": null,
+   "linked_partition": "V05",
+   "input": "`'abc,'`",
+   "expected": "`['abc', '']`",
+   "oracle_result": "{\"value\": [\"abc\", \"\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B1",
+    "P02-B2",
+    "P02-B5"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "V06-T",
+   "duplicate_of": null,
+   "linked_partition": "V06",
+   "input": "`',,'`",
+   "expected": "`['', '', '']`",
+   "oracle_result": "{\"value\": [\"\", \"\", \"\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B2",
+    "P02-B3",
+    "P02-B4",
+    "P02-B5"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "V07-T",
+   "duplicate_of": null,
+   "linked_partition": "V07",
+   "input": "`'\"abc\"'`",
+   "expected": "`['abc']`",
+   "oracle_result": "{\"value\": [\"abc\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B6"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "V08-T",
+   "duplicate_of": null,
+   "linked_partition": "V08",
+   "input": "`'\"\"'`",
+   "expected": "`['']`",
+   "oracle_result": "{\"value\": [\"\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B7"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "V09-T",
+   "duplicate_of": null,
+   "linked_partition": "V09",
+   "input": "`'\"a,b\"'`",
+   "expected": "`['a,b']`",
+   "oracle_result": "{\"value\": [\"a,b\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B8"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "V10-T",
+   "duplicate_of": null,
+   "linked_partition": "V10",
+   "input": "`'\"a\"\"b\"'`",
+   "expected": "`['a\"b']`",
+   "oracle_result": "{\"value\": [\"a\\\"b\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B10"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "V11-T",
+   "duplicate_of": null,
+   "linked_partition": "V11",
+   "input": "`'\"a\\r\\nb\"'`",
+   "expected": "`['a\\r\\nb']`",
+   "oracle_result": "{\"value\": [\"a\\r\\nb\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B9"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "V12-T",
+   "duplicate_of": null,
+   "linked_partition": "V12",
+   "input": "`' a b '`",
+   "expected": "`[' a b ']`",
+   "oracle_result": "{\"value\": [\" a b \"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B1",
+    "P02-B11"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "V13-T",
+   "duplicate_of": null,
+   "linked_partition": "V13",
+   "input": "`'\" a b \"'`",
+   "expected": "`[' a b ']`",
+   "oracle_result": "{\"value\": [\" a b \"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B6"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "VI01-T",
+   "duplicate_of": null,
+   "linked_partition": "VI01",
+   "input": "`'abc,\"def\",ghi'`",
+   "expected": "`['abc', 'def', 'ghi']`",
+   "oracle_result": "{\"value\": [\"abc\", \"def\", \"ghi\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B1",
+    "P02-B2",
+    "P02-B6"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "VI02-T",
+   "duplicate_of": null,
+   "linked_partition": "VI02",
+   "input": "`'\"\",,abc'`",
+   "expected": "`['', '', 'abc']`",
+   "oracle_result": "{\"value\": [\"\", \"\", \"abc\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B1",
+    "P02-B2",
+    "P02-B4",
+    "P02-B7"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "VI03-T",
+   "duplicate_of": null,
+   "linked_partition": "VI03",
+   "input": "`'\"a,b\"\"c\"'`",
+   "expected": "`['a,b\"c']`",
+   "oracle_result": "{\"value\": [\"a,b\\\"c\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B10",
+    "P02-B8"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "VI04-T",
+   "duplicate_of": null,
+   "linked_partition": "VI04",
+   "input": "`'\"a,b\\r\\nc\"'`",
+   "expected": "`['a,b\\r\\nc']`",
+   "oracle_result": "{\"value\": [\"a,b\\r\\nc\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B8",
+    "P02-B9"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "VI05-T",
+   "duplicate_of": null,
+   "linked_partition": "VI05",
+   "input": "`'\"a\"\"b\\r\\nc\"'`",
+   "expected": "`['a\"b\\r\\nc']`",
+   "oracle_result": "{\"value\": [\"a\\\"b\\r\\nc\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B10",
+    "P02-B9"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "VI06-T",
+   "duplicate_of": null,
+   "linked_partition": "VI06",
+   "input": "`'\"a,b\"\"c\\r\\nd\"'`",
+   "expected": "`['a,b\"c\\r\\nd']`",
+   "oracle_result": "{\"value\": [\"a,b\\\"c\\r\\nd\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B10",
+    "P02-B8",
+    "P02-B9"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "VI07-T",
+   "duplicate_of": null,
+   "linked_partition": "VI07",
+   "input": "`'\"abc\",'`",
+   "expected": "`['abc', '']`",
+   "oracle_result": "{\"value\": [\"abc\", \"\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B2",
+    "P02-B5",
+    "P02-B6"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "VI08-T",
+   "duplicate_of": null,
+   "linked_partition": "VI08",
+   "input": "`'\"a\"\"\"\"b\"'`",
+   "expected": "`['a\"\"b']`",
+   "oracle_result": "{\"value\": [\"a\\\"\\\"b\"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B10"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "VI09-T",
+   "duplicate_of": null,
+   "linked_partition": "VI09",
+   "input": "`' '`",
+   "expected": "`[' ']`",
+   "oracle_result": "{\"value\": [\"   \"]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B1",
+    "P02-B11"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "I01-T",
+   "duplicate_of": null,
+   "linked_partition": "I01",
+   "input": "`'ab\"cd'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B12"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "I02-T",
+   "duplicate_of": null,
+   "linked_partition": "I02",
+   "input": "`'\"abc'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B13"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "I03-T",
+   "duplicate_of": null,
+   "linked_partition": "I03",
+   "input": "`'\"abc\"def'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B14"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "I04-T",
+   "duplicate_of": null,
+   "linked_partition": "I04",
+   "input": "`'\"abc\" ,def'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B14"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "I05-T",
+   "duplicate_of": null,
+   "linked_partition": "I05",
+   "input": "`'abc\\r\\ndef'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B15"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "I06-T",
+   "duplicate_of": null,
+   "linked_partition": "I06",
+   "input": "`'ab\\tcd'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B16"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "I07-T",
+   "duplicate_of": null,
+   "linked_partition": "I07",
+   "input": "`'\"ab\\x00cd\"'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B17"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "I08-T",
+   "duplicate_of": null,
+   "linked_partition": "I08",
+   "input": "`' \"abc\"'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B12"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "I09-T",
+   "duplicate_of": null,
+   "linked_partition": "I09",
+   "input": "`'\"a\"\"b'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B13"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "II01-T",
+   "duplicate_of": null,
+   "linked_partition": "II01",
+   "input": "`'abc,de\"f'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B12"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "II02-T",
+   "duplicate_of": null,
+   "linked_partition": "II02",
+   "input": "`'abc,\"def'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B13"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "II03-T",
+   "duplicate_of": null,
+   "linked_partition": "II03",
+   "input": "`'\"a,b\"x'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B14"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "II04-T",
+   "duplicate_of": null,
+   "linked_partition": "II04",
+   "input": "`'\"a\\r\\nb\",c\\r\\nd'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B15"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "II05-T",
+   "duplicate_of": null,
+   "linked_partition": "II05",
+   "input": "`'\"a\"\"b\\tc\"'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B17"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "II06-T",
+   "duplicate_of": null,
+   "linked_partition": "II06",
+   "input": "`'abc,,de\"f'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B12"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "II07-T",
+   "duplicate_of": null,
+   "linked_partition": "II07",
+   "input": "`'ab\"cd,'`",
+   "expected": "`Invalid`",
+   "oracle_result": "{\"value\": \"Invalid\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P02-B12"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  }
+ ],
+ "notes": "Edge for review (feature reading vs strict union): no generated region covers a closing quote followed by a nonprintable non-CRLF character with no later comma (e.g. '\"abc\"\\t'); this is treated as a combination of B14 with the nonprintable dimension and not counted under the non-Cartesian feature rule. A strict union reading would make B14 partial. Likewise no multi-field region claims records whose fields are all nonempty quoted (e.g. '\"a\",\"b\"'); treated as a field-type combination, B2 counted full. A strict union reading would make B2 partial. All generated partitions judged correct against the contract; every test input lies in its claimed region and its expected result equals the oracle for the actual input."
+}

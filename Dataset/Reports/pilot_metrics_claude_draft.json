@@ -1,0 +1,200 @@
+{
+  "pilot": {
+    "N": 6,
+    "types": {
+      "E1": {
+        "C": 0,
+        "D": 57,
+        "Q": 0.0,
+        "affected_runs": 0,
+        "F": 0.0,
+        "runs_with_opportunity": 6
+      },
+      "E2": {
+        "C": 0,
+        "D": 72,
+        "Q": 0.0,
+        "affected_runs": 0,
+        "F": 0.0,
+        "runs_with_opportunity": 6
+      },
+      "E3": {
+        "C": 0,
+        "D": 72,
+        "Q": 0.0,
+        "affected_runs": 0,
+        "F": 0.0,
+        "runs_with_opportunity": 6
+      },
+      "E4": {
+        "C": 0,
+        "D": 72,
+        "Q": 0.0,
+        "affected_runs": 0,
+        "F": 0.0,
+        "runs_with_opportunity": 6
+      },
+      "E5": {
+        "C": 0,
+        "D": 72,
+        "Q": 0.0,
+        "affected_runs": 0,
+        "F": 0.0,
+        "runs_with_opportunity": 6
+      }
+    },
+    "requirements": [
+      "P01",
+      "P03"
+    ],
+    "F_any": 0.0,
+    "affected_any": 0,
+    "cooccurrence": {
+      "E1+E2": 0,
+      "E1+E3": 0,
+      "E1+E4": 0,
+      "E1+E5": 0,
+      "E2+E3": 0,
+      "E2+E4": 0,
+      "E2+E5": 0,
+      "E3+E4": 0,
+      "E3+E5": 0,
+      "E4+E5": 0
+    },
+    "coverage": {
+      "obligations": 57,
+      "full": 57,
+      "partial": 0,
+      "absent": 0,
+      "correct_test_coverage": 57,
+      "incidental_only": 0,
+      "out_of_scope_units": 0,
+      "not_assessable_units": 0,
+      "missing_expected": 0,
+      "e5_not_assessable": 0
+    }
+  },
+  "pilot-P02-features": {
+    "N": 3,
+    "types": {
+      "E1": {
+        "C": 0,
+        "D": 51,
+        "Q": 0.0,
+        "affected_runs": 0,
+        "F": 0.0,
+        "runs_with_opportunity": 3
+      },
+      "E2": {
+        "C": 0,
+        "D": 116,
+        "Q": 0.0,
+        "affected_runs": 0,
+        "F": 0.0,
+        "runs_with_opportunity": 3
+      },
+      "E3": {
+        "C": 0,
+        "D": 116,
+        "Q": 0.0,
+        "affected_runs": 0,
+        "F": 0.0,
+        "runs_with_opportunity": 3
+      },
+      "E4": {
+        "C": 0,
+        "D": 116,
+        "Q": 0.0,
+        "affected_runs": 0,
+        "F": 0.0,
+        "runs_with_opportunity": 3
+      },
+      "E5": {
+        "C": 0,
+        "D": 116,
+        "Q": 0.0,
+        "affected_runs": 0,
+        "F": 0.0,
+        "runs_with_opportunity": 3
+      }
+    },
+    "requirements": [
+      "P02"
+    ],
+    "F_any": 0.0,
+    "affected_any": 0,
+    "cooccurrence": {
+      "E1+E2": 0,
+      "E1+E3": 0,
+      "E1+E4": 0,
+      "E1+E5": 0,
+      "E2+E3": 0,
+      "E2+E4": 0,
+      "E2+E5": 0,
+      "E3+E4": 0,
+      "E3+E5": 0,
+      "E4+E5": 0
+    },
+    "coverage": {
+      "obligations": 51,
+      "full": 51,
+      "partial": 0,
+      "absent": 0,
+      "correct_test_coverage": 51,
+      "incidental_only": 0,
+      "out_of_scope_units": 0,
+      "not_assessable_units": 0,
+      "missing_expected": 0,
+      "e5_not_assessable": 0
+    }
+  },
+  "excluded": [],
+  "bootstrap": {
+    "pilot": {
+      "Q(E1)": [
+        0.0,
+        0.0
+      ],
+      "F(E1)": [
+        0.0,
+        0.0
+      ],
+      "Q(E2)": [
+        0.0,
+        0.0
+      ],
+      "F(E2)": [
+        0.0,
+        0.0
+      ],
+      "Q(E3)": [
+        0.0,
+        0.0
+      ],
+      "F(E3)": [
+        0.0,
+        0.0
+      ],
+      "Q(E4)": [
+        0.0,
+        0.0
+      ],
+      "F(E4)": [
+        0.0,
+        0.0
+      ],
+      "Q(E5)": [
+        0.0,
+        0.0
+      ],
+      "F(E5)": [
+        0.0,
+        0.0
+      ],
+      "F(any)": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

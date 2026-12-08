@@ -1,0 +1,319 @@
+{
+ "run": "P01_R03",
+ "source": "Dataset/Result/Pilot/P01_Run03.md",
+ "requirement": "P01",
+ "partitions": [
+  {
+   "id": "EP01",
+   "condition": "Input is an `int` (excluding `bool`) and equals zero.",
+   "behavior": "Return `1` (integer).",
+   "row": [
+    "EP01",
+    "Valid",
+    "Input is an `int` (excluding `bool`) and equals zero.",
+    "Return `1` (integer)."
+   ]
+  },
+  {
+   "id": "EP02",
+   "condition": "Input is an `int` (excluding `bool`) and is greater than zero.",
+   "behavior": "Return the mathematical factorial of the input as an integer.",
+   "row": [
+    "EP02",
+    "Valid",
+    "Input is an `int` (excluding `bool`) and is greater than zero.",
+    "Return the mathematical factorial of the input as an integer."
+   ]
+  },
+  {
+   "id": "EP03",
+   "condition": "Input is an `int` (excluding `bool`) and is less than zero.",
+   "behavior": "Raise `ValueError`.",
+   "row": [
+    "EP03",
+    "Invalid",
+    "Input is an `int` (excluding `bool`) and is less than zero.",
+    "Raise `ValueError`."
+   ]
+  },
+  {
+   "id": "EP04",
+   "condition": "Input is a finite `float` with an integral value.",
+   "behavior": "Raise `TypeError`.",
+   "row": [
+    "EP04",
+    "Invalid",
+    "Input is a finite `float` with an integral value.",
+    "Raise `TypeError`."
+   ]
+  },
+  {
+   "id": "EP05",
+   "condition": "Input is a finite `float` with a non-integral value.",
+   "behavior": "Raise `TypeError`.",
+   "row": [
+    "EP05",
+    "Invalid",
+    "Input is a finite `float` with a non-integral value.",
+    "Raise `TypeError`."
+   ]
+  },
+  {
+   "id": "EP06",
+   "condition": "Input is a `float` representing positive or negative infinity.",
+   "behavior": "Raise `TypeError`.",
+   "row": [
+    "EP06",
+    "Invalid",
+    "Input is a `float` representing positive or negative infinity.",
+    "Raise `TypeError`."
+   ]
+  },
+  {
+   "id": "EP07",
+   "condition": "Input is a `float` representing NaN (Not a Number).",
+   "behavior": "Raise `TypeError`.",
+   "row": [
+    "EP07",
+    "Invalid",
+    "Input is a `float` representing NaN (Not a Number).",
+    "Raise `TypeError`."
+   ]
+  },
+  {
+   "id": "EP08",
+   "condition": "Input is a `str`, regardless of its content.",
+   "behavior": "Raise `TypeError`.",
+   "row": [
+    "EP08",
+    "Invalid",
+    "Input is a `str`, regardless of its content.",
+    "Raise `TypeError`."
+   ]
+  },
+  {
+   "id": "EP09",
+   "condition": "Input is `None`.",
+   "behavior": "Raise `TypeError`.",
+   "row": [
+    "EP09",
+    "Invalid",
+    "Input is `None`.",
+    "Raise `TypeError`."
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "partition": "EP01",
+   "row": [
+    "EP01",
+    "`0`",
+    "Return `1`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (Python)",
+    "Expected output"
+   ],
+   "input": 0,
+   "expected": {
+    "value": 1
+   },
+   "in_domain": true,
+   "reference": "A",
+   "oracle": {
+    "value": 1
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP02",
+   "row": [
+    "EP02",
+    "`5`",
+    "Return `120`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (Python)",
+    "Expected output"
+   ],
+   "input": 5,
+   "expected": {
+    "value": 120
+   },
+   "in_domain": true,
+   "reference": "A",
+   "oracle": {
+    "value": 120
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP03",
+   "row": [
+    "EP03",
+    "`-3`",
+    "Raise `ValueError`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (Python)",
+    "Expected output"
+   ],
+   "input": -3,
+   "expected": {
+    "exception": "ValueError"
+   },
+   "in_domain": true,
+   "reference": "B",
+   "oracle": {
+    "exception": "ValueError"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP04",
+   "row": [
+    "EP04",
+    "`5.0`",
+    "Raise `TypeError`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (Python)",
+    "Expected output"
+   ],
+   "input": 5.0,
+   "expected": {
+    "exception": "TypeError"
+   },
+   "in_domain": true,
+   "reference": "C",
+   "oracle": {
+    "exception": "TypeError"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP05",
+   "row": [
+    "EP05",
+    "`3.5`",
+    "Raise `TypeError`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (Python)",
+    "Expected output"
+   ],
+   "input": 3.5,
+   "expected": {
+    "exception": "TypeError"
+   },
+   "in_domain": true,
+   "reference": "C",
+   "oracle": {
+    "exception": "TypeError"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP06",
+   "row": [
+    "EP06",
+    "`float('inf')`",
+    "Raise `TypeError`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (Python)",
+    "Expected output"
+   ],
+   "input": {
+    "float": "inf"
+   },
+   "expected": {
+    "exception": "TypeError"
+   },
+   "in_domain": true,
+   "reference": "C",
+   "oracle": {
+    "exception": "TypeError"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP07",
+   "row": [
+    "EP07",
+    "`float('nan')`",
+    "Raise `TypeError`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (Python)",
+    "Expected output"
+   ],
+   "input": {
+    "float": "nan"
+   },
+   "expected": {
+    "exception": "TypeError"
+   },
+   "in_domain": true,
+   "reference": "C",
+   "oracle": {
+    "exception": "TypeError"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP08",
+   "row": [
+    "EP08",
+    "`\"5\"`",
+    "Raise `TypeError`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (Python)",
+    "Expected output"
+   ],
+   "input": "5",
+   "expected": {
+    "exception": "TypeError"
+   },
+   "in_domain": true,
+   "reference": "C",
+   "oracle": {
+    "exception": "TypeError"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP09",
+   "row": [
+    "EP09",
+    "`None`",
+    "Raise `TypeError`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (Python)",
+    "Expected output"
+   ],
+   "input": null,
+   "expected": {
+    "exception": "TypeError"
+   },
+   "in_domain": true,
+   "reference": "C",
+   "oracle": {
+    "exception": "TypeError"
+   },
+   "expected_matches_oracle": true
+  }
+ ]
+}

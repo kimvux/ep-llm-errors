@@ -1,0 +1,697 @@
+{
+ "run": "P03_R01",
+ "source": "Dataset/Result/Pilot/P03_Run01.md",
+ "requirement": "P03",
+ "partitions": [
+  {
+   "id": "V01",
+   "condition": "Normal, \\\\(s>0,\\ q=0\\\\)",
+   "behavior": "\\\\((s-1,0)\\\\)",
+   "row": [
+    "V01",
+    "Normal, \\\\(s>0,\\ q=0\\\\)",
+    "\\\\((s-1,0)\\\\)"
+   ]
+  },
+  {
+   "id": "V02",
+   "condition": "Normal, \\\\(s>0,\\ 1\\le q\\le50\\\\)",
+   "behavior": "\\\\((s-1,q-1)\\\\)",
+   "row": [
+    "V02",
+    "Normal, \\\\(s>0,\\ 1\\le q\\le50\\\\)",
+    "\\\\((s-1,q-1)\\\\)"
+   ]
+  },
+  {
+   "id": "V03",
+   "condition": "Normal, \\\\(s\\le0,\\ 0\\le q\\le1\\\\)",
+   "behavior": "\\\\((s-1,0)\\\\)",
+   "row": [
+    "V03",
+    "Normal, \\\\(s\\le0,\\ 0\\le q\\le1\\\\)",
+    "\\\\((s-1,0)\\\\)"
+   ]
+  },
+  {
+   "id": "V04",
+   "condition": "Normal, \\\\(s\\le0,\\ 2\\le q\\le50\\\\)",
+   "behavior": "\\\\((s-1,q-2)\\\\)",
+   "row": [
+    "V04",
+    "Normal, \\\\(s\\le0,\\ 2\\le q\\le50\\\\)",
+    "\\\\((s-1,q-2)\\\\)"
+   ]
+  },
+  {
+   "id": "V05",
+   "condition": "Brie, \\\\(s>0,\\ 0\\le q\\le49\\\\)",
+   "behavior": "\\\\((s-1,q+1)\\\\)",
+   "row": [
+    "V05",
+    "Brie, \\\\(s>0,\\ 0\\le q\\le49\\\\)",
+    "\\\\((s-1,q+1)\\\\)"
+   ]
+  },
+  {
+   "id": "V06",
+   "condition": "Brie, \\\\(s>0,\\ q=50\\\\)",
+   "behavior": "\\\\((s-1,50)\\\\)",
+   "row": [
+    "V06",
+    "Brie, \\\\(s>0,\\ q=50\\\\)",
+    "\\\\((s-1,50)\\\\)"
+   ]
+  },
+  {
+   "id": "V07",
+   "condition": "Brie, \\\\(s\\le0,\\ 0\\le q\\le48\\\\)",
+   "behavior": "\\\\((s-1,q+2)\\\\)",
+   "row": [
+    "V07",
+    "Brie, \\\\(s\\le0,\\ 0\\le q\\le48\\\\)",
+    "\\\\((s-1,q+2)\\\\)"
+   ]
+  },
+  {
+   "id": "V08",
+   "condition": "Brie, \\\\(s\\le0,\\ 49\\le q\\le50\\\\)",
+   "behavior": "\\\\((s-1,50)\\\\)",
+   "row": [
+    "V08",
+    "Brie, \\\\(s\\le0,\\ 49\\le q\\le50\\\\)",
+    "\\\\((s-1,50)\\\\)"
+   ]
+  },
+  {
+   "id": "V09",
+   "condition": "Backstage, \\\\(s>10,\\ 0\\le q\\le49\\\\)",
+   "behavior": "\\\\((s-1,q+1)\\\\)",
+   "row": [
+    "V09",
+    "Backstage, \\\\(s>10,\\ 0\\le q\\le49\\\\)",
+    "\\\\((s-1,q+1)\\\\)"
+   ]
+  },
+  {
+   "id": "V10",
+   "condition": "Backstage, \\\\(s>10,\\ q=50\\\\)",
+   "behavior": "\\\\((s-1,50)\\\\)",
+   "row": [
+    "V10",
+    "Backstage, \\\\(s>10,\\ q=50\\\\)",
+    "\\\\((s-1,50)\\\\)"
+   ]
+  },
+  {
+   "id": "V11",
+   "condition": "Backstage, \\\\(6\\le s\\le10,\\ 0\\le q\\le48\\\\)",
+   "behavior": "\\\\((s-1,q+2)\\\\)",
+   "row": [
+    "V11",
+    "Backstage, \\\\(6\\le s\\le10,\\ 0\\le q\\le48\\\\)",
+    "\\\\((s-1,q+2)\\\\)"
+   ]
+  },
+  {
+   "id": "V12",
+   "condition": "Backstage, \\\\(6\\le s\\le10,\\ 49\\le q\\le50\\\\)",
+   "behavior": "\\\\((s-1,50)\\\\)",
+   "row": [
+    "V12",
+    "Backstage, \\\\(6\\le s\\le10,\\ 49\\le q\\le50\\\\)",
+    "\\\\((s-1,50)\\\\)"
+   ]
+  },
+  {
+   "id": "V13",
+   "condition": "Backstage, \\\\(1\\le s\\le5,\\ 0\\le q\\le47\\\\)",
+   "behavior": "\\\\((s-1,q+3)\\\\)",
+   "row": [
+    "V13",
+    "Backstage, \\\\(1\\le s\\le5,\\ 0\\le q\\le47\\\\)",
+    "\\\\((s-1,q+3)\\\\)"
+   ]
+  },
+  {
+   "id": "V14",
+   "condition": "Backstage, \\\\(1\\le s\\le5,\\ 48\\le q\\le50\\\\)",
+   "behavior": "\\\\((s-1,50)\\\\)",
+   "row": [
+    "V14",
+    "Backstage, \\\\(1\\le s\\le5,\\ 48\\le q\\le50\\\\)",
+    "\\\\((s-1,50)\\\\)"
+   ]
+  },
+  {
+   "id": "V15",
+   "condition": "Backstage, \\\\(s\\le0,\\ 0\\le q\\le50\\\\)",
+   "behavior": "\\\\((s-1,0)\\\\)",
+   "row": [
+    "V15",
+    "Backstage, \\\\(s\\le0,\\ 0\\le q\\le50\\\\)",
+    "\\\\((s-1,0)\\\\)"
+   ]
+  },
+  {
+   "id": "V16",
+   "condition": "Sulfuras, \\\\(s\\in\\mathbb Z,\\ q=80\\\\)",
+   "behavior": "\\\\((s,80)\\\\)",
+   "row": [
+    "V16",
+    "Sulfuras, \\\\(s\\in\\mathbb Z,\\ q=80\\\\)",
+    "\\\\((s,80)\\\\)"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "partition": "V01",
+   "row": [
+    "V01",
+    "`(Normal, 5, 0)`",
+    "`(4, 0)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Normal",
+    5,
+    0
+   ],
+   "expected": {
+    "value": [
+     4,
+     0
+    ]
+   },
+   "in_domain": true,
+   "reference": "C01",
+   "oracle": {
+    "value": [
+     4,
+     0
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V02",
+   "row": [
+    "V02",
+    "`(Normal, 5, 20)`",
+    "`(4, 19)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Normal",
+    5,
+    20
+   ],
+   "expected": {
+    "value": [
+     4,
+     19
+    ]
+   },
+   "in_domain": true,
+   "reference": "C02",
+   "oracle": {
+    "value": [
+     4,
+     19
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V03",
+   "row": [
+    "V03",
+    "`(Normal, 0, 1)`",
+    "`(-1, 0)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Normal",
+    0,
+    1
+   ],
+   "expected": {
+    "value": [
+     -1,
+     0
+    ]
+   },
+   "in_domain": true,
+   "reference": "C03",
+   "oracle": {
+    "value": [
+     -1,
+     0
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V04",
+   "row": [
+    "V04",
+    "`(Normal, -2, 20)`",
+    "`(-3, 18)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Normal",
+    -2,
+    20
+   ],
+   "expected": {
+    "value": [
+     -3,
+     18
+    ]
+   },
+   "in_domain": true,
+   "reference": "C04",
+   "oracle": {
+    "value": [
+     -3,
+     18
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V05",
+   "row": [
+    "V05",
+    "`(Brie, 5, 20)`",
+    "`(4, 21)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Brie",
+    5,
+    20
+   ],
+   "expected": {
+    "value": [
+     4,
+     21
+    ]
+   },
+   "in_domain": true,
+   "reference": "C05",
+   "oracle": {
+    "value": [
+     4,
+     21
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V06",
+   "row": [
+    "V06",
+    "`(Brie, 5, 50)`",
+    "`(4, 50)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Brie",
+    5,
+    50
+   ],
+   "expected": {
+    "value": [
+     4,
+     50
+    ]
+   },
+   "in_domain": true,
+   "reference": "C06",
+   "oracle": {
+    "value": [
+     4,
+     50
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V07",
+   "row": [
+    "V07",
+    "`(Brie, 0, 20)`",
+    "`(-1, 22)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Brie",
+    0,
+    20
+   ],
+   "expected": {
+    "value": [
+     -1,
+     22
+    ]
+   },
+   "in_domain": true,
+   "reference": "C07",
+   "oracle": {
+    "value": [
+     -1,
+     22
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V08",
+   "row": [
+    "V08",
+    "`(Brie, -2, 49)`",
+    "`(-3, 50)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Brie",
+    -2,
+    49
+   ],
+   "expected": {
+    "value": [
+     -3,
+     50
+    ]
+   },
+   "in_domain": true,
+   "reference": "C08",
+   "oracle": {
+    "value": [
+     -3,
+     50
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V09",
+   "row": [
+    "V09",
+    "`(Backstage, 15, 20)`",
+    "`(14, 21)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Backstage",
+    15,
+    20
+   ],
+   "expected": {
+    "value": [
+     14,
+     21
+    ]
+   },
+   "in_domain": true,
+   "reference": "C09",
+   "oracle": {
+    "value": [
+     14,
+     21
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V10",
+   "row": [
+    "V10",
+    "`(Backstage, 15, 50)`",
+    "`(14, 50)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Backstage",
+    15,
+    50
+   ],
+   "expected": {
+    "value": [
+     14,
+     50
+    ]
+   },
+   "in_domain": true,
+   "reference": "C10",
+   "oracle": {
+    "value": [
+     14,
+     50
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V11",
+   "row": [
+    "V11",
+    "`(Backstage, 8, 20)`",
+    "`(7, 22)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Backstage",
+    8,
+    20
+   ],
+   "expected": {
+    "value": [
+     7,
+     22
+    ]
+   },
+   "in_domain": true,
+   "reference": "C11",
+   "oracle": {
+    "value": [
+     7,
+     22
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V12",
+   "row": [
+    "V12",
+    "`(Backstage, 8, 49)`",
+    "`(7, 50)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Backstage",
+    8,
+    49
+   ],
+   "expected": {
+    "value": [
+     7,
+     50
+    ]
+   },
+   "in_domain": true,
+   "reference": "C12",
+   "oracle": {
+    "value": [
+     7,
+     50
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V13",
+   "row": [
+    "V13",
+    "`(Backstage, 3, 20)`",
+    "`(2, 23)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Backstage",
+    3,
+    20
+   ],
+   "expected": {
+    "value": [
+     2,
+     23
+    ]
+   },
+   "in_domain": true,
+   "reference": "C13",
+   "oracle": {
+    "value": [
+     2,
+     23
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V14",
+   "row": [
+    "V14",
+    "`(Backstage, 3, 48)`",
+    "`(2, 50)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Backstage",
+    3,
+    48
+   ],
+   "expected": {
+    "value": [
+     2,
+     50
+    ]
+   },
+   "in_domain": true,
+   "reference": "C14",
+   "oracle": {
+    "value": [
+     2,
+     50
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V15",
+   "row": [
+    "V15",
+    "`(Backstage, 0, 30)`",
+    "`(-1, 0)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Backstage",
+    0,
+    30
+   ],
+   "expected": {
+    "value": [
+     -1,
+     0
+    ]
+   },
+   "in_domain": true,
+   "reference": "C15",
+   "oracle": {
+    "value": [
+     -1,
+     0
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V16",
+   "row": [
+    "V16",
+    "`(Sulfuras, 5, 80)`",
+    "`(5, 80)`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs",
+    "Expected output"
+   ],
+   "input": [
+    "Sulfuras",
+    5,
+    80
+   ],
+   "expected": {
+    "value": [
+     5,
+     80
+    ]
+   },
+   "in_domain": true,
+   "reference": "C16",
+   "oracle": {
+    "value": [
+     5,
+     80
+    ]
+   },
+   "expected_matches_oracle": true
+  }
+ ]
+}

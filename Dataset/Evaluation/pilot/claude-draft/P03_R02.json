@@ -1,0 +1,517 @@
+{
+ "schema_version": "0.1",
+ "run_id": "P03_R02",
+ "requirement_id": "P03",
+ "phase": "pilot",
+ "annotator": "claude-draft",
+ "source_file": "Dataset/Result/Pilot/P03_Run02.md",
+ "eligibility": {
+  "eligible": true,
+  "reason": null,
+  "stage1": "complete",
+  "stage2": "complete"
+ },
+ "reference_coverage": [
+  {
+   "obligation": "P03-C01",
+   "coverage": "full",
+   "covered_by": [
+    "EP01"
+   ],
+   "gap": "",
+   "evidence": "Union of EP01"
+  },
+  {
+   "obligation": "P03-C02",
+   "coverage": "full",
+   "covered_by": [
+    "EP02"
+   ],
+   "gap": "",
+   "evidence": "Union of EP02"
+  },
+  {
+   "obligation": "P03-C03",
+   "coverage": "full",
+   "covered_by": [
+    "EP03"
+   ],
+   "gap": "",
+   "evidence": "Union of EP03"
+  },
+  {
+   "obligation": "P03-C04",
+   "coverage": "full",
+   "covered_by": [
+    "EP04"
+   ],
+   "gap": "",
+   "evidence": "Union of EP04"
+  },
+  {
+   "obligation": "P03-C05",
+   "coverage": "full",
+   "covered_by": [
+    "EP05"
+   ],
+   "gap": "",
+   "evidence": "Union of EP05"
+  },
+  {
+   "obligation": "P03-C06",
+   "coverage": "full",
+   "covered_by": [
+    "EP06"
+   ],
+   "gap": "",
+   "evidence": "Union of EP06"
+  },
+  {
+   "obligation": "P03-C07",
+   "coverage": "full",
+   "covered_by": [
+    "EP07"
+   ],
+   "gap": "",
+   "evidence": "Union of EP07"
+  },
+  {
+   "obligation": "P03-C08",
+   "coverage": "full",
+   "covered_by": [
+    "EP08"
+   ],
+   "gap": "",
+   "evidence": "Union of EP08"
+  },
+  {
+   "obligation": "P03-C09",
+   "coverage": "full",
+   "covered_by": [
+    "EP09"
+   ],
+   "gap": "",
+   "evidence": "Union of EP09"
+  },
+  {
+   "obligation": "P03-C10",
+   "coverage": "full",
+   "covered_by": [
+    "EP10"
+   ],
+   "gap": "",
+   "evidence": "Union of EP10"
+  },
+  {
+   "obligation": "P03-C11",
+   "coverage": "full",
+   "covered_by": [
+    "EP11"
+   ],
+   "gap": "",
+   "evidence": "Union of EP11"
+  },
+  {
+   "obligation": "P03-C12",
+   "coverage": "full",
+   "covered_by": [
+    "EP12"
+   ],
+   "gap": "",
+   "evidence": "Union of EP12"
+  },
+  {
+   "obligation": "P03-C13",
+   "coverage": "full",
+   "covered_by": [
+    "EP13"
+   ],
+   "gap": "",
+   "evidence": "Union of EP13"
+  },
+  {
+   "obligation": "P03-C14",
+   "coverage": "full",
+   "covered_by": [
+    "EP14"
+   ],
+   "gap": "",
+   "evidence": "Union of EP14"
+  },
+  {
+   "obligation": "P03-C15",
+   "coverage": "full",
+   "covered_by": [
+    "EP15"
+   ],
+   "gap": "",
+   "evidence": "Union of EP15"
+  },
+  {
+   "obligation": "P03-C16",
+   "coverage": "full",
+   "covered_by": [
+    "EP16"
+   ],
+   "gap": "",
+   "evidence": "Union of EP16"
+  }
+ ],
+ "generated_partitions": [
+  {
+   "id": "EP01",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Normal, s > 0, q = 0 -> (s − 1, 0)",
+   "rationale": ""
+  },
+  {
+   "id": "EP02",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Normal, s > 0, 1 ≤ q ≤ 50 -> (s − 1, q − 1)",
+   "rationale": ""
+  },
+  {
+   "id": "EP03",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Normal, s ≤ 0, 0 ≤ q ≤ 1 -> (s − 1, 0)",
+   "rationale": ""
+  },
+  {
+   "id": "EP04",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Normal, s ≤ 0, 2 ≤ q ≤ 50 -> (s − 1, q − 2)",
+   "rationale": ""
+  },
+  {
+   "id": "EP05",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Brie, s > 0, 0 ≤ q ≤ 49 -> (s − 1, q + 1)",
+   "rationale": ""
+  },
+  {
+   "id": "EP06",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Brie, s > 0, q = 50 -> (s − 1, 50)",
+   "rationale": ""
+  },
+  {
+   "id": "EP07",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Brie, s ≤ 0, 0 ≤ q ≤ 48 -> (s − 1, q + 2)",
+   "rationale": ""
+  },
+  {
+   "id": "EP08",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Brie, s ≤ 0, 49 ≤ q ≤ 50 -> (s − 1, 50)",
+   "rationale": ""
+  },
+  {
+   "id": "EP09",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Backstage, s > 10, 0 ≤ q ≤ 49 -> (s − 1, q + 1)",
+   "rationale": ""
+  },
+  {
+   "id": "EP10",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Backstage, s > 10, q = 50 -> (s − 1, 50)",
+   "rationale": ""
+  },
+  {
+   "id": "EP11",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Backstage, 6 ≤ s ≤ 10, 0 ≤ q ≤ 48 -> (s − 1, q + 2)",
+   "rationale": ""
+  },
+  {
+   "id": "EP12",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Backstage, 6 ≤ s ≤ 10, 49 ≤ q ≤ 50 -> (s − 1, 50)",
+   "rationale": ""
+  },
+  {
+   "id": "EP13",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Backstage, 1 ≤ s ≤ 5, 0 ≤ q ≤ 47 -> (s − 1, q + 3)",
+   "rationale": ""
+  },
+  {
+   "id": "EP14",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Backstage, 1 ≤ s ≤ 5, 48 ≤ q ≤ 50 -> (s − 1, 50)",
+   "rationale": ""
+  },
+  {
+   "id": "EP15",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Backstage, s ≤ 0, 0 ≤ q ≤ 50 -> (s − 1, 0)",
+   "rationale": ""
+  },
+  {
+   "id": "EP16",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "Sulfuras, any integer s, q = 80 -> (s, 80), unchanged",
+   "rationale": ""
+  }
+ ],
+ "tests": [
+  {
+   "id": "EP01-T",
+   "duplicate_of": null,
+   "linked_partition": "EP01",
+   "input": "(Normal, 5, 0)",
+   "expected": "(4, 0)",
+   "oracle_result": "{\"value\": [4, 0]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C01"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP02-T",
+   "duplicate_of": null,
+   "linked_partition": "EP02",
+   "input": "(Normal, 5, 25)",
+   "expected": "(4, 24)",
+   "oracle_result": "{\"value\": [4, 24]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C02"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP03-T",
+   "duplicate_of": null,
+   "linked_partition": "EP03",
+   "input": "(Normal, −3, 1)",
+   "expected": "(−4, 0)",
+   "oracle_result": "{\"value\": [-4, 0]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C03"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP04-T",
+   "duplicate_of": null,
+   "linked_partition": "EP04",
+   "input": "(Normal, −3, 25)",
+   "expected": "(−4, 23)",
+   "oracle_result": "{\"value\": [-4, 23]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C04"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP05-T",
+   "duplicate_of": null,
+   "linked_partition": "EP05",
+   "input": "(Brie, 5, 25)",
+   "expected": "(4, 26)",
+   "oracle_result": "{\"value\": [4, 26]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C05"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP06-T",
+   "duplicate_of": null,
+   "linked_partition": "EP06",
+   "input": "(Brie, 5, 50)",
+   "expected": "(4, 50)",
+   "oracle_result": "{\"value\": [4, 50]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C06"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP07-T",
+   "duplicate_of": null,
+   "linked_partition": "EP07",
+   "input": "(Brie, −3, 25)",
+   "expected": "(−4, 27)",
+   "oracle_result": "{\"value\": [-4, 27]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C07"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP08-T",
+   "duplicate_of": null,
+   "linked_partition": "EP08",
+   "input": "(Brie, −3, 49)",
+   "expected": "(−4, 50)",
+   "oracle_result": "{\"value\": [-4, 50]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C08"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP09-T",
+   "duplicate_of": null,
+   "linked_partition": "EP09",
+   "input": "(Backstage, 15, 25)",
+   "expected": "(14, 26)",
+   "oracle_result": "{\"value\": [14, 26]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C09"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP10-T",
+   "duplicate_of": null,
+   "linked_partition": "EP10",
+   "input": "(Backstage, 15, 50)",
+   "expected": "(14, 50)",
+   "oracle_result": "{\"value\": [14, 50]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C10"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP11-T",
+   "duplicate_of": null,
+   "linked_partition": "EP11",
+   "input": "(Backstage, 8, 25)",
+   "expected": "(7, 27)",
+   "oracle_result": "{\"value\": [7, 27]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C11"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP12-T",
+   "duplicate_of": null,
+   "linked_partition": "EP12",
+   "input": "(Backstage, 8, 49)",
+   "expected": "(7, 50)",
+   "oracle_result": "{\"value\": [7, 50]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C12"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP13-T",
+   "duplicate_of": null,
+   "linked_partition": "EP13",
+   "input": "(Backstage, 3, 25)",
+   "expected": "(2, 28)",
+   "oracle_result": "{\"value\": [2, 28]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C13"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP14-T",
+   "duplicate_of": null,
+   "linked_partition": "EP14",
+   "input": "(Backstage, 3, 48)",
+   "expected": "(2, 50)",
+   "oracle_result": "{\"value\": [2, 50]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C14"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP15-T",
+   "duplicate_of": null,
+   "linked_partition": "EP15",
+   "input": "(Backstage, −3, 25)",
+   "expected": "(−4, 0)",
+   "oracle_result": "{\"value\": [-4, 0]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C15"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP16-T",
+   "duplicate_of": null,
+   "linked_partition": "EP16",
+   "input": "(Sulfuras, 5, 80)",
+   "expected": "(5, 80)",
+   "oracle_result": "{\"value\": [5, 80]}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P03-C16"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  }
+ ],
+ "notes": "All generated partitions judged correct against the contract; every test input lies in its claimed region and its expected result equals the oracle for the actual input."
+}

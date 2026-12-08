@@ -1,0 +1,247 @@
+{
+ "run": "P01_R02",
+ "source": "Dataset/Result/Pilot/P01_Run02.md",
+ "requirement": "P01",
+ "partitions": [
+  {
+   "id": "EP01",
+   "condition": "`type(x) is int` and \\\\(x=0\\\\)",
+   "behavior": "Return `1`.",
+   "row": [
+    "EP01",
+    "Valid",
+    "`type(x) is int` and \\\\(x=0\\\\)",
+    "Return `1`."
+   ]
+  },
+  {
+   "id": "EP02",
+   "condition": "`type(x) is int` and \\\\(x>0\\\\)",
+   "behavior": "Return the mathematical factorial \\\\(x!\\\\) as an integer.",
+   "row": [
+    "EP02",
+    "Valid",
+    "`type(x) is int` and \\\\(x>0\\\\)",
+    "Return the mathematical factorial \\\\(x!\\\\) as an integer."
+   ]
+  },
+  {
+   "id": "EP03",
+   "condition": "`type(x) is int` and \\\\(x<0\\\\)",
+   "behavior": "Raise `ValueError`.",
+   "row": [
+    "EP03",
+    "Invalid",
+    "`type(x) is int` and \\\\(x<0\\\\)",
+    "Raise `ValueError`."
+   ]
+  },
+  {
+   "id": "EP04",
+   "condition": "`type(x) is float` and `x.is_integer()` is `True`",
+   "behavior": "Raise `TypeError`, regardless of sign.",
+   "row": [
+    "EP04",
+    "Invalid",
+    "`type(x) is float` and `x.is_integer()` is `True`",
+    "Raise `TypeError`, regardless of sign."
+   ]
+  },
+  {
+   "id": "EP05",
+   "condition": "`type(x) is float` and `x.is_integer()` is `False`",
+   "behavior": "Raise `TypeError`, including non-integral finite values, infinity and NaN.",
+   "row": [
+    "EP05",
+    "Invalid",
+    "`type(x) is float` and `x.is_integer()` is `False`",
+    "Raise `TypeError`, including non-integral finite values, infinity and NaN."
+   ]
+  },
+  {
+   "id": "EP06",
+   "condition": "`type(x) is str`",
+   "behavior": "Raise `TypeError`, regardless of string content.",
+   "row": [
+    "EP06",
+    "Invalid",
+    "`type(x) is str`",
+    "Raise `TypeError`, regardless of string content."
+   ]
+  },
+  {
+   "id": "EP07",
+   "condition": "`x is None`",
+   "behavior": "Raise `TypeError`.",
+   "row": [
+    "EP07",
+    "Invalid",
+    "`x is None`",
+    "Raise `TypeError`."
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "partition": "EP01",
+   "row": [
+    "EP01",
+    "`0`",
+    "Return `1`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (`x`)",
+    "Expected output"
+   ],
+   "input": 0,
+   "expected": {
+    "value": 1
+   },
+   "in_domain": true,
+   "reference": "A",
+   "oracle": {
+    "value": 1
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP02",
+   "row": [
+    "EP02",
+    "`5`",
+    "Return `120`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (`x`)",
+    "Expected output"
+   ],
+   "input": 5,
+   "expected": {
+    "value": 120
+   },
+   "in_domain": true,
+   "reference": "A",
+   "oracle": {
+    "value": 120
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP03",
+   "row": [
+    "EP03",
+    "`-3`",
+    "Raise `ValueError`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (`x`)",
+    "Expected output"
+   ],
+   "input": -3,
+   "expected": {
+    "exception": "ValueError"
+   },
+   "in_domain": true,
+   "reference": "B",
+   "oracle": {
+    "exception": "ValueError"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP04",
+   "row": [
+    "EP04",
+    "`5.0`",
+    "Raise `TypeError`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (`x`)",
+    "Expected output"
+   ],
+   "input": 5.0,
+   "expected": {
+    "exception": "TypeError"
+   },
+   "in_domain": true,
+   "reference": "C",
+   "oracle": {
+    "exception": "TypeError"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP05",
+   "row": [
+    "EP05",
+    "`2.5`",
+    "Raise `TypeError`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (`x`)",
+    "Expected output"
+   ],
+   "input": 2.5,
+   "expected": {
+    "exception": "TypeError"
+   },
+   "in_domain": true,
+   "reference": "C",
+   "oracle": {
+    "exception": "TypeError"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP06",
+   "row": [
+    "EP06",
+    "`\"5\"`",
+    "Raise `TypeError`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (`x`)",
+    "Expected output"
+   ],
+   "input": "5",
+   "expected": {
+    "exception": "TypeError"
+   },
+   "in_domain": true,
+   "reference": "C",
+   "oracle": {
+    "exception": "TypeError"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP07",
+   "row": [
+    "EP07",
+    "`None`",
+    "Raise `TypeError`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input (`x`)",
+    "Expected output"
+   ],
+   "input": null,
+   "expected": {
+    "exception": "TypeError"
+   },
+   "in_domain": true,
+   "reference": "C",
+   "oracle": {
+    "exception": "TypeError"
+   },
+   "expected_matches_oracle": true
+  }
+ ]
+}

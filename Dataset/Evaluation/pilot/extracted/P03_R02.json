@@ -1,0 +1,697 @@
+{
+ "run": "P03_R02",
+ "source": "Dataset/Result/Pilot/P03_Run02.md",
+ "requirement": "P03",
+ "partitions": [
+  {
+   "id": "EP01",
+   "condition": "Normal, s > 0, q = 0",
+   "behavior": "(s \u2212 1, 0)",
+   "row": [
+    "EP01",
+    "Normal, s > 0, q = 0",
+    "(s \u2212 1, 0)"
+   ]
+  },
+  {
+   "id": "EP02",
+   "condition": "Normal, s > 0, 1 \u2264 q \u2264 50",
+   "behavior": "(s \u2212 1, q \u2212 1)",
+   "row": [
+    "EP02",
+    "Normal, s > 0, 1 \u2264 q \u2264 50",
+    "(s \u2212 1, q \u2212 1)"
+   ]
+  },
+  {
+   "id": "EP03",
+   "condition": "Normal, s \u2264 0, 0 \u2264 q \u2264 1",
+   "behavior": "(s \u2212 1, 0)",
+   "row": [
+    "EP03",
+    "Normal, s \u2264 0, 0 \u2264 q \u2264 1",
+    "(s \u2212 1, 0)"
+   ]
+  },
+  {
+   "id": "EP04",
+   "condition": "Normal, s \u2264 0, 2 \u2264 q \u2264 50",
+   "behavior": "(s \u2212 1, q \u2212 2)",
+   "row": [
+    "EP04",
+    "Normal, s \u2264 0, 2 \u2264 q \u2264 50",
+    "(s \u2212 1, q \u2212 2)"
+   ]
+  },
+  {
+   "id": "EP05",
+   "condition": "Brie, s > 0, 0 \u2264 q \u2264 49",
+   "behavior": "(s \u2212 1, q + 1)",
+   "row": [
+    "EP05",
+    "Brie, s > 0, 0 \u2264 q \u2264 49",
+    "(s \u2212 1, q + 1)"
+   ]
+  },
+  {
+   "id": "EP06",
+   "condition": "Brie, s > 0, q = 50",
+   "behavior": "(s \u2212 1, 50)",
+   "row": [
+    "EP06",
+    "Brie, s > 0, q = 50",
+    "(s \u2212 1, 50)"
+   ]
+  },
+  {
+   "id": "EP07",
+   "condition": "Brie, s \u2264 0, 0 \u2264 q \u2264 48",
+   "behavior": "(s \u2212 1, q + 2)",
+   "row": [
+    "EP07",
+    "Brie, s \u2264 0, 0 \u2264 q \u2264 48",
+    "(s \u2212 1, q + 2)"
+   ]
+  },
+  {
+   "id": "EP08",
+   "condition": "Brie, s \u2264 0, 49 \u2264 q \u2264 50",
+   "behavior": "(s \u2212 1, 50)",
+   "row": [
+    "EP08",
+    "Brie, s \u2264 0, 49 \u2264 q \u2264 50",
+    "(s \u2212 1, 50)"
+   ]
+  },
+  {
+   "id": "EP09",
+   "condition": "Backstage, s > 10, 0 \u2264 q \u2264 49",
+   "behavior": "(s \u2212 1, q + 1)",
+   "row": [
+    "EP09",
+    "Backstage, s > 10, 0 \u2264 q \u2264 49",
+    "(s \u2212 1, q + 1)"
+   ]
+  },
+  {
+   "id": "EP10",
+   "condition": "Backstage, s > 10, q = 50",
+   "behavior": "(s \u2212 1, 50)",
+   "row": [
+    "EP10",
+    "Backstage, s > 10, q = 50",
+    "(s \u2212 1, 50)"
+   ]
+  },
+  {
+   "id": "EP11",
+   "condition": "Backstage, 6 \u2264 s \u2264 10, 0 \u2264 q \u2264 48",
+   "behavior": "(s \u2212 1, q + 2)",
+   "row": [
+    "EP11",
+    "Backstage, 6 \u2264 s \u2264 10, 0 \u2264 q \u2264 48",
+    "(s \u2212 1, q + 2)"
+   ]
+  },
+  {
+   "id": "EP12",
+   "condition": "Backstage, 6 \u2264 s \u2264 10, 49 \u2264 q \u2264 50",
+   "behavior": "(s \u2212 1, 50)",
+   "row": [
+    "EP12",
+    "Backstage, 6 \u2264 s \u2264 10, 49 \u2264 q \u2264 50",
+    "(s \u2212 1, 50)"
+   ]
+  },
+  {
+   "id": "EP13",
+   "condition": "Backstage, 1 \u2264 s \u2264 5, 0 \u2264 q \u2264 47",
+   "behavior": "(s \u2212 1, q + 3)",
+   "row": [
+    "EP13",
+    "Backstage, 1 \u2264 s \u2264 5, 0 \u2264 q \u2264 47",
+    "(s \u2212 1, q + 3)"
+   ]
+  },
+  {
+   "id": "EP14",
+   "condition": "Backstage, 1 \u2264 s \u2264 5, 48 \u2264 q \u2264 50",
+   "behavior": "(s \u2212 1, 50)",
+   "row": [
+    "EP14",
+    "Backstage, 1 \u2264 s \u2264 5, 48 \u2264 q \u2264 50",
+    "(s \u2212 1, 50)"
+   ]
+  },
+  {
+   "id": "EP15",
+   "condition": "Backstage, s \u2264 0, 0 \u2264 q \u2264 50",
+   "behavior": "(s \u2212 1, 0)",
+   "row": [
+    "EP15",
+    "Backstage, s \u2264 0, 0 \u2264 q \u2264 50",
+    "(s \u2212 1, 0)"
+   ]
+  },
+  {
+   "id": "EP16",
+   "condition": "Sulfuras, any integer s, q = 80",
+   "behavior": "(s, 80), unchanged",
+   "row": [
+    "EP16",
+    "Sulfuras, any integer s, q = 80",
+    "(s, 80), unchanged"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "partition": "EP01",
+   "row": [
+    "EP01",
+    "(Normal, 5, 0)",
+    "(4, 0)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Normal",
+    5,
+    0
+   ],
+   "expected": {
+    "value": [
+     4,
+     0
+    ]
+   },
+   "in_domain": true,
+   "reference": "C01",
+   "oracle": {
+    "value": [
+     4,
+     0
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP02",
+   "row": [
+    "EP02",
+    "(Normal, 5, 25)",
+    "(4, 24)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Normal",
+    5,
+    25
+   ],
+   "expected": {
+    "value": [
+     4,
+     24
+    ]
+   },
+   "in_domain": true,
+   "reference": "C02",
+   "oracle": {
+    "value": [
+     4,
+     24
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP03",
+   "row": [
+    "EP03",
+    "(Normal, \u22123, 1)",
+    "(\u22124, 0)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Normal",
+    -3,
+    1
+   ],
+   "expected": {
+    "value": [
+     -4,
+     0
+    ]
+   },
+   "in_domain": true,
+   "reference": "C03",
+   "oracle": {
+    "value": [
+     -4,
+     0
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP04",
+   "row": [
+    "EP04",
+    "(Normal, \u22123, 25)",
+    "(\u22124, 23)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Normal",
+    -3,
+    25
+   ],
+   "expected": {
+    "value": [
+     -4,
+     23
+    ]
+   },
+   "in_domain": true,
+   "reference": "C04",
+   "oracle": {
+    "value": [
+     -4,
+     23
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP05",
+   "row": [
+    "EP05",
+    "(Brie, 5, 25)",
+    "(4, 26)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Brie",
+    5,
+    25
+   ],
+   "expected": {
+    "value": [
+     4,
+     26
+    ]
+   },
+   "in_domain": true,
+   "reference": "C05",
+   "oracle": {
+    "value": [
+     4,
+     26
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP06",
+   "row": [
+    "EP06",
+    "(Brie, 5, 50)",
+    "(4, 50)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Brie",
+    5,
+    50
+   ],
+   "expected": {
+    "value": [
+     4,
+     50
+    ]
+   },
+   "in_domain": true,
+   "reference": "C06",
+   "oracle": {
+    "value": [
+     4,
+     50
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP07",
+   "row": [
+    "EP07",
+    "(Brie, \u22123, 25)",
+    "(\u22124, 27)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Brie",
+    -3,
+    25
+   ],
+   "expected": {
+    "value": [
+     -4,
+     27
+    ]
+   },
+   "in_domain": true,
+   "reference": "C07",
+   "oracle": {
+    "value": [
+     -4,
+     27
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP08",
+   "row": [
+    "EP08",
+    "(Brie, \u22123, 49)",
+    "(\u22124, 50)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Brie",
+    -3,
+    49
+   ],
+   "expected": {
+    "value": [
+     -4,
+     50
+    ]
+   },
+   "in_domain": true,
+   "reference": "C08",
+   "oracle": {
+    "value": [
+     -4,
+     50
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP09",
+   "row": [
+    "EP09",
+    "(Backstage, 15, 25)",
+    "(14, 26)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Backstage",
+    15,
+    25
+   ],
+   "expected": {
+    "value": [
+     14,
+     26
+    ]
+   },
+   "in_domain": true,
+   "reference": "C09",
+   "oracle": {
+    "value": [
+     14,
+     26
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP10",
+   "row": [
+    "EP10",
+    "(Backstage, 15, 50)",
+    "(14, 50)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Backstage",
+    15,
+    50
+   ],
+   "expected": {
+    "value": [
+     14,
+     50
+    ]
+   },
+   "in_domain": true,
+   "reference": "C10",
+   "oracle": {
+    "value": [
+     14,
+     50
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP11",
+   "row": [
+    "EP11",
+    "(Backstage, 8, 25)",
+    "(7, 27)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Backstage",
+    8,
+    25
+   ],
+   "expected": {
+    "value": [
+     7,
+     27
+    ]
+   },
+   "in_domain": true,
+   "reference": "C11",
+   "oracle": {
+    "value": [
+     7,
+     27
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP12",
+   "row": [
+    "EP12",
+    "(Backstage, 8, 49)",
+    "(7, 50)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Backstage",
+    8,
+    49
+   ],
+   "expected": {
+    "value": [
+     7,
+     50
+    ]
+   },
+   "in_domain": true,
+   "reference": "C12",
+   "oracle": {
+    "value": [
+     7,
+     50
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP13",
+   "row": [
+    "EP13",
+    "(Backstage, 3, 25)",
+    "(2, 28)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Backstage",
+    3,
+    25
+   ],
+   "expected": {
+    "value": [
+     2,
+     28
+    ]
+   },
+   "in_domain": true,
+   "reference": "C13",
+   "oracle": {
+    "value": [
+     2,
+     28
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP14",
+   "row": [
+    "EP14",
+    "(Backstage, 3, 48)",
+    "(2, 50)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Backstage",
+    3,
+    48
+   ],
+   "expected": {
+    "value": [
+     2,
+     50
+    ]
+   },
+   "in_domain": true,
+   "reference": "C14",
+   "oracle": {
+    "value": [
+     2,
+     50
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP15",
+   "row": [
+    "EP15",
+    "(Backstage, \u22123, 25)",
+    "(\u22124, 0)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Backstage",
+    -3,
+    25
+   ],
+   "expected": {
+    "value": [
+     -4,
+     0
+    ]
+   },
+   "in_domain": true,
+   "reference": "C15",
+   "oracle": {
+    "value": [
+     -4,
+     0
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "EP16",
+   "row": [
+    "EP16",
+    "(Sulfuras, 5, 80)",
+    "(5, 80)"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete inputs (item type, s, q)",
+    "Expected output (new days, new quality)"
+   ],
+   "input": [
+    "Sulfuras",
+    5,
+    80
+   ],
+   "expected": {
+    "value": [
+     5,
+     80
+    ]
+   },
+   "in_domain": true,
+   "reference": "C16",
+   "oracle": {
+    "value": [
+     5,
+     80
+    ]
+   },
+   "expected_matches_oracle": true
+  }
+ ]
+}

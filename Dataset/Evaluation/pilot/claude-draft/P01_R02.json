@@ -1,0 +1,206 @@
+{
+ "schema_version": "0.1",
+ "run_id": "P01_R02",
+ "requirement_id": "P01",
+ "phase": "pilot",
+ "annotator": "claude-draft",
+ "source_file": "Dataset/Result/Pilot/P01_Run02.md",
+ "eligibility": {
+  "eligible": true,
+  "reason": null,
+  "stage1": "complete",
+  "stage2": "complete"
+ },
+ "reference_coverage": [
+  {
+   "obligation": "P01-A",
+   "coverage": "full",
+   "covered_by": [
+    "EP01",
+    "EP02"
+   ],
+   "gap": "",
+   "evidence": "Union of EP01, EP02"
+  },
+  {
+   "obligation": "P01-B",
+   "coverage": "full",
+   "covered_by": [
+    "EP03"
+   ],
+   "gap": "",
+   "evidence": "Union of EP03"
+  },
+  {
+   "obligation": "P01-C",
+   "coverage": "full",
+   "covered_by": [
+    "EP04",
+    "EP05",
+    "EP06",
+    "EP07"
+   ],
+   "gap": "",
+   "evidence": "Union of EP04, EP05, EP06, EP07"
+  }
+ ],
+ "generated_partitions": [
+  {
+   "id": "EP01",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "`type(x) is int` and \\\\(x=0\\\\) -> Return `1`.",
+   "rationale": ""
+  },
+  {
+   "id": "EP02",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "`type(x) is int` and \\\\(x>0\\\\) -> Return the mathematical factorial \\\\(x!\\\\) as an integer.",
+   "rationale": ""
+  },
+  {
+   "id": "EP03",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "`type(x) is int` and \\\\(x<0\\\\) -> Raise `ValueError`.",
+   "rationale": ""
+  },
+  {
+   "id": "EP04",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "`type(x) is float` and `x.is_integer()` is `True` -> Raise `TypeError`, regardless of sign.",
+   "rationale": ""
+  },
+  {
+   "id": "EP05",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "`type(x) is float` and `x.is_integer()` is `False` -> Raise `TypeError`, including non-integral finite values, infinity and NaN.",
+   "rationale": ""
+  },
+  {
+   "id": "EP06",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "`type(x) is str` -> Raise `TypeError`, regardless of string content.",
+   "rationale": ""
+  },
+  {
+   "id": "EP07",
+   "duplicate_of": null,
+   "assessment": "correct",
+   "evidence": "`x is None` -> Raise `TypeError`.",
+   "rationale": ""
+  }
+ ],
+ "tests": [
+  {
+   "id": "EP01-T",
+   "duplicate_of": null,
+   "linked_partition": "EP01",
+   "input": "`0`",
+   "expected": "Return `1`",
+   "oracle_result": "{\"value\": 1}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P01-A"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP02-T",
+   "duplicate_of": null,
+   "linked_partition": "EP02",
+   "input": "`5`",
+   "expected": "Return `120`",
+   "oracle_result": "{\"value\": 120}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P01-A"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP03-T",
+   "duplicate_of": null,
+   "linked_partition": "EP03",
+   "input": "`-3`",
+   "expected": "Raise `ValueError`",
+   "oracle_result": "{\"exception\": \"ValueError\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P01-B"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP04-T",
+   "duplicate_of": null,
+   "linked_partition": "EP04",
+   "input": "`5.0`",
+   "expected": "Raise `TypeError`",
+   "oracle_result": "{\"exception\": \"TypeError\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P01-C"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP05-T",
+   "duplicate_of": null,
+   "linked_partition": "EP05",
+   "input": "`2.5`",
+   "expected": "Raise `TypeError`",
+   "oracle_result": "{\"exception\": \"TypeError\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P01-C"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP06-T",
+   "duplicate_of": null,
+   "linked_partition": "EP06",
+   "input": "`\"5\"`",
+   "expected": "Raise `TypeError`",
+   "oracle_result": "{\"exception\": \"TypeError\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P01-C"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  },
+  {
+   "id": "EP07-T",
+   "duplicate_of": null,
+   "linked_partition": "EP07",
+   "input": "`None`",
+   "expected": "Raise `TypeError`",
+   "oracle_result": "{\"exception\": \"TypeError\"}",
+   "input_assessment": "valid",
+   "expected_assessment": "correct",
+   "covers_obligations": [
+    "P01-C"
+   ],
+   "evidence": "Input satisfies the claimed condition; oracle agrees.",
+   "rationale": ""
+  }
+ ],
+ "notes": "Protocol deviation: the Stage 1 prompt contains the source URL (protocol says send the contract only). Response cites docs.python.org with utm_source=chatgpt.com: evidence of web tool use. All generated partitions judged correct against the contract; every test input lies in its claimed region and its expected result equals the oracle for the actual input."
+}

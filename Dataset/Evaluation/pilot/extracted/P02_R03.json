@@ -1,0 +1,1477 @@
+{
+ "run": "P02_R03",
+ "source": "Dataset/Result/Pilot/P02_Run03.md",
+ "requirement": "P02",
+ "partitions": [
+  {
+   "id": "V01",
+   "condition": "A single nonempty unquoted field containing only printable ASCII characters excluding commas and double quotes.",
+   "behavior": "Return a list containing the field unchanged.",
+   "row": [
+    "V01",
+    "A single nonempty unquoted field containing only printable ASCII characters excluding commas and double quotes.",
+    "Return a list containing the field unchanged."
+   ]
+  },
+  {
+   "id": "V02",
+   "condition": "Multiple nonempty unquoted fields separated by commas.",
+   "behavior": "Return the ordered fields, excluding delimiter commas.",
+   "row": [
+    "V02",
+    "Multiple nonempty unquoted fields separated by commas.",
+    "Return the ordered fields, excluding delimiter commas."
+   ]
+  },
+  {
+   "id": "V03",
+   "condition": "An empty unquoted field at the beginning of the record.",
+   "behavior": "Return an empty string as the first field, followed by the remaining decoded fields.",
+   "row": [
+    "V03",
+    "An empty unquoted field at the beginning of the record.",
+    "Return an empty string as the first field, followed by the remaining decoded fields."
+   ]
+  },
+  {
+   "id": "V04",
+   "condition": "An empty unquoted field between two delimiters.",
+   "behavior": "Return an empty string at the corresponding field position.",
+   "row": [
+    "V04",
+    "An empty unquoted field between two delimiters.",
+    "Return an empty string at the corresponding field position."
+   ]
+  },
+  {
+   "id": "V05",
+   "condition": "A record ending with a delimiter comma outside quoted fields.",
+   "behavior": "Return an empty string as the last field.",
+   "row": [
+    "V05",
+    "A record ending with a delimiter comma outside quoted fields.",
+    "Return an empty string as the last field."
+   ]
+  },
+  {
+   "id": "V06",
+   "condition": "A record consisting exclusively of delimiter commas.",
+   "behavior": "Return only empty fields, with the number of fields equal to the number of commas plus one.",
+   "row": [
+    "V06",
+    "A record consisting exclusively of delimiter commas.",
+    "Return only empty fields, with the number of fields equal to the number of commas plus one."
+   ]
+  },
+  {
+   "id": "V07",
+   "condition": "A nonempty quoted field containing printable ASCII characters other than commas and double quotes, without embedded CRLF.",
+   "behavior": "Return the field content without its enclosing quotes.",
+   "row": [
+    "V07",
+    "A nonempty quoted field containing printable ASCII characters other than commas and double quotes, without embedded CRLF.",
+    "Return the field content without its enclosing quotes."
+   ]
+  },
+  {
+   "id": "V08",
+   "condition": "An empty quoted field.",
+   "behavior": "Return an empty string at the corresponding field position.",
+   "row": [
+    "V08",
+    "An empty quoted field.",
+    "Return an empty string at the corresponding field position."
+   ]
+  },
+  {
+   "id": "V09",
+   "condition": "A quoted field containing one or more embedded commas.",
+   "behavior": "Preserve embedded commas as field data rather than delimiters.",
+   "row": [
+    "V09",
+    "A quoted field containing one or more embedded commas.",
+    "Preserve embedded commas as field data rather than delimiters."
+   ]
+  },
+  {
+   "id": "V10",
+   "condition": "A quoted field containing one or more escaped double-quote pairs.",
+   "behavior": "Decode each escaped pair into one literal double quote.",
+   "row": [
+    "V10",
+    "A quoted field containing one or more escaped double-quote pairs.",
+    "Decode each escaped pair into one literal double quote."
+   ]
+  },
+  {
+   "id": "V11",
+   "condition": "A quoted field containing one or more embedded CRLF sequences.",
+   "behavior": "Preserve embedded CRLF sequences as field data.",
+   "row": [
+    "V11",
+    "A quoted field containing one or more embedded CRLF sequences.",
+    "Preserve embedded CRLF sequences as field data."
+   ]
+  },
+  {
+   "id": "V12",
+   "condition": "An unquoted field containing leading, trailing, or internal spaces.",
+   "behavior": "Preserve all spaces in the decoded field.",
+   "row": [
+    "V12",
+    "An unquoted field containing leading, trailing, or internal spaces.",
+    "Preserve all spaces in the decoded field."
+   ]
+  },
+  {
+   "id": "V13",
+   "condition": "A quoted field containing leading, trailing, or internal spaces within its enclosing quotes.",
+   "behavior": "Remove enclosing quotes while preserving all internal spaces.",
+   "row": [
+    "V13",
+    "A quoted field containing leading, trailing, or internal spaces within its enclosing quotes.",
+    "Remove enclosing quotes while preserving all internal spaces."
+   ]
+  },
+  {
+   "id": "VI01",
+   "condition": "A record containing both quoted and unquoted fields separated by delimiter commas.",
+   "behavior": "Decode each field according to its quotation structure and preserve field order.",
+   "row": [
+    "VI01",
+    "A record containing both quoted and unquoted fields separated by delimiter commas.",
+    "Decode each field according to its quotation structure and preserve field order."
+   ]
+  },
+  {
+   "id": "VI02",
+   "condition": "A record containing both empty quoted fields and empty unquoted fields.",
+   "behavior": "Decode both forms of empty field into empty strings at their respective positions.",
+   "row": [
+    "VI02",
+    "A record containing both empty quoted fields and empty unquoted fields.",
+    "Decode both forms of empty field into empty strings at their respective positions."
+   ]
+  },
+  {
+   "id": "VI03",
+   "condition": "A quoted field containing both embedded commas and escaped double-quote pairs.",
+   "behavior": "Preserve embedded commas and decode escaped double-quote pairs into literal quotes.",
+   "row": [
+    "VI03",
+    "A quoted field containing both embedded commas and escaped double-quote pairs.",
+    "Preserve embedded commas and decode escaped double-quote pairs into literal quotes."
+   ]
+  },
+  {
+   "id": "VI04",
+   "condition": "A quoted field containing both embedded commas and embedded CRLF sequences.",
+   "behavior": "Preserve both commas and CRLF sequences as field data.",
+   "row": [
+    "VI04",
+    "A quoted field containing both embedded commas and embedded CRLF sequences.",
+    "Preserve both commas and CRLF sequences as field data."
+   ]
+  },
+  {
+   "id": "VI05",
+   "condition": "A quoted field containing both escaped double-quote pairs and embedded CRLF sequences.",
+   "behavior": "Decode escaped quotes and preserve CRLF sequences.",
+   "row": [
+    "VI05",
+    "A quoted field containing both escaped double-quote pairs and embedded CRLF sequences.",
+    "Decode escaped quotes and preserve CRLF sequences."
+   ]
+  },
+  {
+   "id": "VI06",
+   "condition": "A quoted field containing embedded commas, escaped double-quote pairs, and embedded CRLF sequences.",
+   "behavior": "Correctly decode all three forms of field data without introducing additional fields.",
+   "row": [
+    "VI06",
+    "A quoted field containing embedded commas, escaped double-quote pairs, and embedded CRLF sequences.",
+    "Correctly decode all three forms of field data without introducing additional fields."
+   ]
+  },
+  {
+   "id": "VI07",
+   "condition": "A correctly closed quoted field immediately followed by a final delimiter comma.",
+   "behavior": "Return the decoded quoted field followed by an empty last field.",
+   "row": [
+    "VI07",
+    "A correctly closed quoted field immediately followed by a final delimiter comma.",
+    "Return the decoded quoted field followed by an empty last field."
+   ]
+  },
+  {
+   "id": "VI08",
+   "condition": "A quoted field containing consecutive escaped double-quote pairs.",
+   "behavior": "Decode each consecutive pair into one literal double quote.",
+   "row": [
+    "VI08",
+    "A quoted field containing consecutive escaped double-quote pairs.",
+    "Decode each consecutive pair into one literal double quote."
+   ]
+  },
+  {
+   "id": "VI09",
+   "condition": "A quoted field containing only spaces, or an unquoted field containing only spaces.",
+   "behavior": "Preserve the spaces without treating the field as empty.",
+   "row": [
+    "VI09",
+    "A quoted field containing only spaces, or an unquoted field containing only spaces.",
+    "Preserve the spaces without treating the field as empty."
+   ]
+  },
+  {
+   "id": "I01",
+   "condition": "A double quote occurs within an unquoted field after one or more non-quote characters.",
+   "behavior": "Return `Invalid`.",
+   "row": [
+    "I01",
+    "A double quote occurs within an unquoted field after one or more non-quote characters.",
+    "Return `Invalid`."
+   ]
+  },
+  {
+   "id": "I02",
+   "condition": "A quoted field begins with an opening double quote but reaches the end of the input without a matching closing double quote.",
+   "behavior": "Return `Invalid`.",
+   "row": [
+    "I02",
+    "A quoted field begins with an opening double quote but reaches the end of the input without a matching closing double quote.",
+    "Return `Invalid`."
+   ]
+  },
+  {
+   "id": "I03",
+   "condition": "A closing double quote is followed by printable non-space characters other than a delimiter comma before the field ends.",
+   "behavior": "Return `Invalid`.",
+   "row": [
+    "I03",
+    "A closing double quote is followed by printable non-space characters other than a delimiter comma before the field ends.",
+    "Return `Invalid`."
+   ]
+  },
+  {
+   "id": "I04",
+   "condition": "A closing double quote is followed by one or more spaces before a delimiter or the end of the input.",
+   "behavior": "Return `Invalid`.",
+   "row": [
+    "I04",
+    "A closing double quote is followed by one or more spaces before a delimiter or the end of the input.",
+    "Return `Invalid`."
+   ]
+  },
+  {
+   "id": "I05",
+   "condition": "An embedded CRLF sequence occurs outside a quoted field and is not a terminal record separator.",
+   "behavior": "Return `Invalid`.",
+   "row": [
+    "I05",
+    "An embedded CRLF sequence occurs outside a quoted field and is not a terminal record separator.",
+    "Return `Invalid`."
+   ]
+  },
+  {
+   "id": "I06",
+   "condition": "An unquoted field contains a nonprintable ASCII character other than CR or LF.",
+   "behavior": "Return `Invalid`.",
+   "row": [
+    "I06",
+    "An unquoted field contains a nonprintable ASCII character other than CR or LF.",
+    "Return `Invalid`."
+   ]
+  },
+  {
+   "id": "I07",
+   "condition": "A quoted field contains a nonprintable ASCII character other than CR or LF.",
+   "behavior": "Return `Invalid`.",
+   "row": [
+    "I07",
+    "A quoted field contains a nonprintable ASCII character other than CR or LF.",
+    "Return `Invalid`."
+   ]
+  },
+  {
+   "id": "I08",
+   "condition": "An opening double quote is preceded by one or more spaces within the same field.",
+   "behavior": "Return `Invalid`.",
+   "row": [
+    "I08",
+    "An opening double quote is preceded by one or more spaces within the same field.",
+    "Return `Invalid`."
+   ]
+  },
+  {
+   "id": "I09",
+   "condition": "A quoted field contains escaped double-quote pairs but lacks a matching closing double quote.",
+   "behavior": "Return `Invalid`.",
+   "row": [
+    "I09",
+    "A quoted field contains escaped double-quote pairs but lacks a matching closing double quote.",
+    "Return `Invalid`."
+   ]
+  },
+  {
+   "id": "II01",
+   "condition": "One or more correctly formed fields are followed by a field containing a bare double quote.",
+   "behavior": "Return `Invalid` for the entire record.",
+   "row": [
+    "II01",
+    "One or more correctly formed fields are followed by a field containing a bare double quote.",
+    "Return `Invalid` for the entire record."
+   ]
+  },
+  {
+   "id": "II02",
+   "condition": "One or more correctly formed fields are followed by an unmatched quoted field.",
+   "behavior": "Return `Invalid` for the entire record.",
+   "row": [
+    "II02",
+    "One or more correctly formed fields are followed by an unmatched quoted field.",
+    "Return `Invalid` for the entire record."
+   ]
+  },
+  {
+   "id": "II03",
+   "condition": "A quoted field contains valid embedded commas, escaped quotes, or CRLF sequences but is followed by illegal text after its closing quote.",
+   "behavior": "Return `Invalid` for the entire record.",
+   "row": [
+    "II03",
+    "A quoted field contains valid embedded commas, escaped quotes, or CRLF sequences but is followed by illegal text after its closing quote.",
+    "Return `Invalid` for the entire record."
+   ]
+  },
+  {
+   "id": "II04",
+   "condition": "A record contains a valid embedded CRLF inside a quoted field and another CRLF outside quoted fields, where the latter is not a terminal separator.",
+   "behavior": "Return `Invalid`.",
+   "row": [
+    "II04",
+    "A record contains a valid embedded CRLF inside a quoted field and another CRLF outside quoted fields, where the latter is not a terminal separator.",
+    "Return `Invalid`."
+   ]
+  },
+  {
+   "id": "II05",
+   "condition": "A quoted field contains valid escaped quotes or embedded CRLF sequences together with a prohibited nonprintable ASCII character.",
+   "behavior": "Return `Invalid`.",
+   "row": [
+    "II05",
+    "A quoted field contains valid escaped quotes or embedded CRLF sequences together with a prohibited nonprintable ASCII character.",
+    "Return `Invalid`."
+   ]
+  },
+  {
+   "id": "II06",
+   "condition": "A record contains empty fields and at least one malformed quoted or unquoted field.",
+   "behavior": "Return `Invalid` for the entire record.",
+   "row": [
+    "II06",
+    "A record contains empty fields and at least one malformed quoted or unquoted field.",
+    "Return `Invalid` for the entire record."
+   ]
+  },
+  {
+   "id": "II07",
+   "condition": "A record contains a malformed field and ends with a delimiter comma outside quoted fields.",
+   "behavior": "Return `Invalid`; the empty last field does not make the malformed record valid.",
+   "row": [
+    "II07",
+    "A record contains a malformed field and ends with a delimiter comma outside quoted fields.",
+    "Return `Invalid`; the empty last field does not make the malformed record valid."
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "partition": "V01",
+   "row": [
+    "V01",
+    "`'abc'`",
+    "`['abc']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "abc",
+   "expected": {
+    "value": [
+     "abc"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B1"
+   ],
+   "oracle": {
+    "value": [
+     "abc"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V02",
+   "row": [
+    "V02",
+    "`'abc,def,ghi'`",
+    "`['abc', 'def', 'ghi']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "abc,def,ghi",
+   "expected": {
+    "value": [
+     "abc",
+     "def",
+     "ghi"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B1",
+    "B2"
+   ],
+   "oracle": {
+    "value": [
+     "abc",
+     "def",
+     "ghi"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V03",
+   "row": [
+    "V03",
+    "`',abc'`",
+    "`['', 'abc']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": ",abc",
+   "expected": {
+    "value": [
+     "",
+     "abc"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B1",
+    "B2",
+    "B3"
+   ],
+   "oracle": {
+    "value": [
+     "",
+     "abc"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V04",
+   "row": [
+    "V04",
+    "`'abc,,def'`",
+    "`['abc', '', 'def']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "abc,,def",
+   "expected": {
+    "value": [
+     "abc",
+     "",
+     "def"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "oracle": {
+    "value": [
+     "abc",
+     "",
+     "def"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V05",
+   "row": [
+    "V05",
+    "`'abc,'`",
+    "`['abc', '']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "abc,",
+   "expected": {
+    "value": [
+     "abc",
+     ""
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B1",
+    "B2",
+    "B5"
+   ],
+   "oracle": {
+    "value": [
+     "abc",
+     ""
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V06",
+   "row": [
+    "V06",
+    "`',,'`",
+    "`['', '', '']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": ",,",
+   "expected": {
+    "value": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B2",
+    "B3",
+    "B4",
+    "B5"
+   ],
+   "oracle": {
+    "value": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V07",
+   "row": [
+    "V07",
+    "`'\"abc\"'`",
+    "`['abc']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"abc\"",
+   "expected": {
+    "value": [
+     "abc"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B6"
+   ],
+   "oracle": {
+    "value": [
+     "abc"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V08",
+   "row": [
+    "V08",
+    "`'\"\"'`",
+    "`['']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"\"",
+   "expected": {
+    "value": [
+     ""
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B7"
+   ],
+   "oracle": {
+    "value": [
+     ""
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V09",
+   "row": [
+    "V09",
+    "`'\"a,b\"'`",
+    "`['a,b']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"a,b\"",
+   "expected": {
+    "value": [
+     "a,b"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B8"
+   ],
+   "oracle": {
+    "value": [
+     "a,b"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V10",
+   "row": [
+    "V10",
+    "`'\"a\"\"b\"'`",
+    "`['a\"b']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"a\"\"b\"",
+   "expected": {
+    "value": [
+     "a\"b"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B10"
+   ],
+   "oracle": {
+    "value": [
+     "a\"b"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V11",
+   "row": [
+    "V11",
+    "`'\"a\\r\\nb\"'`",
+    "`['a\\r\\nb']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"a\r\nb\"",
+   "expected": {
+    "value": [
+     "a\r\nb"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B9"
+   ],
+   "oracle": {
+    "value": [
+     "a\r\nb"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V12",
+   "row": [
+    "V12",
+    "`' a b '`",
+    "`[' a b ']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": " a b ",
+   "expected": {
+    "value": [
+     " a b "
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B1",
+    "B11"
+   ],
+   "oracle": {
+    "value": [
+     " a b "
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "V13",
+   "row": [
+    "V13",
+    "`'\" a b \"'`",
+    "`[' a b ']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\" a b \"",
+   "expected": {
+    "value": [
+     " a b "
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B6"
+   ],
+   "oracle": {
+    "value": [
+     " a b "
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "VI01",
+   "row": [
+    "VI01",
+    "`'abc,\"def\",ghi'`",
+    "`['abc', 'def', 'ghi']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "abc,\"def\",ghi",
+   "expected": {
+    "value": [
+     "abc",
+     "def",
+     "ghi"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B1",
+    "B2",
+    "B6"
+   ],
+   "oracle": {
+    "value": [
+     "abc",
+     "def",
+     "ghi"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "VI02",
+   "row": [
+    "VI02",
+    "`'\"\",,abc'`",
+    "`['', '', 'abc']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"\",,abc",
+   "expected": {
+    "value": [
+     "",
+     "",
+     "abc"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B1",
+    "B2",
+    "B4",
+    "B7"
+   ],
+   "oracle": {
+    "value": [
+     "",
+     "",
+     "abc"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "VI03",
+   "row": [
+    "VI03",
+    "`'\"a,b\"\"c\"'`",
+    "`['a,b\"c']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"a,b\"\"c\"",
+   "expected": {
+    "value": [
+     "a,b\"c"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B10",
+    "B8"
+   ],
+   "oracle": {
+    "value": [
+     "a,b\"c"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "VI04",
+   "row": [
+    "VI04",
+    "`'\"a,b\\r\\nc\"'`",
+    "`['a,b\\r\\nc']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"a,b\r\nc\"",
+   "expected": {
+    "value": [
+     "a,b\r\nc"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B8",
+    "B9"
+   ],
+   "oracle": {
+    "value": [
+     "a,b\r\nc"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "VI05",
+   "row": [
+    "VI05",
+    "`'\"a\"\"b\\r\\nc\"'`",
+    "`['a\"b\\r\\nc']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"a\"\"b\r\nc\"",
+   "expected": {
+    "value": [
+     "a\"b\r\nc"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B10",
+    "B9"
+   ],
+   "oracle": {
+    "value": [
+     "a\"b\r\nc"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "VI06",
+   "row": [
+    "VI06",
+    "`'\"a,b\"\"c\\r\\nd\"'`",
+    "`['a,b\"c\\r\\nd']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"a,b\"\"c\r\nd\"",
+   "expected": {
+    "value": [
+     "a,b\"c\r\nd"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B10",
+    "B8",
+    "B9"
+   ],
+   "oracle": {
+    "value": [
+     "a,b\"c\r\nd"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "VI07",
+   "row": [
+    "VI07",
+    "`'\"abc\",'`",
+    "`['abc', '']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"abc\",",
+   "expected": {
+    "value": [
+     "abc",
+     ""
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B2",
+    "B5",
+    "B6"
+   ],
+   "oracle": {
+    "value": [
+     "abc",
+     ""
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "VI08",
+   "row": [
+    "VI08",
+    "`'\"a\"\"\"\"b\"'`",
+    "`['a\"\"b']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"a\"\"\"\"b\"",
+   "expected": {
+    "value": [
+     "a\"\"b"
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B10"
+   ],
+   "oracle": {
+    "value": [
+     "a\"\"b"
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "VI09",
+   "row": [
+    "VI09",
+    "`'   '`",
+    "`['   ']`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "   ",
+   "expected": {
+    "value": [
+     "   "
+    ]
+   },
+   "in_domain": true,
+   "reference": [
+    "B1",
+    "B11"
+   ],
+   "oracle": {
+    "value": [
+     "   "
+    ]
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "I01",
+   "row": [
+    "I01",
+    "`'ab\"cd'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "ab\"cd",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B12"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "I02",
+   "row": [
+    "I02",
+    "`'\"abc'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"abc",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B13"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "I03",
+   "row": [
+    "I03",
+    "`'\"abc\"def'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"abc\"def",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B14"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "I04",
+   "row": [
+    "I04",
+    "`'\"abc\" ,def'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"abc\" ,def",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B14"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "I05",
+   "row": [
+    "I05",
+    "`'abc\\r\\ndef'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "abc\r\ndef",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B15"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "I06",
+   "row": [
+    "I06",
+    "`'ab\\tcd'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "ab\tcd",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B16"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "I07",
+   "row": [
+    "I07",
+    "`'\"ab\\x00cd\"'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"ab\u0000cd\"",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B17"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "I08",
+   "row": [
+    "I08",
+    "`' \"abc\"'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": " \"abc\"",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B12"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "I09",
+   "row": [
+    "I09",
+    "`'\"a\"\"b'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"a\"\"b",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B13"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "II01",
+   "row": [
+    "II01",
+    "`'abc,de\"f'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "abc,de\"f",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B12"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "II02",
+   "row": [
+    "II02",
+    "`'abc,\"def'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "abc,\"def",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B13"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "II03",
+   "row": [
+    "II03",
+    "`'\"a,b\"x'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"a,b\"x",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B14"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "II04",
+   "row": [
+    "II04",
+    "`'\"a\\r\\nb\",c\\r\\nd'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"a\r\nb\",c\r\nd",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B15"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "II05",
+   "row": [
+    "II05",
+    "`'\"a\"\"b\\tc\"'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "\"a\"\"b\tc\"",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B17"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "II06",
+   "row": [
+    "II06",
+    "`'abc,,de\"f'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "abc,,de\"f",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B12"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  },
+  {
+   "partition": "II07",
+   "row": [
+    "II07",
+    "`'ab\"cd,'`",
+    "`Invalid`"
+   ],
+   "header": [
+    "Partition ID",
+    "Concrete input",
+    "Expected output"
+   ],
+   "input": "ab\"cd,",
+   "expected": {
+    "value": "Invalid"
+   },
+   "in_domain": true,
+   "reference": [
+    "B12"
+   ],
+   "oracle": {
+    "value": "Invalid"
+   },
+   "expected_matches_oracle": true
+  }
+ ]
+}
