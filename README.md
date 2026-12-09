@@ -18,6 +18,7 @@ The repository is private until submission. It will become the replication packa
 | `Dataset/ReferenceImpl/` | Oracles and the verification scripts for the ground truth |
 | `Dataset/Evaluation/` | Annotation format and the metrics script |
 | [Dataset/Runner/](Dataset/Runner/README.md) | Run kit: qwen runner script, Sonnet run files generator, run log sync (guide in Vietnamese) |
+| [Dataset/Freeze/](Dataset/Freeze/README.md) | Ground truth freeze: automated checks, review forms, freeze script (guide in Vietnamese) |
 | `Dataset/Result/` | Raw run outputs: `Pilot/`, `FormatCheck/`, `Main/` per model |
 | `Dataset/Reports/` | Verification and pilot reports |
 | [Dataset/MANIFEST.md](Dataset/MANIFEST.md) | File inventory and change history |
@@ -40,5 +41,5 @@ python Dataset/Evaluation/selftest/run_selftest.py
 ## Rules for this repository
 
 - Text files are stored with LF line endings (`.gitattributes`), so file hashes match on every machine.
-- The ground truth is frozen with a git tag before the first main run. After the tag, changes to `Dataset/GroundTruth/` go through the review log.
+- The ground truth is frozen with a git tag (`gt-freeze-*`) before the first main run; `Dataset/GroundTruth/FREEZE.md` records the SHA-256 of every locked file. After the tag, changes to locked files go through the decision log and a new freeze.
 - Third-party papers (PDF) are not stored here; the reference list links to them.
