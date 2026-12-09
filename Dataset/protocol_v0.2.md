@@ -51,6 +51,22 @@ Within each reported group, use the same N eligible runs for observed F(k) and F
 
 The proposed eligible-run gate requires both stage outcomes to be recorded and sufficiently intact for assessment. Log technical failures and missing artifacts outside the rate denominator with reasons. A complete, identifiable model response may explicitly refuse, omit a partition or supply no tests. Assess the observable omissions according to the rubric and preserve incomplete fields and types as applicable. A parseable stage with no relevant units can produce zero opportunities. Finalize the transport-failure, empty-response, and assessability rules and reconcile them against real pilot examples before freezing the protocol.
 
+## Amendment 2026-12-09: models and Main run procedure
+
+**Models.** Main uses two models: Claude Sonnet 5.5 through claude.ai (Free plan, operated by hand) and `qwen3.5:4b` through the local Ollama API (operated by script, `Runner/run_qwen.py`). Thinking or extended thinking is off for both, and web search and memory are off for Sonnet. Configurations are recorded in [model_setup.md](model_setup.md). The nine pilot runs used ChatGPT on the web; their `GPT-6` label could not be verified from the interface. Report every rate per model; a comparison between the two models is descriptive.
+
+**Prompt content.** Send the Stage 1 instruction, a line break, and the contract paragraph from [requirements.md](requirements.md) up to but not including its `Source:` sentence. The pilot prompts included the source sentence (a recorded pilot deviation). `Runner/runkit.py` builds the prompts from this file and from requirements.md, so the text sent by hand and by script is identical.
+
+**Run IDs and files.** Main run IDs are `R01-S-1` … `R15-S-3` for Sonnet and `R01-Q-1` … `R15-Q-3` for qwen. Files are `Result/Main/<sonnet|qwen>/R01_Run01.md`; the qwen runner also stores the raw API responses under `Result/Main/qwen/raw/`. Before Main, each model answers P01–P03 once (`P01-S-F`, `P01-Q-F`, files under `Result/FormatCheck/`). These format-check runs confirm that the model returns both stages and that the run procedure works. They are not scored or pooled with pilot or Main, and they cannot lead to changes in contracts, prompts or references. The earlier qwen trial in the Ollama app with thinking on is `Result/Pilot/test_ollama.md` (`P01-Q-T0`), kept for the record only. `Runner/sync_run_log.py` copies each file's header into [run_log.csv](run_log.csv), so runners do not edit the log by hand.
+
+**Technical failures.** A run attempt fails technically when the interface or connection errors, a response is empty, a response stops before it is complete (the qwen runner reports `done_reason = length`; a web response that stops mid-table), or a stage cannot be sent. A failed attempt is logged with its reason and excluded from all denominators, and the run is repeated in a new conversation with `attempt` increased by one, at most three attempts. Do not send "continue" or any other extra message. When a usage limit stops a run after Stage 1 is complete, send Stage 2 later in the same conversation and note the delay; this is not a failure. A complete response that refuses, omits partitions, has no table, or gives no tests is not a technical failure: it is kept and assessed under the rubric.
+
+**Linkage of out-of-scope tests.** A Stage 2 test that names a correctly identified generated partition establishes linkage for E3 even when its input is explicitly excluded, in the same way that a test with an input error does. The test is labeled `out_of_scope`, is NA for E4 and E5, and does not count toward correct-test coverage.
+
+**Blinding.** Before annotation, copies of the Main outputs are made with the header removed and the file renamed to a random code; the key is kept by a researcher who does not annotate. Response style can still reveal the model, which is reported as a limitation.
+
+**Freeze gate.** Main runs start only after the freeze tag (`gt-freeze-*`) exists. The qwen runner refuses R01–R15 without it; Sonnet runners check the tag in the repository before their first Main run.
+
 ## Review and freeze
 
 Record independent reviewers' draft decisions, disagreements, reconciliations and any exclusions. Freeze the contracts, Ground Truth, prompts, mapping and metric rules, and artifact hashes with researcher sign-off before Main. Use the revised paper's RQs on run frequency, affected units and co-occurrence. Preserve the nine pilot records and the original tracking template during later adjudication.
