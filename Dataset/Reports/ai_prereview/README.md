@@ -1,6 +1,8 @@
 # AI pre-review của ground truth (2026-12-09)
 
-**Đây không phải review của tác giả.** File này do một trợ lý AI (Claude, model `claude-fable-5-2`) viết theo yêu cầu của một thành viên nhóm, làm theo các bước trong [Freeze/review_guide.md](../../Freeze/review_guide.md). Nó không thay cho bước REVIEWED_BY_HUMAN, và không có quyết định "Đồng ý / Không đồng ý" nào ở đây được tính là quyết định của nhóm.
+**Đây không phải review của tác giả.** File này do một trợ lý AI (Claude, model `claude-fable-5-2`) viết theo yêu cầu của một thành viên nhóm, làm theo các bước trong [Freeze/review_guide.md](../../Freeze/review_guide.md). Không có quyết định "Đồng ý / Không đồng ý" nào ở đây được tính là quyết định của nhóm.
+
+**Cập nhật cùng ngày:** nhóm chọn không review riêng từng bài. File này là hồ sơ của bước REVIEWED_BY_AI ([Freeze/README.md](../../Freeze/README.md), bước 2). Bài nào chỉ qua bước này thì chưa được người review, và protocol cùng bài báo ghi rõ như vậy. Quyết định của nhóm về 9 điểm bên dưới nằm trong [decisions.md](decisions.md); hash của các file đã xem nằm trong [reviewed_files.json](reviewed_files.json).
 
 - Không sửa phiếu nào trong [GroundTruth/Review](../../GroundTruth/Review/), không sửa ground truth, fixture, register hay protocol. `freeze.py check` cho kết quả như trước: 18 bài `VERIFIED_BY_CODE`, phiếu `incomplete`.
 - Không mở `Result/Main/` hay `Result/FormatCheck/` (quy tắc 2 của guide).

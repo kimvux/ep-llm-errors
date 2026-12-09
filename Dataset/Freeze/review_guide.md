@@ -2,6 +2,8 @@
 
 File này hướng dẫn điền phiếu review trong [GroundTruth/Review](../GroundTruth/Review/). Quy trình freeze chung nằm trong [README.md](README.md).
 
+> Từ 2026-12-09 nhóm dùng đường AI review (bước 2 trong README) và không review riêng từng bài. Hướng dẫn này áp dụng khi một bài được tác giả review trên phiếu; bài đó khi xong sẽ có trạng thái REVIEWED_BY_HUMAN.
+
 Review là bước các tác giả kiểm tra lại đáp án chuẩn (ground truth) trước khi khóa. Đáp án đã được đối chiếu tự động với thư viện thật (.NET, CPython, các grammar), nên phần cần người là **các lựa chọn phương pháp**: chia partition mịn đến đâu, input sai nhiều điều kiện thì xếp vào đâu, input nào nằm ngoài phạm vi. Review ghi lại rằng nhóm đã đọc và chấp nhận các lựa chọn đó trước khi thấy output của model.
 
 ## Quy tắc

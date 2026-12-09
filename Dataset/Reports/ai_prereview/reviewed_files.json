@@ -1,0 +1,135 @@
+{
+  "reviewer": "Claude (claude-fable-5-2), an LLM-based assistant",
+  "date": "2026-12-09",
+  "commit": "9d082c9",
+  "report": "Reports/ai_prereview/README.md",
+  "note": "Hashes of the files the AI review covered. freeze.py compares them with the current files; a reference whose files changed must be reviewed again before this record is updated. No author reviewed these references individually.",
+  "references": {
+    "R01": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R01.md": "0235520920fe948698c48c755b1fed4fbcc7795e1875cabab9471835d6de3aa5",
+        "GroundTruth/Main/cases_R01_R05.json": "8536fbd39cbe0c54c14248f9d89c455ac8783d13b833778bd9b35359612491b8"
+      }
+    },
+    "R02": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R02.md": "a6e7ac4d992bc5258c73e5b5c91179fdb3592bf4811fd67f70e1871c1c652072",
+        "GroundTruth/Main/cases_R01_R05.json": "8536fbd39cbe0c54c14248f9d89c455ac8783d13b833778bd9b35359612491b8"
+      }
+    },
+    "R03": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R03.md": "7d478750e3d7260d9416a6dfbb04d19a95e6a63e2e1df65e7d5b5238b5f87ca3",
+        "GroundTruth/Main/cases_R01_R05.json": "8536fbd39cbe0c54c14248f9d89c455ac8783d13b833778bd9b35359612491b8"
+      }
+    },
+    "R04": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R04.md": "612d9bd8facb452645fccc8aa90eccb37fed074557d08b3de9d22208e2e662f4",
+        "GroundTruth/Main/cases_R01_R05.json": "8536fbd39cbe0c54c14248f9d89c455ac8783d13b833778bd9b35359612491b8"
+      }
+    },
+    "R05": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R05.md": "d5c4bda5c306cf085a63316873e520a3b36d718a69841384d48ebcd6376ae349",
+        "GroundTruth/Main/cases_R01_R05.json": "8536fbd39cbe0c54c14248f9d89c455ac8783d13b833778bd9b35359612491b8"
+      }
+    },
+    "R06": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R06.md": "346e407078d523050903ff2d9f3c7df1556c80e713b7dbfa35ef6b5848a76af7",
+        "GroundTruth/Main/cases_R06_R10.json": "7468af36a58d31117c3db65cdaab9f1d42500d6d45805fe7cbf783c2b92f8275"
+      }
+    },
+    "R07": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R07.md": "06dddec3212f7288487620a21a4a120ffa053156b7355977295192079ab3653c",
+        "GroundTruth/Main/cases_R06_R10.json": "7468af36a58d31117c3db65cdaab9f1d42500d6d45805fe7cbf783c2b92f8275"
+      }
+    },
+    "R08": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R08.md": "d298582a43f802ccfda13f98893d9c7e9234044bc3de0228a78d61ef975739bc",
+        "GroundTruth/Main/cases_R06_R10.json": "7468af36a58d31117c3db65cdaab9f1d42500d6d45805fe7cbf783c2b92f8275"
+      }
+    },
+    "R09": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R09.md": "9ce6d241a7f07a32a85448937cdb2825770e39418e68fa65aff3e21c5693d7f1",
+        "GroundTruth/Main/cases_R06_R10.json": "7468af36a58d31117c3db65cdaab9f1d42500d6d45805fe7cbf783c2b92f8275"
+      }
+    },
+    "R10": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R10.md": "b46e03c69e6becb24cce6db30793be9cf5836e84149b6dd51a23260d05133471",
+        "GroundTruth/Main/cases_R06_R10.json": "7468af36a58d31117c3db65cdaab9f1d42500d6d45805fe7cbf783c2b92f8275"
+      }
+    },
+    "R11": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R11.md": "f5dabd196624d73f6e09b0b58a0282de00beda5945569397b48d562b79c5ecda",
+        "GroundTruth/Main/cases_R11_R15.json": "680e51e2d5af510953024b39deea1989f6f7ca0e405feeab95bdbd8a4ed7b0cb"
+      }
+    },
+    "R12": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R12.md": "a74edb4de7600b6e2f3fc298e536fefa6f61dbf8a27387bb01c79ce688b32fca",
+        "GroundTruth/Main/cases_R11_R15.json": "680e51e2d5af510953024b39deea1989f6f7ca0e405feeab95bdbd8a4ed7b0cb"
+      }
+    },
+    "R13": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R13.md": "9e77f315f56f1873eda1bf46f310cc44308d28a329c0efa34cc88b96ced7b54b",
+        "GroundTruth/Main/cases_R11_R15.json": "680e51e2d5af510953024b39deea1989f6f7ca0e405feeab95bdbd8a4ed7b0cb"
+      }
+    },
+    "R14": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R14.md": "833396742d33d7c0c724240663626da771bc2495c5cf49601e76e09edd991e1e",
+        "GroundTruth/Main/cases_R11_R15.json": "680e51e2d5af510953024b39deea1989f6f7ca0e405feeab95bdbd8a4ed7b0cb"
+      }
+    },
+    "R15": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Main/R15.md": "bab95181ebfb046b5d091c337f21f716334908736139f1040ca8e4b7a2b394cd",
+        "GroundTruth/Main/cases_R11_R15.json": "680e51e2d5af510953024b39deea1989f6f7ca0e405feeab95bdbd8a4ed7b0cb"
+      }
+    },
+    "P01": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Pilot/P01.md": "f97e8cd181b8f9c9dd532a244f2f5deef8ae261ae907a1272a8d3d08efdbb8c9",
+        "GroundTruth/Pilot/cases_P01_P03.json": "681f5861e09ac14ac674a5bdfce94af8893c5b0f4cb5a25517bf923545c23671"
+      }
+    },
+    "P02": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Pilot/P02.md": "c4ce91cd194ec5b1f96986ac22bce60b4057647cb6187d7e1da4c205f77c3178",
+        "GroundTruth/Pilot/cases_P01_P03.json": "681f5861e09ac14ac674a5bdfce94af8893c5b0f4cb5a25517bf923545c23671"
+      }
+    },
+    "P03": {
+      "files": {
+        "requirements.md": "ba812f6c0990a6ff0f067b650adb6de8d4893c585f3a764114c1f66632ec821b",
+        "GroundTruth/Pilot/P03.md": "478d52482b8b4dc3b160bfa1574b71cc34fe16f1cb8673c61ecf6db608af5ac5",
+        "GroundTruth/Pilot/cases_P01_P03.json": "681f5861e09ac14ac674a5bdfce94af8893c5b0f4cb5a25517bf923545c23671"
+      }
+    }
+  }
+}

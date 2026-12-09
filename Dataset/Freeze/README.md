@@ -2,7 +2,9 @@
 
 Freeze khóa ground truth, fixture, verifier, prompt và luật chấm trước khi chạy Main. Mỗi reference đi qua bốn trạng thái, ghi ở cột Status của các register `GroundTruth/review_decisions*.md`:
 
-DRAFT → VERIFIED_BY_CODE → REVIEWED_BY_HUMAN → FROZEN
+DRAFT → VERIFIED_BY_CODE → REVIEWED_BY_AI → FROZEN
+
+Bài nào được tác giả review trên phiếu thì ở bước thứ ba có trạng thái REVIEWED_BY_HUMAN thay cho REVIEWED_BY_AI.
 
 Xem trạng thái hiện tại và những gì còn thiếu (chạy từ thư mục gốc của repo):
 
@@ -28,25 +30,34 @@ python Dataset/Freeze/run_checks.py --python "py -3.14" --pwsh pwsh --record
 
 Không có PowerShell 7 thì R01 và R02 không qua được bước này. Không có Python 3.14 thì P01, R03, R06, R07 chỉ qua được khi nhóm quyết định chấp nhận khác biệt phiên bản (`--accept-runtime-difference`).
 
-## Bước 2. REVIEWED_BY_HUMAN (các tác giả review)
+## Bước 2. REVIEWED_BY_AI (AI review, nhóm quyết các điểm mở)
 
-Phiếu review nằm trong [GroundTruth/Review](../GroundTruth/Review/): mỗi bài một phiếu `review_Rxx.md`, cộng phiếu duyệt protocol `review_protocol.md`.
+Ngày 2026-12-09 nhóm chọn không review riêng từng bài (chờ duyệt ở mục P13 của phiếu protocol). Thay vào đó một trợ lý AI đã review cả 18 bài theo các bước của [review_guide.md](review_guide.md): tự chia partition trước khi mở bảng chuẩn, so với bảng chuẩn, tính lại mọi fixture trong phạm vi. Hồ sơ nằm trong [Reports/ai_prereview](../Reports/ai_prereview/README.md). **Đây không phải review của người**, và bài báo phải nêu điều này là một hạn chế (đã ghi trong protocol và bản thảo).
 
-**Reviewer đọc [review_guide.md](review_guide.md) trước:** quy tắc, 8 bước cho một phiếu, ví dụ đầy đủ với R02, và cách xử lý khi không đồng ý.
+Việc nhóm cần làm:
 
-**Ai review:** các tác giả, nên làm trong buổi họp nhóm (mỗi buổi 5–6 bài). Mỗi phiếu ghi bản nháp tự chia partition, người tham gia, và việc dùng AI nếu có. Không xem output của Sonnet hay qwen trước khi review xong. Chi tiết trong [review_guide.md](review_guide.md).
+1. Đọc mục "Điểm cần nhóm xem" trong [Reports/ai_prereview/README.md](../Reports/ai_prereview/README.md).
+2. Ghi quyết định cho từng điểm trong [Reports/ai_prereview/decisions.md](../Reports/ai_prereview/decisions.md). Phần này do người điền.
+3. Nếu có sửa ground truth: sửa, chạy lại `run_checks.py --record`, thêm một dòng vào decision log của register. Bài bị sửa phải được AI review lại, rồi cập nhật hash của bài đó trong `Reports/ai_prereview/reviewed_files.json`; cho tới lúc đó `freeze.py check` báo `changed`.
+4. Ghi nhận:
 
-**Khi có bất đồng:** nhóm quyết định rồi ghi vào mục C của phiếu (mỗi mục "Không đồng ý" một dòng). Nếu phải sửa ground truth: sửa, chạy lại `run_checks.py --record`, thêm một dòng vào decision log của register, xem lại phần đã sửa, rồi chạy `python Dataset/Freeze/freeze.py rehash Rxx` để ghi hash mới vào phiếu. Sau đó đổi Kết luận thành `REVIEWED_BY_HUMAN`.
+```
+python Dataset/Freeze/freeze.py mark-ai-reviewed
+```
 
-**Ghi nhận:** khi phiếu đã đủ, chạy
+Lệnh chuyển các bài đang ở VERIFIED_BY_CODE, có hồ sơ AI review còn khớp hash, sang REVIEWED_BY_AI và ghi vào decision log rằng không có tác giả review riêng các bài này.
+
+**Phiếu protocol:** cả nhóm cùng xem `review_protocol.md` (P1–P14). P13 duyệt việc dùng AI review thay cho review của tác giả, P14 xác nhận nhóm đã quyết các điểm ở bước 2. Nhóm đã quyết định không chấm thử pilot (mục P12); P10 và P11 chốt độ mịn P01 và cách đọc P02 mà không chấm thử. Mỗi thành viên đồng ý thì thêm một dòng ở mục C (Ký duyệt). Nếu protocol bị sửa sau khi tạo phiếu, script báo `changed` và nhóm phải duyệt lại.
+
+### Đường khác: tác giả review một bài
+
+Nếu nhóm muốn tự review một bài, điền phiếu `GroundTruth/Review/review_Rxx.md` theo [review_guide.md](review_guide.md) (bản nháp tự chia, người tham gia, việc dùng AI; không xem output của Sonnet hay qwen trước khi review xong), rồi chạy
 
 ```
 python Dataset/Freeze/freeze.py mark-reviewed
 ```
 
-Lệnh chuyển các bài có phiếu đủ và đang ở VERIFIED_BY_CODE sang REVIEWED_BY_HUMAN, và ghi tên reviewer vào decision log.
-
-**Phiếu protocol:** cả nhóm cùng xem `review_protocol.md`. Nhóm đã quyết định không chấm thử pilot (mục P12); P10 và P11 chốt độ mịn P01 và cách đọc P02 mà không chấm thử. Mỗi thành viên đồng ý thì thêm một dòng ở mục C (Ký duyệt). Nếu protocol bị sửa sau khi tạo phiếu, script báo `changed` và nhóm phải duyệt lại.
+Lệnh chuyển các bài có phiếu đủ và đang ở VERIFIED_BY_CODE sang REVIEWED_BY_HUMAN, và ghi tên reviewer vào decision log. Khi có bất đồng: nhóm quyết định rồi ghi vào mục C của phiếu; nếu phải sửa ground truth thì sửa, chạy lại `run_checks.py --record`, thêm một dòng vào decision log, xem lại phần đã sửa, rồi chạy `python Dataset/Freeze/freeze.py rehash Rxx`.
 
 ## Bước 3. FROZEN
 
@@ -56,7 +67,7 @@ Khi `freeze.py check` báo `READY to freeze R01-R15`:
 python Dataset/Freeze/freeze.py freeze --tag gt-freeze-v1 --python "py -3.14" --pwsh pwsh
 ```
 
-Lệnh chạy lại toàn bộ kiểm tra, chuyển các bài đã review sang FROZEN, và ghi [GroundTruth/FREEZE.md](../GroundTruth/FREEZE.md) với SHA-256 của mọi file bị khóa. Script không tự commit; nó in ra các lệnh git. Xem lại diff, rồi chạy các lệnh đó (commit, tạo tag, push cả tag).
+Lệnh chạy lại toàn bộ kiểm tra, chuyển các bài đã review (REVIEWED_BY_AI hoặc REVIEWED_BY_HUMAN) sang FROZEN, ghi trong FREEZE.md bài nào được review theo đường nào, và ghi [GroundTruth/FREEZE.md](../GroundTruth/FREEZE.md) với SHA-256 của mọi file bị khóa. Script không tự commit; nó in ra các lệnh git. Xem lại diff, rồi chạy các lệnh đó (commit, tạo tag, push cả tag).
 
 Sau khi tag được push, `run_qwen.py main` mới chạy được, và người chạy Sonnet bắt đầu Main. Trước mỗi buổi chạy Main, `run_qwen.py` tự kiểm tra các file bị khóa bằng `freeze.py verify`.
 

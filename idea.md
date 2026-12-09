@@ -24,7 +24,7 @@ Câu hỏi nghiên cứu:
 ## Cách thực hiện
 
 1. **Dataset:** 18 requirement viết lại từ API và chuẩn thật (.NET, Python, các RFC, SemVer, JSON Schema…). Gồm 3 bài pilot (P01–P03) và 15 bài Main (R01–R15), chia ba mức Simple, Medium, Complex.
-2. **Ground truth:** mỗi bài có bảng partition chuẩn, fixture và oracle chạy được. Ground truth được kiểm bằng oracle độc lập, mutation testing, kiểm tra bảng predicate, rồi reviewer độc lập, sau đó mới freeze (khóa phiên bản và hash).
+2. **Ground truth:** mỗi bài có bảng partition chuẩn, fixture và oracle chạy được. Ground truth được kiểm bằng oracle độc lập, mutation testing, kiểm tra bảng predicate, rồi một trợ lý AI review từng bài (không có tác giả review riêng từng bài; đây là hạn chế phải nêu trong bài báo), sau đó mới freeze (khóa phiên bản và hash).
 3. **Chạy model:** mỗi bài chạy 3 lần, mỗi lần một cuộc chat mới gồm 2 bước. Stage 1 xác định partition, Stage 2 sinh test cho từng partition. Mỗi model 45 run Main, hai model là 90 run.
 4. **Chấm điểm:** hai người chấm độc lập theo rubric E1–E5. Stage 1 được chấm cho E1/E2, Stage 2 cho E3–E5. Partition mà model tách mịn hơn chuẩn vẫn được tính là đúng. Script tính các chỉ số: tần suất lỗi theo run F(k), tỉ lệ unit lỗi Q(k), đồng xuất hiện lỗi, độ phủ, và khoảng tin cậy bằng cluster bootstrap.
 
@@ -49,7 +49,7 @@ Câu hỏi nghiên cứu:
 - **Pilot đã có bản chấm nháp (do AI chấm, chưa độc lập):** 9 run, 188 partition, 188 test, không lỗi E1–E5 theo cách đọc feature ([báo cáo](Dataset/Reports/pilot_readjudication_v0.2.md)).
 - **Chưa có kết quả Main:** 90 run Main (45 run cho mỗi model) chưa chạy.
 - **Còn phải làm:**
-  1. Cả nhóm họp review ground truth (theo [hướng dẫn review](Dataset/Freeze/review_guide.md); được dùng AI hỗ trợ nhưng phải khai trong phiếu), duyệt và ký phiếu protocol, rồi freeze (các bước và phiếu review ở [Dataset/Freeze](Dataset/Freeze/README.md); cả 18 bài đã qua bước kiểm bằng code ngày 2026-12-09, còn chờ review).
+  1. Nhóm đọc [AI review](Dataset/Reports/ai_prereview/README.md) của 18 bài, ghi quyết định cho 9 điểm nó nêu ra ([decisions.md](Dataset/Reports/ai_prereview/decisions.md)), duyệt và ký phiếu protocol, rồi freeze (các bước ở [Dataset/Freeze](Dataset/Freeze/README.md)). Tác giả không review riêng từng bài; cả 18 bài đã qua bước kiểm bằng code ngày 2026-12-09.
   2. Chạy format check Sonnet P01–P03 (qwen đã xong; bộ công cụ chạy và hướng dẫn ở [Dataset/Runner](Dataset/Runner/README.md)).
   3. Chạy 90 run Main (45 run cho mỗi model), chỉ sau khi có tag freeze.
   4. Hai người chấm độc lập rồi đối chiếu.

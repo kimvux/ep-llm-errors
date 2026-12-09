@@ -40,8 +40,11 @@ PROTOCOL_ITEMS = [
     ("Cách đọc độ phủ của P02 theo 17 feature (chốt mà không chấm thử pilot).", "GroundTruth/Pilot/P02.md"),
     ("Không cho hai người chấm thử pilot trước freeze; ca chưa rõ khi chấm Main được phân xử và ghi log "
      "(quyết định 2026-12-09).", "protocol_v0.2.md#amendment-2026-12-09-models-and-main-run-procedure"),
-    ("Ground truth được các tác giả review trong buổi họp nhóm; mỗi phiếu ghi bản nháp tự chia và việc dùng AI.",
+    ("Ground truth không được tác giả review từng bài. Mỗi bài được một trợ lý AI review (trạng thái "
+     "REVIEWED_BY_AI, hồ sơ ở Reports/ai_prereview); bài báo nêu rõ điều này là một hạn chế.",
      "protocol_v0.2.md#amendment-2026-12-09-models-and-main-run-procedure"),
+    ("Nhóm đã đọc các điểm AI review nêu ra và ghi quyết định cho từng điểm.",
+     "Reports/ai_prereview/decisions.md"),
 ]
 
 
