@@ -10,6 +10,9 @@ GT = DATASET / "GroundTruth"
 REVIEW = GT / "Review"
 REPORTS = DATASET / "Reports"
 FREEZE_FILE = GT / "FREEZE.md"
+AI_REVIEW = REPORTS / "ai_prereview"
+AI_MANIFEST = AI_REVIEW / "reviewed_files.json"
+AI_DECISIONS = AI_REVIEW / "decisions.md"
 
 MAIN_IDS = [f"R{i:02d}" for i in range(1, 16)]
 PILOT_IDS = ["P01", "P02", "P03"]
@@ -34,6 +37,7 @@ FROZEN_PATTERNS = [
     "GroundTruth/Main/*",
     "GroundTruth/Pilot/*",
     "GroundTruth/Review/*.md",
+    "Reports/ai_prereview/*",
     "ReferenceImpl/*.py",
     "ReferenceImpl/*.ps1",
     "ReferenceImpl/*.md",
@@ -46,7 +50,10 @@ FROZEN_PATTERNS = [
 ]
 EXCLUDED = {"GroundTruth/FREEZE.md"}  # earlier FREEZE_<tag>.md files are matched by GroundTruth/*.md and stay locked
 
-STATUSES = ["DRAFT", "VERIFIED_BY_CODE", "REVIEWED_BY_HUMAN", "FROZEN"]
+# A reference is reviewed either by the authors on a form (REVIEWED_BY_HUMAN) or by an LLM-based
+# assistant whose record is in Reports/ai_prereview (REVIEWED_BY_AI). Both can be frozen.
+STATUSES = ["DRAFT", "VERIFIED_BY_CODE", "REVIEWED_BY_HUMAN", "REVIEWED_BY_AI", "FROZEN"]
+REVIEWED = ("REVIEWED_BY_HUMAN", "REVIEWED_BY_AI")
 ROW = re.compile(r"^\| \[([PR]\d\d)\]\(([^)]*)\) \| (\w+) \|(.*)\|\s*$")
 
 

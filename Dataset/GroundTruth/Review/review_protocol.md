@@ -2,7 +2,7 @@
 
 Cả nhóm cùng xem phiếu này trước khi freeze. Freeze khóa cả luật chấm, prompt và quy trình chạy, không chỉ ground truth. Cách điền: xem [Freeze/review_guide.md](../../Freeze/review_guide.md).
 
-Protocol được duyệt: [protocol_v0.2.md](../../protocol_v0.2.md), SHA-256 lúc tạo phiếu `629b16df183be97992f8ae3c4bdcf8ac0b4f09556be8142b19def4330b3fcee0`.
+Protocol được duyệt: [protocol_v0.2.md](../../protocol_v0.2.md), SHA-256 lúc tạo phiếu `e9fa9e011ce2a6456c3169ad17397379a98ac2d3eca2eecb5cc4d239474740d7`.
 
 ## A. Các luật cần duyệt
 
@@ -20,7 +20,8 @@ Protocol được duyệt: [protocol_v0.2.md](../../protocol_v0.2.md), SHA-256 l
 | P10 | Độ mịn của P01: 3 obligation hành vi (n!, ValueError, TypeError) thay cho 7 lớp A1–A7. ([xem](../../GroundTruth/Pilot/P01.md)) | [Đồng ý / Không đồng ý] | |
 | P11 | Cách đọc độ phủ của P02 theo 17 feature (chốt mà không chấm thử pilot). ([xem](../../GroundTruth/Pilot/P02.md)) | [Đồng ý / Không đồng ý] | |
 | P12 | Không cho hai người chấm thử pilot trước freeze; ca chưa rõ khi chấm Main được phân xử và ghi log (quyết định 2026-12-09). ([xem](../../protocol_v0.2.md#amendment-2026-12-09-models-and-main-run-procedure)) | [Đồng ý / Không đồng ý] | |
-| P13 | Một tác giả review ground truth, có dùng báo cáo AI pre-review (đọc trước khi tự chia); 9 điểm trong báo cáo giữ nguyên ground truth; mỗi phiếu ghi việc dùng AI. ([xem](../../protocol_v0.2.md#amendment-2026-12-09-models-and-main-run-procedure)) | [Đồng ý / Không đồng ý] | |
+| P13 | Ground truth không được tác giả review từng bài. Mỗi bài được một trợ lý AI review (trạng thái REVIEWED_BY_AI, hồ sơ ở Reports/ai_prereview); bài báo nêu rõ điều này là một hạn chế. ([xem](../../protocol_v0.2.md#amendment-2026-12-09-models-and-main-run-procedure)) | [Đồng ý / Không đồng ý] | |
+| P14 | Nhóm đã đọc các điểm AI review nêu ra và ghi quyết định cho từng điểm. ([xem](../../Reports/ai_prereview/decisions.md)) | [Đồng ý / Không đồng ý] | |
 
 ## B. Bất đồng và cách xử lý
 

@@ -2,7 +2,8 @@
 
 Usage (from the repository root):
   python Dataset/Freeze/freeze.py check            # what is still missing; changes nothing
-  python Dataset/Freeze/freeze.py mark-reviewed    # VERIFIED_BY_CODE -> REVIEWED_BY_HUMAN for completed forms
+  python Dataset/Freeze/freeze.py mark-ai-reviewed # VERIFIED_BY_CODE -> REVIEWED_BY_AI for references with a current AI review record
+  python Dataset/Freeze/freeze.py mark-reviewed    # VERIFIED_BY_CODE -> REVIEWED_BY_HUMAN for completed author forms
   python Dataset/Freeze/freeze.py freeze --tag gt-freeze-v1
   python Dataset/Freeze/freeze.py verify           # compare files with the hashes in FREEZE.md
   python Dataset/Freeze/freeze.py rehash R02       # after re-reviewing changed files, refresh the form hashes
@@ -14,6 +15,7 @@ it prints the git commands for that.
 
 import argparse
 from datetime import date
+import json
 import re
 import subprocess
 import sys
@@ -97,23 +99,81 @@ def fk_filled(value):
     return bool(value.strip()) and not value.strip().startswith("[")
 
 
+def ai_manifest():
+    """The record of the AI review: reviewer, date, commit and the hashes of the files it covered."""
+    if not fk.AI_MANIFEST.exists():
+        return {}
+    return json.loads(fk.AI_MANIFEST.read_text(encoding="utf-8"))
+
+
+def assess_ai(rid, manifest):
+    """Return (state, problems) for the AI review record of one reference: missing, changed or complete."""
+    entry = manifest.get("references", {}).get(rid)
+    if not entry:
+        return "missing", ["no AI review record"]
+    changed = [p for p, h in entry["files"].items()
+               if not (fk.DATASET / p).exists() or fk.sha256(fk.DATASET / p) != h]
+    if changed:
+        return "changed", [f"{p} changed after the AI review; it must be reviewed again" for p in changed]
+    return "complete", []
+
+
+def assess_ai_decisions():
+    """Problems in Reports/ai_prereview/decisions.md: every point the AI review raised needs a group decision."""
+    if not fk.AI_DECISIONS.exists():
+        return ["no decisions.md"]
+    text = fk.AI_DECISIONS.read_text(encoding="utf-8")
+    info = dict(INFO.findall(text))
+    problems = [f"'{k}' empty" for k in ("Người quyết định", "Ngày") if not fk_filled(info.get(k, ""))]
+    rows = table_rows(section(text, "Quyết định"))
+    undecided = [r[0] for r in rows if len(r) < 5 or not fk_filled(r[3]) or not fk_filled(r[4])]
+    if not rows:
+        problems.append("no decision rows")
+    if undecided:
+        problems.append(f"{len(undecided)} points without a group decision ({', '.join(undecided)})")
+    return problems
+
+
+def reference_ready(status, form_state, ai_state):
+    if status == "REVIEWED_BY_HUMAN":
+        return form_state == "complete"
+    if status == "REVIEWED_BY_AI":
+        return ai_state == "complete"
+    if status == "FROZEN":
+        return form_state == "complete" or ai_state == "complete"
+    return False
+
+
 def readiness():
     rows = fk.register_rows()
+    manifest = ai_manifest()
     report = {}
     for rid in fk.MAIN_IDS + fk.PILOT_IDS:
         state, problems, info = assess_form(fk.REVIEW / f"review_{rid}.md")
-        report[rid] = (rows[rid]["status"], state, problems, info)
+        ai_state, ai_problems = assess_ai(rid, manifest)
+        report[rid] = (rows[rid]["status"], state, problems, info, ai_state, ai_problems)
     protocol = assess_form(fk.REVIEW / "review_protocol.md", protocol=True)
     return report, protocol
 
 
 def cmd_check(_):
     report, (pstate, pproblems, _) = readiness()
-    print(f"{'ID':4} {'status':18} {'form':12} problems")
-    for rid, (status, state, problems, _) in report.items():
-        print(f"{rid:4} {status:18} {state:12} {'; '.join(problems)}")
+    print(f"{'ID':4} {'status':18} {'author form':12} {'AI review':10} problems")
+    for rid, (status, state, problems, _, ai_state, ai_problems) in report.items():
+        if status == "REVIEWED_BY_AI" or (status == "FROZEN" and state != "complete"):
+            shown = ai_problems
+        elif status == "REVIEWED_BY_HUMAN" or ai_state != "complete":
+            shown = problems + (ai_problems if status != "REVIEWED_BY_HUMAN" else [])
+        else:
+            shown = ["not marked yet: run mark-ai-reviewed (or complete the author form and run mark-reviewed)"]
+        print(f"{rid:4} {status:18} {state:12} {ai_state:10} {'; '.join(shown)}")
     print(f"protocol form: {pstate} {'; '.join(pproblems)}")
-    ready = all(report[r][0] in ("REVIEWED_BY_HUMAN", "FROZEN") and report[r][1] == "complete" for r in fk.MAIN_IDS)
+    ready = all(reference_ready(report[r][0], report[r][1], report[r][4]) for r in fk.MAIN_IDS)
+    ai_route = [r for r in report if report[r][0] == "REVIEWED_BY_AI"]
+    dproblems = assess_ai_decisions()
+    print(f"AI review points: {'decided' if not dproblems else '; '.join(dproblems)}")
+    if ai_route and dproblems:
+        ready = False
     ready = ready and pstate == "complete"
     print("READY to freeze R01-R15" if ready else "NOT READY to freeze R01-R15")
     return 0 if ready else 1
@@ -123,7 +183,7 @@ def cmd_mark_reviewed(_):
     report, _ = readiness()
     today = date.today().isoformat()
     done = {}
-    for rid, (status, state, problems, info) in report.items():
+    for rid, (status, state, problems, info, _, _) in report.items():
         if state == "complete" and status == "VERIFIED_BY_CODE":
             fk.set_status(rid, "REVIEWED_BY_HUMAN")
             done.setdefault(fk.REGISTERS[rid], []).append(
@@ -134,6 +194,31 @@ def cmd_mark_reviewed(_):
         fk.append_log(path, today, ", ".join(e.split(" ")[0] for e in entries),
                       "REVIEWED_BY_HUMAN: " + "; ".join(entries) + " (forms in [Review](Review/)).")
     print("moved to REVIEWED_BY_HUMAN:", ", ".join(e for v in done.values() for e in v) or "none")
+    return 0
+
+
+def cmd_mark_ai_reviewed(_):
+    """Record that a reference was reviewed by an LLM-based assistant and not by an author."""
+    report, _ = readiness()
+    manifest = ai_manifest()
+    today = date.today().isoformat()
+    done = {}
+    for rid, (status, state, _, _, ai_state, ai_problems) in report.items():
+        if status != "VERIFIED_BY_CODE":
+            continue
+        if state == "complete":
+            print(f"{rid}: the author form is complete; use mark-reviewed")
+        elif ai_state == "complete":
+            fk.set_status(rid, "REVIEWED_BY_AI")
+            done.setdefault(fk.REGISTERS[rid], []).append(rid)
+        else:
+            print(f"{rid}: {'; '.join(ai_problems)}")
+    for path, ids in done.items():
+        fk.append_log(path, today, ", ".join(ids),
+                      f"REVIEWED_BY_AI: reviewed by {manifest['reviewer']} on {manifest['date']} at commit "
+                      f"`{manifest['commit']}` ([record](../Reports/ai_prereview/README.md)). "
+                      "No author reviewed these references individually.")
+    print("moved to REVIEWED_BY_AI:", ", ".join(r for v in done.values() for r in v) or "none")
     return 0
 
 
@@ -157,7 +242,9 @@ def cmd_freeze(args):
         sys.exit("Freeze stopped: an automated check failed.")
     report, (_, _, pinfo) = readiness()
     today = date.today().isoformat()
-    frozen = [r for r in fk.MAIN_IDS + fk.PILOT_IDS if report[r][0] == "REVIEWED_BY_HUMAN"]
+    frozen = [r for r in fk.MAIN_IDS + fk.PILOT_IDS
+              if report[r][0] in fk.REVIEWED and reference_ready(report[r][0], report[r][1], report[r][4])]
+    route = {"REVIEWED_BY_HUMAN": "author review (form)", "REVIEWED_BY_AI": "AI review, no author review"}
     by_register = {}
     for rid in frozen:
         fk.set_status(rid, "FROZEN")
@@ -178,9 +265,10 @@ def cmd_freeze(args):
         "",
         "## References",
         "",
-        "| Reference | Status |",
-        "|---|---|",
-        *[f"| {r} | {'FROZEN' if r in frozen or report[r][0] == 'FROZEN' else report[r][0] + ' (not frozen)'} |"
+        "| Reference | Status | Review before the freeze |",
+        "|---|---|---|",
+        *[f"| {r} | {'FROZEN' if r in frozen or report[r][0] == 'FROZEN' else report[r][0] + ' (not frozen)'} "
+          f"| {route.get(report[r][0], 'see the earlier freeze') if r in frozen or report[r][0] == 'FROZEN' else ''} |"
           for r in fk.MAIN_IDS + fk.PILOT_IDS],
         "",
         f"## Locked files ({len(files)})",
@@ -243,6 +331,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check")
     sub.add_parser("mark-reviewed")
+    sub.add_parser("mark-ai-reviewed")
     f = sub.add_parser("freeze")
     f.add_argument("--tag", required=True, help="for example gt-freeze-v1")
     f.add_argument("--python", default=sys.executable, help="interpreter for the final checks, e.g. \"py -3.14\"")
@@ -252,7 +341,8 @@ def main():
     r = sub.add_parser("rehash", help="update the hashes in one form after re-review")
     r.add_argument("form", help="R01 ... R15, P01 ... P03 or protocol")
     args = ap.parse_args()
-    handler = {"check": cmd_check, "mark-reviewed": cmd_mark_reviewed, "freeze": cmd_freeze, "verify": cmd_verify, "rehash": cmd_rehash}
+    handler = {"check": cmd_check, "mark-reviewed": cmd_mark_reviewed,
+               "mark-ai-reviewed": cmd_mark_ai_reviewed, "freeze": cmd_freeze, "verify": cmd_verify, "rehash": cmd_rehash}
     sys.exit(handler[args.cmd](args))
 
 
