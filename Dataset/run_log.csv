@@ -60,48 +60,48 @@ R14-S-3,R14,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R14_Run03.md,"claude.a
 R15-S-1,R15,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R15_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
 R15-S-2,R15,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R15_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
 R15-S-3,R15,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R15_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R01-Q-1,R01,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R01-Q-2,R01,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R01-Q-3,R01,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R02-Q-1,R02,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R02-Q-2,R02,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R02-Q-3,R02,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R03-Q-1,R03,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R03-Q-2,R03,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R03-Q-3,R03,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R04-Q-1,R04,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R04-Q-2,R04,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R04-Q-3,R04,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R05-Q-1,R05,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R05-Q-2,R05,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R05-Q-3,R05,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R06-Q-1,R06,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R06-Q-2,R06,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R06-Q-3,R06,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R07-Q-1,R07,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R07-Q-2,R07,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R07-Q-3,R07,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R08-Q-1,R08,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R08-Q-2,R08,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R08-Q-3,R08,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R09-Q-1,R09,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R09-Q-2,R09,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R09-Q-3,R09,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R10-Q-1,R10,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R10-Q-2,R10,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R10-Q-3,R10,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R11-Q-1,R11,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R11-Q-2,R11,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R11-Q-3,R11,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R12-Q-1,R12,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R12-Q-2,R12,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R12-Q-3,R12,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R13-Q-1,R13,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R13-Q-2,R13,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R13-Q-3,R13,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R14-Q-1,R14,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R14-Q-2,R14,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R14-Q-3,R14,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R15-Q-1,R15,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R15-Q-2,R15,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-R15-Q-3,R15,main,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+R01-Q-1,R01,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R01_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T18:56:03+07:00,2026-12-09T18:56:39+07:00,1,ok,M1
+R01-Q-2,R01,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R01_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T18:56:39+07:00,2026-12-09T18:57:12+07:00,1,ok,M1
+R01-Q-3,R01,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R01_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T18:57:12+07:00,2026-12-09T18:57:44+07:00,1,ok,M1
+R02-Q-1,R02,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R02_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T18:57:44+07:00,2026-12-09T18:58:11+07:00,1,ok,M1
+R02-Q-2,R02,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R02_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T18:58:11+07:00,2026-12-09T18:58:50+07:00,1,ok,M1
+R02-Q-3,R02,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R02_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T18:58:50+07:00,2026-12-09T18:59:31+07:00,1,ok,M1
+R03-Q-1,R03,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R03_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T18:59:31+07:00,2026-12-09T19:00:19+07:00,1,ok,M1
+R03-Q-2,R03,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R03_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:00:19+07:00,2026-12-09T19:01:03+07:00,1,ok,M1
+R03-Q-3,R03,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R03_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:01:03+07:00,2026-12-09T19:01:41+07:00,1,ok,M1
+R04-Q-1,R04,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R04_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:01:41+07:00,2026-12-09T19:02:18+07:00,1,ok,M1
+R04-Q-2,R04,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R04_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:02:18+07:00,2026-12-09T19:02:59+07:00,1,ok,M1
+R04-Q-3,R04,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R04_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:02:59+07:00,2026-12-09T19:03:49+07:00,1,ok,M1
+R05-Q-1,R05,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R05_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:03:49+07:00,2026-12-09T19:04:23+07:00,1,ok,M1
+R05-Q-2,R05,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R05_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:04:23+07:00,2026-12-09T19:05:31+07:00,1,ok,M1
+R05-Q-3,R05,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R05_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:05:31+07:00,2026-12-09T19:06:10+07:00,1,ok,M1
+R06-Q-1,R06,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R06_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:06:10+07:00,2026-12-09T19:06:56+07:00,1,ok,M1
+R06-Q-2,R06,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R06_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:06:56+07:00,2026-12-09T19:07:34+07:00,1,ok,M1
+R06-Q-3,R06,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R06_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:07:34+07:00,2026-12-09T19:09:24+07:00,1,ok,M1
+R07-Q-1,R07,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R07_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:09:24+07:00,2026-12-09T19:10:48+07:00,1,ok,M1
+R07-Q-2,R07,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R07_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:10:48+07:00,2026-12-09T19:11:25+07:00,1,ok,M1
+R07-Q-3,R07,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R07_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:11:25+07:00,2026-12-09T19:12:21+07:00,1,ok,M1
+R08-Q-1,R08,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R08_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:12:21+07:00,2026-12-09T19:12:54+07:00,1,ok,M1
+R08-Q-2,R08,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R08_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:12:54+07:00,2026-12-09T19:13:51+07:00,1,ok,M1
+R08-Q-3,R08,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R08_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:13:51+07:00,2026-12-09T19:14:25+07:00,1,ok,M1
+R09-Q-1,R09,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R09_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:14:25+07:00,2026-12-09T19:14:54+07:00,1,ok,M1
+R09-Q-2,R09,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R09_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:14:54+07:00,2026-12-09T19:15:31+07:00,1,ok,M1
+R09-Q-3,R09,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R09_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:15:31+07:00,2026-12-09T19:15:54+07:00,1,ok,M1
+R10-Q-1,R10,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R10_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:15:54+07:00,2026-12-09T19:17:41+07:00,1,ok,M1
+R10-Q-2,R10,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R10_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:17:41+07:00,2026-12-09T19:19:57+07:00,1,ok,M1
+R10-Q-3,R10,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R10_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:19:57+07:00,2026-12-09T19:20:54+07:00,1,ok,M1
+R11-Q-1,R11,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R11_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:20:54+07:00,2026-12-09T19:22:03+07:00,1,ok,M1
+R11-Q-2,R11,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R11_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:22:03+07:00,2026-12-09T19:23:01+07:00,1,ok,M1
+R11-Q-3,R11,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R11_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:23:01+07:00,2026-12-09T19:25:41+07:00,1,ok,M1
+R12-Q-1,R12,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R12_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:25:41+07:00,2026-12-09T19:27:17+07:00,1,ok,M1
+R12-Q-2,R12,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R12_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:27:17+07:00,2026-12-09T19:28:22+07:00,1,ok,M1
+R12-Q-3,R12,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R12_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:28:22+07:00,2026-12-09T19:29:46+07:00,1,ok,M1
+R13-Q-1,R13,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R13_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:29:46+07:00,2026-12-09T19:31:09+07:00,1,ok,M1
+R13-Q-2,R13,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R13_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:31:09+07:00,2026-12-09T19:32:23+07:00,1,ok,M1
+R13-Q-3,R13,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R13_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:32:23+07:00,2026-12-09T19:36:08+07:00,1,ok,M1
+R14-Q-1,R14,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R14_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:36:08+07:00,2026-12-09T19:37:35+07:00,1,ok,M1
+R14-Q-2,R14,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R14_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:37:35+07:00,2026-12-09T19:38:24+07:00,1,ok,M1
+R14-Q-3,R14,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R14_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:38:24+07:00,2026-12-09T19:39:11+07:00,1,ok,M1
+R15-Q-1,R15,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R15_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:39:11+07:00,2026-12-09T19:39:54+07:00,1,ok,M1
+R15-Q-2,R15,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R15_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:39:54+07:00,2026-12-09T19:40:56+07:00,1,ok,M1
+R15-Q-3,R15,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R15_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T19:40:56+07:00,2026-12-09T19:41:34+07:00,1,ok,M1
