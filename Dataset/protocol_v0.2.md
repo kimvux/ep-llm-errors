@@ -63,6 +63,8 @@ The proposed eligible-run gate requires both stage outcomes to be recorded and s
 
 **Linkage of out-of-scope tests.** A Stage 2 test that names a correctly identified generated partition establishes linkage for E3 even when its input is explicitly excluded, in the same way that a test with an input error does. The test is labeled `out_of_scope`, is NA for E4 and E5, and does not count toward correct-test coverage.
 
+**Revised tables within a response.** A model may restate its table after correcting itself in the same response; the qwen format check `P02-Q-F` gives three versions of its Stage 2 table. Within one stage, a later table that repeats partition or test IDs of an earlier table is a revision of it. Only the last complete revision is assessed. Earlier versions stay in the record and are listed as superseded in the annotation, without labels. Tables that cover different IDs, such as separate valid and invalid tables, are parts of one answer and are all assessed. Prose that changes a value without restating the table does not change the assessed table; the annotator notes it. A correct partition that has no linked test in the last revision is E3, even if an earlier version tested it.
+
 **Blinding.** Before annotation, copies of the Main outputs are made with the header removed and the file renamed to a random code; the key is kept by a researcher who does not annotate. Response style can still reveal the model, which is reported as a limitation.
 
 **Freeze gate.** Main runs start only after the freeze tag (`gt-freeze-*`) exists. The qwen runner refuses R01–R15 without it; Sonnet runners check the tag in the repository before their first Main run.
