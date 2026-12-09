@@ -4,9 +4,9 @@ Opened 2026-11-27. The pilot references P01–P03 move from [pilot_ground_truth.
 
 | Requirement | Status | Automated evidence | Decision pending independent review |
 |---|---|---|---|
-| [P01](Pilot/P01.md) | REVIEWED_BY_AI | Classifier equals `math.factorial` on all fixtures and probes | **Granularity:** seven v0.1 classes A1–A7 become three behavioral obligations (n!, ValueError, TypeError), with the old classes kept as fixtures. Confirm, or restore A1–A7. Confirm that nonfinite floats are in scope and raise TypeError. |
-| [P02](Pilot/P02.md) | REVIEWED_BY_AI | Scanner equals a separate grammar and decoder on 37,448 strings; every in-domain string has at least one feature; defects occur exactly for rejected strings | Confirm the B1–B17 predicates, the standalone CR/LF scope rule, B11 limited to unquoted fields, a space after a closing quote as B14, and DEL as nonprintable. Features remain a separate stratum. |
-| [P03](Pilot/P03.md) | REVIEWED_BY_AI | Decision table equals the kata's starter `update_quality` on 2,612 inputs | Confirm the bound-equality rule and that out-of-range inputs are labeled out of scope, not credited as negative classes. |
+| [P01](Pilot/P01.md) | FROZEN | Classifier equals `math.factorial` on all fixtures and probes | **Granularity:** seven v0.1 classes A1–A7 become three behavioral obligations (n!, ValueError, TypeError), with the old classes kept as fixtures. Confirm, or restore A1–A7. Confirm that nonfinite floats are in scope and raise TypeError. |
+| [P02](Pilot/P02.md) | FROZEN | Scanner equals a separate grammar and decoder on 37,448 strings; every in-domain string has at least one feature; defects occur exactly for rejected strings | Confirm the B1–B17 predicates, the standalone CR/LF scope rule, B11 limited to unquoted fields, a space after a closing quote as B14, and DEL as nonprintable. Features remain a separate stratum. |
+| [P03](Pilot/P03.md) | FROZEN | Decision table equals the kata's starter `update_quality` on 2,612 inputs | Confirm the bound-equality rule and that out-of-range inputs are labeled out of scope, not credited as negative classes. |
 
 ## Rubric change resolved by v0.2
 
@@ -22,3 +22,4 @@ v0.1 defined E3 as "a correctly identified *reference* partition has no assigned
 | 0.3 | 2026-12-09 | P02, P03 | VERIFIED_BY_CODE: all automated checks passed on Python 3.13.2 ([report](../Reports/code_verification_2026-12-09.md)). |
 | 0.4 | 2026-12-09 | P01 | VERIFIED_BY_CODE: all automated checks passed on Python 3.14.10 ([report](../Reports/code_verification_2026-12-09_2.md)). |
 | 0.5 | 2026-12-09 | P01, P02, P03 | REVIEWED_BY_AI: reviewed by Claude (claude-fable-5-2), an LLM-based assistant on 2026-12-09 at commit `9d082c9` ([record](../Reports/ai_prereview/README.md)). No author reviewed these references individually. |
+| 0.6 | 2026-12-09 | P01, P02, P03 | FROZEN as `gt-freeze-v1`; signed by M1 (2026-12-09), M2 (2026-12-09), M3 (2026-12-09), M4 (2026-12-09); hashes in [FREEZE.md](FREEZE.md). |

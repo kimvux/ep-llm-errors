@@ -2,7 +2,7 @@
 
 AI review ([README.md](README.md), mục "Điểm cần nhóm xem") nêu 9 điểm là lựa chọn diễn giải hoặc chỗ thiếu fixture. Nhóm quyết định từng điểm ở đây trước khi freeze; `freeze.py check` báo thiếu nếu còn ô `[...]`. Trợ lý AI không tự quyết các điểm này. Cột quyết định bên dưới được chép theo quyết định của nhóm gửi ngày 2026-12-09 (giữ nguyên cả 9 điểm); người quyết định tự điền mã của mình.
 
-- Người quyết định: [mã những người tham gia, ví dụ M1, M2, M3]
+- Người quyết định: M1, M2
 - Ngày: 2026-12-09
 
 Nếu quyết định là sửa ground truth: sửa, chạy lại `run_checks.py --record`, thêm một dòng vào decision log của register. Bài bị sửa phải được AI review lại, rồi mới cập nhật hash của bài đó trong [reviewed_files.json](reviewed_files.json) (`freeze.py check` báo `changed` cho tới lúc đó).
