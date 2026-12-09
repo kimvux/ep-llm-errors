@@ -49,7 +49,7 @@ Câu hỏi nghiên cứu:
 - **Pilot đã có bản chấm nháp (do AI chấm, chưa độc lập):** 9 run, 188 partition, 188 test, không lỗi E1–E5 theo cách đọc feature ([báo cáo](Dataset/Reports/pilot_readjudication_v0.2.md)).
 - **Chưa có kết quả Main:** 90 run Main (45 run cho mỗi model) chưa chạy.
 - **Còn phải làm:**
-  1. Mời reviewer độc lập soát ground truth, cả nhóm duyệt và ký phiếu protocol, rồi freeze (các bước và phiếu review ở [Dataset/Freeze](Dataset/Freeze/README.md); cả 18 bài đã qua bước kiểm bằng code ngày 2026-12-09, còn chờ review).
+  1. Cả nhóm họp review ground truth (theo [hướng dẫn review](Dataset/Freeze/review_guide.md); được dùng AI hỗ trợ nhưng phải khai trong phiếu), duyệt và ký phiếu protocol, rồi freeze (các bước và phiếu review ở [Dataset/Freeze](Dataset/Freeze/README.md); cả 18 bài đã qua bước kiểm bằng code ngày 2026-12-09, còn chờ review).
   2. Chạy format check Sonnet P01–P03 (qwen đã xong; bộ công cụ chạy và hướng dẫn ở [Dataset/Runner](Dataset/Runner/README.md)).
   3. Chạy 90 run Main (45 run cho mỗi model), chỉ sau khi có tag freeze.
   4. Hai người chấm độc lập rồi đối chiếu.
