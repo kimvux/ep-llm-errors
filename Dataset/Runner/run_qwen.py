@@ -207,8 +207,12 @@ def main():
             print(f"===== {req} Stage 1 =====\n{rk.stage1_prompt(prompts[0], contracts[req][1])}\n")
         print(f"===== Stage 2 =====\n{prompts[1]}")
         return
-    if args.phase == "main" and not freeze_tags():
-        sys.exit("No gt-freeze-* tag: Main runs start only after the ground truth is frozen.")
+    if args.phase == "main":
+        if not freeze_tags():
+            sys.exit("No gt-freeze-* tag: Main runs start only after the ground truth is frozen.")
+        check = subprocess.run([sys.executable, str(rk.DATASET / "Freeze" / "freeze.py"), "verify"])
+        if check.returncode:
+            sys.exit("Locked files differ from GroundTruth/FREEZE.md; Main runs are stopped.")
     if not args.run_by:
         sys.exit("--run-by is required (for example --run-by M1)")
     version, quant = preflight()
