@@ -1,22 +1,32 @@
 # Model setup
 
-Cập nhật: 2026-12-07. File này ghi cấu hình của các model dùng để sinh test, để điền vào bài báo (`[model identifier and version]`, `[interface]`, `[observable decoding settings]`) và vào `run_log.csv`.
+Cập nhật: 2026-12-09. File này ghi cấu hình của các model dùng để sinh test, để điền vào bài báo (`[model identifier and version]`, `[interface]`, `[observable decoding settings]`) và vào `run_log.csv`.
 
 ## Thiết kế
 
-Nhóm dự kiến dùng 2 model ở hai đầu năng lực. Pilot chạy trên GPT-6 và ra 0 lỗi theo bản chấm nháp, nên model 2 là một model nhỏ chạy local, để có lỗi mà phân tích. Số model và tên model 2 còn chờ nhóm chốt.
+Nhóm đã chốt 2 model ở hai đầu năng lực (2026-12-09): một model đóng bản mạnh chạy trên web miễn phí và một model nhỏ chạy local. Pilot trên ChatGPT ra 0 lỗi theo bản chấm nháp, nên model nhỏ được thêm vào để có lỗi mà phân tích.
 
-| | Model 1 | Model 2 (ứng viên) |
+| | Model 1 | Model 2 |
 |---|---|---|
-| Model | GPT-6 | `qwen3.5:4b` |
+| Model | Claude Sonnet 5.5 | `qwen3.5:4b` |
 | Loại | Model đóng, bản mạnh | Open-weight, 4,2 tỉ tham số |
-| Giao diện | ChatGPT (web) | Ollama, chạy local |
-| Đã dùng cho | Pilot P01–P03, 9 run, 2026-11-24 | Chưa chạy run nào |
+| Giao diện | claude.ai (web, gói Free), chạy tay | Ollama API, chạy local bằng script |
+| Đã dùng cho | Chưa chạy run nào | Chưa chạy run nào (một lần thử trong ứng dụng, xem `Result/Pilot/test_ollama.md`) |
 
-## Model 1: GPT-6
+Không dùng ChatGPT cho Main: gói miễn phí không hiển thị model đang trả lời và có thể tự chuyển sang model nhỏ hơn khi hết lượt, còn API hoặc gói Plus thì nhóm không có kinh phí. Vì không xác minh được model, bài báo không ghi tên model cụ thể cho các run trên ChatGPT.
 
+## Model 1: Claude Sonnet 5.5
+
+- Giao diện claude.ai hiển thị model đang chọn trong ô chọn model. Ghi tên đúng như ô chọn hiển thị.
+- Gói Free giới hạn số tin nhắn: 45 run × 2 stage là 90 tin, phải chia ra nhiều buổi.
+- Không dùng Claude để chấm output của Sonnet; hai người chấm Main là người.
+
+## Pilot trên ChatGPT (2026-11-24)
+
+- 9 run P01–P03 chạy trên ChatGPT web. Các file run ghi "GPT-6", nhưng giao diện không cho biết model đang trả lời nên tên này **chưa được xác minh**.
 - Chưa có trong các file run: phiên bản con, chế độ suy nghĩ, trạng thái của tìm kiếm web và memory.
-- Các run pilot P01 có link tài liệu kèm `utm_source=chatgpt.com`, có vẻ tìm kiếm web đã bật. Trước khi chạy Main phải tắt tìm kiếm web và memory, và ghi lại trạng thái này cho từng run.
+- Các run P01 có link tài liệu kèm `utm_source=chatgpt.com`, có vẻ tìm kiếm web đã bật.
+- Pilot chỉ dùng để thử protocol và rubric, không gộp với số liệu Main.
 
 ## Model 2: qwen3.5:4b
 
@@ -46,7 +56,7 @@ Thông tin đọc từ `ollama show`, `ollama list` và `/api/tags` ngày 2026-1
 | presence_penalty | 1.5 |
 | seed | không đặt (ngẫu nhiên) |
 
-**Thinking:** model hỗ trợ, mặc định bật. Chưa chốt. Settings của ứng dụng Ollama không có mục này; chế độ được chọn mỗi lần chạy.
+**Thinking:** model hỗ trợ, mặc định bật. **Đã chốt: tắt** (2026-12-09). Script gửi `"think": false` trong mọi request. Settings của ứng dụng Ollama không có mục này; chế độ được chọn mỗi lần chạy.
 
 - Nếu tắt: mở chat bằng `ollama run qwen3.5:4b --think=false`, hoặc gõ `/set nothink` trong chat trước khi dán prompt Stage 1. Qua API thì gửi `"think": false`.
 - Nếu bật: mở chat bằng `ollama run qwen3.5:4b --think=true`, hoặc gõ `/set think`. Context 16384 đã đủ chỗ cho phần suy nghĩ của Stage 1 và Stage 2.
@@ -63,17 +73,34 @@ Thông tin đọc từ `ollama show`, `ollama list` và `/api/tags` ngày 2026-1
 | Hệ điều hành | Windows 11 Home 10.0.22631 |
 | Thực thi | 100% GPU, 3,6 GB bộ nhớ GPU ở context 16384, khoảng 70–80 token/giây (đo bằng câu thử ngắn, thinking tắt) |
 
-## Quy tắc khi chạy một run
+## Quy tắc khi chạy một run: Claude Sonnet 5.5
 
-1. Mỗi run là một cuộc chat mới: `ollama run qwen3.5:4b`. Bắt đầu run mới bằng `/bye` rồi mở lại.
-2. Gửi prompt Stage 1 nguyên văn theo [protocol v0.2](protocol_v0.2.md) và chờ trả lời xong. Sau đó gửi prompt Stage 2 trong cùng cuộc chat.
-3. Trước run đầu tiên mỗi buổi, chạy `ollama ps` và kiểm tra cột CONTEXT là 16384, PROCESSOR là 100% GPU. Nếu Ollama được cập nhật hoặc cài lại, kiểm tra lại mục Context length trong Settings.
-4. Lưu kết quả theo mẫu `Result/Pilot/example_pilot.md`. Phần Model ghi `qwen3.5:4b (d8b0f5e9760c, Q4_K_M, Ollama 0.40.21)`, kèm chế độ thinking, context và ngày chạy.
-5. Nếu đổi phiên bản Ollama hoặc tải lại model, chạy lại `ollama list` và `ollama --version`, rồi ghi thay đổi vào file này.
+1. Trước mỗi buổi, kiểm tra trong Settings của claude.ai:
+   - web search tắt;
+   - extended thinking tắt (đồng bộ với qwen);
+   - memory tắt, hoặc dùng chat ẩn danh nếu có;
+   - phần preferences cá nhân để trống, style để mặc định.
+2. Mỗi run là một cuộc chat mới, không đặt trong Project. Chọn Sonnet 5.5 trong ô chọn model trước khi gửi.
+3. Gửi prompt Stage 1 nguyên văn theo [protocol v0.2](protocol_v0.2.md), kèm contract chép đúng từ [requirements.md](requirements.md), và chờ trả lời xong. Sau đó gửi prompt Stage 2 trong cùng cuộc chat.
+4. Nếu hết lượt giữa Stage 1 và Stage 2, chờ đến khi được gửi tiếp rồi gửi Stage 2 **trong cùng cuộc chat**; ghi chú việc này và thời điểm vào file run. Không mở chat mới cho run đó.
+5. Copy câu trả lời bằng nút copy để giữ nguyên markdown. Không sửa gì trong câu trả lời.
+6. Dán vào file đã tạo sẵn trong `Result/Main/sonnet/` (hoặc `Result/FormatCheck/sonnet/`) và điền các dòng còn trong ngoặc vuông: tên model đúng như ô chọn hiển thị, trạng thái web search, extended thinking, memory, giờ bắt đầu và kết thúc. Các bước chi tiết nằm trong [Runner/README.md](Runner/README.md).
+7. Nếu giao diện báo đã chuyển sang model khác, hoặc tên trong ô chọn thay đổi giữa các buổi, ghi lại; run chạy trên model khác bị loại và chạy lại.
+
+## Quy tắc khi chạy một run: qwen3.5:4b
+
+Chạy bằng script [Runner/run_qwen.py](Runner/run_qwen.py); các bước nằm trong [Runner/README.md](Runner/README.md).
+
+1. Mỗi run là một danh sách tin nhắn mới gửi qua `/api/chat`: Stage 1 trước, sau đó Stage 2 kèm Stage 1 và câu trả lời của nó.
+2. Mỗi request gửi `"think": false`, `"stream": false` và `"options": {"num_ctx": 16384}`. Các tham số sinh khác là mặc định của model (bảng trên).
+3. Trước khi chạy, script kiểm tra phiên bản Ollama là 0.40.21 và digest bắt đầu bằng `d8b0f5e9760c`; sai thì dừng. Nếu cố ý đổi phiên bản, ghi thay đổi vào file này rồi sửa hằng số trong script.
+4. Run có `done_reason` khác `stop` hoặc câu trả lời rỗng là lỗi kỹ thuật: script chạy lại trong cuộc chat mới, tối đa 3 lần, và giữ bản ghi thô của mọi lần thử trong `raw/`.
+5. Khi chạy trong ứng dụng thay vì script (chỉ lần thử `P01-Q-T0`), context lấy từ Settings của ứng dụng; kiểm tra bằng `ollama ps` (CONTEXT 16384, PROCESSOR 100% GPU).
 
 ## Còn chờ quyết định
 
-- [ ] Chốt số model (2) và model 2 (`qwen3.5:4b`, hoặc `gemma4:12b` nếu bản 4B không làm đúng định dạng hai stage).
-- [ ] Chốt chế độ thinking cho model 2.
-- [ ] Chạy thử model 2 trên P01 để kiểm tra định dạng.
-- [ ] Ghi đủ cấu hình của GPT-6 cho các run Main.
+- [x] Chốt số model: 2, là Claude Sonnet 5.5 (claude.ai Free) và `qwen3.5:4b` (2026-12-09).
+- [x] Chốt chế độ thinking: tắt cho cả hai model (2026-12-09).
+- [ ] Format check Sonnet 5.5 trên P01–P03 (`P01-S-F` … `P03-S-F`), file đã tạo sẵn trong `Result/FormatCheck/sonnet/`.
+- [ ] Format check qwen bằng script trên P01–P03 (`P01-Q-F` … `P03-Q-F`). Lần thử `P01-Q-T0` (`Result/Pilot/test_ollama.md`) dùng ứng dụng và bật thinking, không tính.
+- [ ] Khi viết về pilot trong bài báo, ghi "ChatGPT (web), model không được hiển thị", không ghi GPT-6. Các file run pilot giữ nguyên vì đã có hash trong MANIFEST.

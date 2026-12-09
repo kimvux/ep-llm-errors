@@ -1,7 +1,7 @@
 # Ý tưởng bài báo
 
 **Tên làm việc:** *An Empirical Analysis of Equivalence Partitioning Errors in LLM-Based Test Case Generation*
-**Cập nhật:** 2026-12-07
+**Cập nhật:** 2026-12-09
 
 ## Mục tiêu
 
@@ -25,7 +25,7 @@ Câu hỏi nghiên cứu:
 
 1. **Dataset:** 18 requirement viết lại từ API và chuẩn thật (.NET, Python, các RFC, SemVer, JSON Schema…). Gồm 3 bài pilot (P01–P03) và 15 bài Main (R01–R15), chia ba mức Simple, Medium, Complex.
 2. **Ground truth:** mỗi bài có bảng partition chuẩn, fixture và oracle chạy được. Ground truth được kiểm bằng oracle độc lập, mutation testing, kiểm tra bảng predicate, rồi reviewer độc lập, sau đó mới freeze (khóa phiên bản và hash).
-3. **Chạy model:** mỗi bài chạy 3 lần, mỗi lần một cuộc chat mới gồm 2 bước. Stage 1 xác định partition, Stage 2 sinh test cho từng partition. Tổng cộng 45 run Main.
+3. **Chạy model:** mỗi bài chạy 3 lần, mỗi lần một cuộc chat mới gồm 2 bước. Stage 1 xác định partition, Stage 2 sinh test cho từng partition. Mỗi model 45 run Main, hai model là 90 run.
 4. **Chấm điểm:** hai người chấm độc lập theo rubric E1–E5. Stage 1 được chấm cho E1/E2, Stage 2 cho E3–E5. Partition mà model tách mịn hơn chuẩn vẫn được tính là đúng. Script tính các chỉ số: tần suất lỗi theo run F(k), tỉ lệ unit lỗi Q(k), đồng xuất hiện lỗi, độ phủ, và khoảng tin cậy bằng cluster bootstrap.
 
 ## Kết quả sẽ cho
@@ -43,13 +43,14 @@ Câu hỏi nghiên cứu:
   - Bài báo ([Equivalence_Partitioning_Errors_IEEE_Revised_v2.docx](Equivalence_Partitioning_Errors_IEEE_Revised_v2.docx)): khối tác giả, Abstract, Related Work, Methodology (có đoạn phân định EP với BVA), mục V. Threats to Validity và 8 tài liệu tham khảo.
 - **Góp ý của cô (2026-12-07):**
   - Đã sửa: phân định EP với BVA, và giới hạn tổng quát hóa (mục Threats to Validity).
-  - Chờ nhóm quyết định: chạy 3–4 model thay vì 1 model, và nơi nộp bài (registered report hay bài đầy đủ).
-  - Đề xuất hiện tại là 2 model: GPT-6 (đã dùng ở pilot) và `qwen3.5:4b` chạy local bằng Ollama. Cấu hình ghi ở [Dataset/model_setup.md](Dataset/model_setup.md).
+  - Nhóm đã chốt (2026-12-09): nộp **bài hoàn chỉnh** (không phải registered report), dùng **2 model** là Claude Sonnet 5.5 (claude.ai gói Free, chạy tay) và `qwen3.5:4b` (chạy local bằng Ollama qua script), thinking tắt ở cả hai. Cấu hình ghi ở [Dataset/model_setup.md](Dataset/model_setup.md).
+  - Không dùng ChatGPT cho Main vì gói miễn phí không cho biết model đang trả lời, còn API hay Plus thì không có kinh phí. Tên "GPT-6" trong 9 run pilot chưa được xác minh.
 - **Pilot đã có bản chấm nháp (do AI chấm, chưa độc lập):** 9 run, 188 partition, 188 test, không lỗi E1–E5 theo cách đọc feature ([báo cáo](Dataset/Reports/pilot_readjudication_v0.2.md)).
-- **Chưa có kết quả Main:** 45 run Main chưa chạy.
+- **Chưa có kết quả Main:** 90 run Main (45 run cho mỗi model) chưa chạy.
 - **Còn phải làm:**
   1. Hai người chấm độc lập chấm 9 run pilot, rồi chốt cách đọc độ phủ của P02.
   2. Mời reviewer độc lập soát ground truth, rồi freeze.
-  3. Chạy 45 run Main.
-  4. Hai người chấm độc lập rồi đối chiếu.
-  5. Viết Results, Discussion và Conclusion.
+  3. Chạy format check P01–P03 cho mỗi model (bộ công cụ chạy và hướng dẫn ở [Dataset/Runner](Dataset/Runner/README.md)).
+  4. Chạy 90 run Main (45 run cho mỗi model), chỉ sau khi có tag freeze.
+  5. Hai người chấm độc lập rồi đối chiếu.
+  6. Viết Results, Discussion và Conclusion.
