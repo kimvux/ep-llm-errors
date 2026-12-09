@@ -49,7 +49,7 @@ Câu hỏi nghiên cứu:
 - **Chưa có kết quả Main:** 90 run Main (45 run cho mỗi model) chưa chạy.
 - **Còn phải làm:**
   1. Hai người chấm độc lập chấm 9 run pilot, rồi chốt cách đọc độ phủ của P02.
-  2. Mời reviewer độc lập soát ground truth, rồi freeze (các bước và phiếu review ở [Dataset/Freeze](Dataset/Freeze/README.md); 12/18 bài đã qua bước kiểm bằng code ngày 2026-12-09).
+  2. Mời reviewer độc lập soát ground truth, rồi freeze (các bước và phiếu review ở [Dataset/Freeze](Dataset/Freeze/README.md); cả 18 bài đã qua bước kiểm bằng code ngày 2026-12-09, còn chờ review).
   3. Chạy format check P01–P03 cho mỗi model (bộ công cụ chạy và hướng dẫn ở [Dataset/Runner](Dataset/Runner/README.md)).
   4. Chạy 90 run Main (45 run cho mỗi model), chỉ sau khi có tag freeze.
   5. Hai người chấm độc lập rồi đối chiếu.
