@@ -40,6 +40,8 @@ PROTOCOL_ITEMS = [
     ("Cách đọc độ phủ của P02 theo 17 feature (chốt mà không chấm thử pilot).", "GroundTruth/Pilot/P02.md"),
     ("Không cho hai người chấm thử pilot trước freeze; ca chưa rõ khi chấm Main được phân xử và ghi log "
      "(quyết định 2026-12-09).", "protocol_v0.2.md#amendment-2026-12-09-models-and-main-run-procedure"),
+    ("Ground truth được các tác giả review trong buổi họp nhóm; mỗi phiếu ghi bản nháp tự chia và việc dùng AI.",
+     "protocol_v0.2.md#amendment-2026-12-09-models-and-main-run-procedure"),
 ]
 
 
@@ -66,16 +68,25 @@ def form(rid, row, contracts):
     lines = [
         f"# Phiếu review ground truth: {rid} — {name}",
         "",
-        "Cách điền: xem [Freeze/README.md](../../Freeze/README.md). Thay mọi ô `[...]`. "
+        "Cách điền: xem [Freeze/review_guide.md](../../Freeze/review_guide.md). Thay mọi ô `[...]`. "
         "Mục nào \"Không đồng ý\" thì ghi lý do ở cột Ghi chú; sau khi nhóm thảo luận, ghi cách xử lý ở mục C.",
         "",
         "## Thông tin",
         "",
         f"- Requirement: {rid}",
-        "- Reviewer: [mã reviewer, ví dụ M3]",
-        "- Không tham gia soạn ground truth này: [Có / Không]",
+        "- Hình thức: [họp nhóm / cá nhân]",
+        "- Người review: [mã những người tham gia, ví dụ M1, M2, M3]",
+        "- Người soạn ground truth bài này có tham gia review: [Có / Không]",
+        "- Dùng AI: [Không / Có: dùng để làm gì, ví dụ dịch câu hỏi]",
         "- Ngày review: [YYYY-MM-DD]",
         "- Kết luận: [REVIEWED_BY_HUMAN / CẦN SỬA]",
+        "",
+        "## Bản nháp tự chia",
+        "",
+        "Ghi các partition nhóm tự chia từ contract **trước khi** xem bảng chuẩn, mỗi dòng một partition "
+        "(điều kiện và hành vi). Không chép từ bảng chuẩn hay từ AI.",
+        "",
+        "[điền ở đây]",
         "",
         "## Tài liệu đã xem",
         "",
@@ -110,7 +121,7 @@ def protocol_form():
         "# Phiếu duyệt protocol và ký duyệt freeze",
         "",
         "Cả nhóm cùng xem phiếu này trước khi freeze. Freeze khóa cả luật chấm, prompt và quy trình chạy, "
-        "không chỉ ground truth. Cách điền: xem [Freeze/README.md](../../Freeze/README.md).",
+        "không chỉ ground truth. Cách điền: xem [Freeze/review_guide.md](../../Freeze/review_guide.md).",
         "",
         f"Protocol được duyệt: [protocol_v0.2.md](../../protocol_v0.2.md), SHA-256 lúc tạo phiếu "
         f"`{fk.sha256(fk.DATASET / 'protocol_v0.2.md')}`.",

@@ -5,6 +5,7 @@ Usage (from the repository root):
   python Dataset/Freeze/freeze.py mark-reviewed    # VERIFIED_BY_CODE -> REVIEWED_BY_HUMAN for completed forms
   python Dataset/Freeze/freeze.py freeze --tag gt-freeze-v1
   python Dataset/Freeze/freeze.py verify           # compare files with the hashes in FREEZE.md
+  python Dataset/Freeze/freeze.py rehash R02       # after re-reviewing changed files, refresh the form hashes
 
 freeze reruns every automated check, sets the reviewed references to FROZEN, and writes
 GroundTruth/FREEZE.md with the SHA-256 of every locked file. It does not commit or tag;
@@ -22,6 +23,8 @@ import freezekit as fk
 AGREE = {"đồng ý", "agree"}
 DISAGREE = {"không đồng ý", "disagree"}
 INFO = re.compile(r"^- ([^:]+): (.*)$", re.M)
+INFO_FIELDS = ("Hình thức", "Người review", "Người soạn ground truth bài này có tham gia review",
+               "Dùng AI", "Ngày review", "Kết luận")
 HASH_ROW = re.compile(r"^\| \[[^\]]*\]\(\.\./\.\./([^)]+)\) \| `([0-9a-f]{64})` \|", re.M)
 
 
@@ -55,12 +58,13 @@ def assess_form(path, protocol=False):
         hashes = HASH_ROW.findall(text)
         decided = table_rows(section(text, "A.")) + table_rows(section(text, "B."))
         resolution = table_rows(section(text, "C."))
-        empty = [k for k in ("Reviewer", "Không tham gia soạn ground truth này", "Ngày review", "Kết luận")
-                 if not fk_filled(info.get(k, ""))]
+        empty = [k for k in INFO_FIELDS if not fk_filled(info.get(k, ""))]
         if empty:
             problems.append(f"{len(empty)} info fields empty")
-        if info.get("Không tham gia soạn ground truth này", "").lower() == "không":
-            problems.append("reviewer took part in drafting this reference")
+        draft = [l for l in section(text, "Bản nháp tự chia").splitlines()
+                 if l.strip() and not l.startswith("Ghi các partition")]
+        if not draft or not fk_filled(draft[0]):
+            problems.append("own draft partitions not written")
     disagreements, undecided = [], []
     for r in decided:
         decision = r[2].lower() if len(r) > 2 else ""
@@ -122,7 +126,8 @@ def cmd_mark_reviewed(_):
     for rid, (status, state, problems, info) in report.items():
         if state == "complete" and status == "VERIFIED_BY_CODE":
             fk.set_status(rid, "REVIEWED_BY_HUMAN")
-            done.setdefault(fk.REGISTERS[rid], []).append(f"{rid} by {info['Reviewer']} on {info['Ngày review']}")
+            done.setdefault(fk.REGISTERS[rid], []).append(
+                f"{rid} by {info['Người review']} ({info['Hình thức']}; AI: {info['Dùng AI']}) on {info['Ngày review']}")
         elif state == "complete" and status == "DRAFT":
             print(f"{rid}: form complete but status is DRAFT; run Freeze/run_checks.py --record first")
     for path, entries in done.items():
@@ -197,6 +202,27 @@ def cmd_freeze(args):
     return 0
 
 
+def cmd_rehash(args):
+    """After a re-review of changed files, write their current hashes into the form."""
+    name = "review_protocol.md" if args.form.lower() == "protocol" else f"review_{args.form.upper()}.md"
+    path = fk.REVIEW / name
+    if not path.exists():
+        sys.exit(f"no form {name}")
+    text = path.read_text(encoding="utf-8")
+    updated = []
+
+    def repl(m):
+        current = fk.sha256(fk.DATASET / m.group(2))
+        if current != m.group(3):
+            updated.append(m.group(2))
+        return m.group(1) + current + m.group(4)
+
+    text = re.sub(r"(\]\(\.\./\.\./([^)#]+)\)[^`\n]*`)([0-9a-f]{64})(`)", repl, text)
+    path.write_text(text, encoding="utf-8", newline="\n")
+    print(f"{name}: updated {', '.join(updated) if updated else 'nothing (hashes already current)'}")
+    return 0
+
+
 def cmd_verify(_):
     if not fk.FREEZE_FILE.exists():
         sys.exit("No FREEZE.md yet.")
@@ -223,8 +249,10 @@ def main():
     f.add_argument("--pwsh", default=None, help="PowerShell 7 for the .NET comparison of R01 and R02")
     f.add_argument("--supersede", action="store_true", help="replace an earlier freeze (keeps it as FREEZE_<tag>.md)")
     sub.add_parser("verify")
+    r = sub.add_parser("rehash", help="update the hashes in one form after re-review")
+    r.add_argument("form", help="R01 ... R15, P01 ... P03 or protocol")
     args = ap.parse_args()
-    handler = {"check": cmd_check, "mark-reviewed": cmd_mark_reviewed, "freeze": cmd_freeze, "verify": cmd_verify}
+    handler = {"check": cmd_check, "mark-reviewed": cmd_mark_reviewed, "freeze": cmd_freeze, "verify": cmd_verify, "rehash": cmd_rehash}
     sys.exit(handler[args.cmd](args))
 
 

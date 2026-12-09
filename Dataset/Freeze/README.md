@@ -28,20 +28,15 @@ python Dataset/Freeze/run_checks.py --python "py -3.14" --pwsh pwsh --record
 
 Không có PowerShell 7 thì R01 và R02 không qua được bước này. Không có Python 3.14 thì P01, R03, R06, R07 chỉ qua được khi nhóm quyết định chấp nhận khác biệt phiên bản (`--accept-runtime-difference`).
 
-## Bước 2. REVIEWED_BY_HUMAN (người review độc lập)
+## Bước 2. REVIEWED_BY_HUMAN (các tác giả review)
 
 Phiếu review nằm trong [GroundTruth/Review](../GroundTruth/Review/): mỗi bài một phiếu `review_Rxx.md`, cộng phiếu duyệt protocol `review_protocol.md`.
 
-**Ai review:** người không tham gia soạn ground truth của bài đó. Nên có 2 reviewer chia nhau 18 bài. Reviewer không xem output của Sonnet hay qwen trước khi review xong.
+**Reviewer đọc [review_guide.md](review_guide.md) trước:** quy tắc, 8 bước cho một phiếu, ví dụ đầy đủ với R02, và cách xử lý khi không đồng ý.
 
-**Mỗi phiếu:**
+**Ai review:** các tác giả, nên làm trong buổi họp nhóm (mỗi buổi 5–6 bài). Mỗi phiếu ghi bản nháp tự chia partition, người tham gia, và việc dùng AI nếu có. Không xem output của Sonnet hay qwen trước khi review xong. Chi tiết trong [review_guide.md](review_guide.md).
 
-1. Mở contract trong `requirements.md`, bảng partition `GroundTruth/Main/Rxx.md` (pilot: `GroundTruth/Pilot/`) và file fixture `cases_*.json`. Các link nằm trong phiếu.
-2. Trả lời từng dòng ở mục A (câu hỏi riêng lấy từ register) và mục B (kiểm tra chung): thay `[Đồng ý / Không đồng ý]` bằng một trong hai. Không đồng ý thì ghi lý do ở cột Ghi chú.
-3. Điền phần Thông tin: mã reviewer, có tham gia soạn hay không, ngày, và Kết luận. Còn mục "Không đồng ý" chưa xử lý thì Kết luận là `CẦN SỬA`.
-4. Commit phiếu.
-
-**Khi có bất đồng:** nhóm họp, quyết định, rồi ghi vào mục C của phiếu (mỗi mục "Không đồng ý" một dòng). Nếu phải sửa ground truth: sửa, chạy lại `run_checks.py --record`, thêm một dòng vào decision log của register, và cập nhật hash trong phiếu (script báo `changed` khi file đã đổi sau khi tạo phiếu). Sau đó đổi Kết luận thành `REVIEWED_BY_HUMAN`.
+**Khi có bất đồng:** nhóm quyết định rồi ghi vào mục C của phiếu (mỗi mục "Không đồng ý" một dòng). Nếu phải sửa ground truth: sửa, chạy lại `run_checks.py --record`, thêm một dòng vào decision log của register, xem lại phần đã sửa, rồi chạy `python Dataset/Freeze/freeze.py rehash Rxx` để ghi hash mới vào phiếu. Sau đó đổi Kết luận thành `REVIEWED_BY_HUMAN`.
 
 **Ghi nhận:** khi phiếu đã đủ, chạy
 
