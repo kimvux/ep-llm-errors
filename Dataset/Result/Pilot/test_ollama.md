@@ -1,12 +1,18 @@
 
-# Pilot Experiment - P01 - Run 01
+# Trial Run - P01 - qwen3.5:4b (Ollama app, thinking on)
 
 ## Experiment Information
 
 - Requirement ID: P01
 - Requirement Name: Factorial
-- Run ID: P01_R01
+- Run ID: P01-Q-T0
+- Phase: trial (not scored; superseded by the format check P01-Q-F)
 - Model: qwen3.5:4b
+- Interface: Ollama app 0.40.21 (chat window)
+- Model build: d8b0f5e9760c, Q4_K_M
+- Thinking: on
+- Options: context length 16384 set in the app
+- Contract version: 0.2 (prompt included the Source sentence, as in the pilot)
 - Date: 2026-12-07
 
 ## Requirement Specification
