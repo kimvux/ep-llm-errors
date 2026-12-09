@@ -51,7 +51,7 @@ python Dataset/Freeze/freeze.py mark-reviewed
 
 Lệnh chuyển các bài có phiếu đủ và đang ở VERIFIED_BY_CODE sang REVIEWED_BY_HUMAN, và ghi tên reviewer vào decision log.
 
-**Phiếu protocol:** cả nhóm cùng xem `review_protocol.md`. Mục P11 và P12 cần hai người chấm độc lập 9 run pilot trước. Mỗi thành viên đồng ý thì thêm một dòng ở mục C (Ký duyệt). Nếu protocol bị sửa sau khi tạo phiếu, script báo `changed` và nhóm phải duyệt lại.
+**Phiếu protocol:** cả nhóm cùng xem `review_protocol.md`. Nhóm đã quyết định không chấm thử pilot (mục P12); P10 và P11 chốt độ mịn P01 và cách đọc P02 mà không chấm thử. Mỗi thành viên đồng ý thì thêm một dòng ở mục C (Ký duyệt). Nếu protocol bị sửa sau khi tạo phiếu, script báo `changed` và nhóm phải duyệt lại.
 
 ## Bước 3. FROZEN
 

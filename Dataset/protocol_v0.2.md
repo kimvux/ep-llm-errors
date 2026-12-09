@@ -67,6 +67,8 @@ The proposed eligible-run gate requires both stage outcomes to be recorded and s
 
 **Blinding.** Before annotation, copies of the Main outputs are made with the header removed and the file renamed to a random code; the key is kept by a researcher who does not annotate. Response style can still reveal the model, which is reported as a limitation.
 
+**No human pilot annotation.** On 2026-12-09 the group decided not to have two annotators label the pilot runs before the freeze. The rubric was checked against the pilot only through the AI draft re-annotation and against the qwen format check, which replaces the reconciliation with real pilot examples asked for under Frequencies and assessability. P01 granularity and the P02 feature reading are decided in the protocol approval form without a trial. Cases that the frozen rules do not settle during Main annotation are resolved by adjudication and logged with the run and unit IDs; a change to a rule requires a new freeze and re-annotation of the affected runs. This is reported as a threat to construct validity.
+
 **Freeze gate.** Main runs start only after the freeze tag (`gt-freeze-*`) exists. The qwen runner refuses R01–R15 without it; Sonnet runners check the tag in the repository before their first Main run.
 
 ## Review and freeze

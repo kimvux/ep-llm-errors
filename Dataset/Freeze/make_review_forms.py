@@ -37,8 +37,9 @@ PROTOCOL_ITEMS = [
     ("Chỉ chấm phiên bản bảng cuối cùng trong một câu trả lời.", "protocol_v0.2.md#amendment-2026-12-09-models-and-main-run-procedure"),
     ("Che tên model khi chấm và cổng freeze trước Main.", "protocol_v0.2.md#amendment-2026-12-09-models-and-main-run-procedure"),
     ("Độ mịn của P01: 3 obligation hành vi (n!, ValueError, TypeError) thay cho 7 lớp A1–A7.", "GroundTruth/Pilot/P01.md"),
-    ("Cách đọc độ phủ của P02 đã được thử khi hai người chấm 9 run pilot.", "GroundTruth/Pilot/P02.md"),
-    ("Hai người đã chấm độc lập 9 run pilot theo rubric và thống nhất các điểm bất đồng.", "Evaluation/README.md"),
+    ("Cách đọc độ phủ của P02 theo 17 feature (chốt mà không chấm thử pilot).", "GroundTruth/Pilot/P02.md"),
+    ("Không cho hai người chấm thử pilot trước freeze; ca chưa rõ khi chấm Main được phân xử và ghi log "
+     "(quyết định 2026-12-09).", "protocol_v0.2.md#amendment-2026-12-09-models-and-main-run-procedure"),
 ]
 
 
