@@ -45,12 +45,12 @@ Câu hỏi nghiên cứu:
   - Đã sửa: phân định EP với BVA, và giới hạn tổng quát hóa (mục Threats to Validity).
   - Nhóm đã chốt (2026-12-09): nộp **bài hoàn chỉnh** (không phải registered report), dùng **2 model** là Claude Sonnet 5.5 (claude.ai gói Free, chạy tay) và `qwen3.5:4b` (chạy local bằng Ollama qua script), thinking tắt ở cả hai. Cấu hình ghi ở [Dataset/model_setup.md](Dataset/model_setup.md).
   - Không dùng ChatGPT cho Main vì gói miễn phí không cho biết model đang trả lời, còn API hay Plus thì không có kinh phí. Tên "GPT-6" trong 9 run pilot chưa được xác minh.
+- **Không chấm thử pilot bằng người (nhóm quyết định 2026-12-09);** hạn chế này đã ghi trong protocol và mục Threats to Validity.
 - **Pilot đã có bản chấm nháp (do AI chấm, chưa độc lập):** 9 run, 188 partition, 188 test, không lỗi E1–E5 theo cách đọc feature ([báo cáo](Dataset/Reports/pilot_readjudication_v0.2.md)).
 - **Chưa có kết quả Main:** 90 run Main (45 run cho mỗi model) chưa chạy.
 - **Còn phải làm:**
-  1. Hai người chấm độc lập chấm 9 run pilot, rồi chốt cách đọc độ phủ của P02.
-  2. Mời reviewer độc lập soát ground truth, rồi freeze (các bước và phiếu review ở [Dataset/Freeze](Dataset/Freeze/README.md); cả 18 bài đã qua bước kiểm bằng code ngày 2026-12-09, còn chờ review).
-  3. Chạy format check P01–P03 cho mỗi model (bộ công cụ chạy và hướng dẫn ở [Dataset/Runner](Dataset/Runner/README.md)).
-  4. Chạy 90 run Main (45 run cho mỗi model), chỉ sau khi có tag freeze.
-  5. Hai người chấm độc lập rồi đối chiếu.
-  6. Viết Results, Discussion và Conclusion.
+  1. Mời reviewer độc lập soát ground truth, cả nhóm duyệt và ký phiếu protocol, rồi freeze (các bước và phiếu review ở [Dataset/Freeze](Dataset/Freeze/README.md); cả 18 bài đã qua bước kiểm bằng code ngày 2026-12-09, còn chờ review).
+  2. Chạy format check Sonnet P01–P03 (qwen đã xong; bộ công cụ chạy và hướng dẫn ở [Dataset/Runner](Dataset/Runner/README.md)).
+  3. Chạy 90 run Main (45 run cho mỗi model), chỉ sau khi có tag freeze.
+  4. Hai người chấm độc lập rồi đối chiếu.
+  5. Viết Results, Discussion và Conclusion.
