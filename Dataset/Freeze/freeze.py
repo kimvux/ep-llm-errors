@@ -1,0 +1,227 @@
+"""Check readiness, record reviews, and freeze the ground truth.
+
+Usage (from the repository root):
+  python Dataset/Freeze/freeze.py check            # what is still missing; changes nothing
+  python Dataset/Freeze/freeze.py mark-reviewed    # VERIFIED_BY_CODE -> REVIEWED_BY_HUMAN for completed forms
+  python Dataset/Freeze/freeze.py freeze --tag gt-freeze-v1
+  python Dataset/Freeze/freeze.py verify           # compare files with the hashes in FREEZE.md
+
+freeze reruns every automated check, sets the reviewed references to FROZEN, and writes
+GroundTruth/FREEZE.md with the SHA-256 of every locked file. It does not commit or tag;
+it prints the git commands for that.
+"""
+
+import argparse
+from datetime import date
+import re
+import subprocess
+import sys
+
+import freezekit as fk
+
+AGREE = {"đồng ý", "agree"}
+DISAGREE = {"không đồng ý", "disagree"}
+INFO = re.compile(r"^- ([^:]+): (.*)$", re.M)
+HASH_ROW = re.compile(r"^\| \[[^\]]*\]\(\.\./\.\./([^)]+)\) \| `([0-9a-f]{64})` \|", re.M)
+
+
+def cells(line):
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def section(text, title_prefix):
+    m = re.search(r"^## " + re.escape(title_prefix) + r".*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return m.group(1) if m else ""
+
+
+def table_rows(block):
+    rows = [cells(l) for l in block.splitlines() if l.startswith("| ")]
+    return [r for r in rows if r and r[0] not in ("#", "Mục", "Thành viên", "File") and not set(r[0]) <= set("-")]
+
+
+def assess_form(path, protocol=False):
+    """Return (state, problems, info). state: missing, incomplete, changed, needs-change, complete."""
+    if not path.exists():
+        return "missing", ["no form"], {}
+    text = path.read_text(encoding="utf-8")
+    info = dict(INFO.findall(text))
+    problems = []
+    if protocol:
+        m = re.search(r"\[protocol_v0\.2\.md\]\(\.\./\.\./protocol_v0\.2\.md\), SHA-256 lúc tạo phiếu `([0-9a-f]{64})`", text)
+        hashes = [("protocol_v0.2.md", m.group(1))] if m else []
+        decided = table_rows(section(text, "A."))
+        resolution = table_rows(section(text, "B."))
+    else:
+        hashes = HASH_ROW.findall(text)
+        decided = table_rows(section(text, "A.")) + table_rows(section(text, "B."))
+        resolution = table_rows(section(text, "C."))
+        empty = [k for k in ("Reviewer", "Không tham gia soạn ground truth này", "Ngày review", "Kết luận")
+                 if not fk_filled(info.get(k, ""))]
+        if empty:
+            problems.append(f"{len(empty)} info fields empty")
+        if info.get("Không tham gia soạn ground truth này", "").lower() == "không":
+            problems.append("reviewer took part in drafting this reference")
+    disagreements, undecided = [], []
+    for r in decided:
+        decision = r[2].lower() if len(r) > 2 else ""
+        if decision in DISAGREE:
+            disagreements.append(r[0])
+        elif decision not in AGREE:
+            undecided.append(r[0])
+    if undecided:
+        problems.append(f"{len(undecided)} items without decision ({undecided[0]}...)")
+    resolved = {r[0] for r in resolution if len(r) > 2 and fk_filled(r[2])}
+    for item in disagreements:
+        if item not in resolved:
+            problems.append(f"{item} disagreed but has no group decision")
+    changed = [p for p, h in hashes if (fk.DATASET / p).exists() and fk.sha256(fk.DATASET / p) != h]
+    if protocol:
+        signers = [r for r in table_rows(section(text, "C.")) if len(r) > 2 and r[1].lower() == "có" and fk_filled(r[0])]
+        info["signers"] = ", ".join(f"{r[0]} ({r[2]})" for r in signers)
+        if not signers:
+            problems.append("nobody has signed")
+    if problems:
+        return "incomplete", problems, info
+    if changed:
+        return "changed", [f"{p} changed after the form was made; review it again and update the hash" for p in changed], info
+    if not protocol and info.get("Kết luận", "").upper() != "REVIEWED_BY_HUMAN":
+        return "needs-change", [f"conclusion is {info.get('Kết luận')}"], info
+    return "complete", [], info
+
+
+def fk_filled(value):
+    return bool(value.strip()) and not value.strip().startswith("[")
+
+
+def readiness():
+    rows = fk.register_rows()
+    report = {}
+    for rid in fk.MAIN_IDS + fk.PILOT_IDS:
+        state, problems, info = assess_form(fk.REVIEW / f"review_{rid}.md")
+        report[rid] = (rows[rid]["status"], state, problems, info)
+    protocol = assess_form(fk.REVIEW / "review_protocol.md", protocol=True)
+    return report, protocol
+
+
+def cmd_check(_):
+    report, (pstate, pproblems, _) = readiness()
+    print(f"{'ID':4} {'status':18} {'form':12} problems")
+    for rid, (status, state, problems, _) in report.items():
+        print(f"{rid:4} {status:18} {state:12} {'; '.join(problems)}")
+    print(f"protocol form: {pstate} {'; '.join(pproblems)}")
+    ready = all(report[r][0] in ("REVIEWED_BY_HUMAN", "FROZEN") and report[r][1] == "complete" for r in fk.MAIN_IDS)
+    ready = ready and pstate == "complete"
+    print("READY to freeze R01-R15" if ready else "NOT READY to freeze R01-R15")
+    return 0 if ready else 1
+
+
+def cmd_mark_reviewed(_):
+    report, _ = readiness()
+    today = date.today().isoformat()
+    done = {}
+    for rid, (status, state, problems, info) in report.items():
+        if state == "complete" and status == "VERIFIED_BY_CODE":
+            fk.set_status(rid, "REVIEWED_BY_HUMAN")
+            done.setdefault(fk.REGISTERS[rid], []).append(f"{rid} by {info['Reviewer']} on {info['Ngày review']}")
+        elif state == "complete" and status == "DRAFT":
+            print(f"{rid}: form complete but status is DRAFT; run Freeze/run_checks.py --record first")
+    for path, entries in done.items():
+        fk.append_log(path, today, ", ".join(e.split(" ")[0] for e in entries),
+                      "REVIEWED_BY_HUMAN: " + "; ".join(entries) + " (forms in [Review](Review/)).")
+    print("moved to REVIEWED_BY_HUMAN:", ", ".join(e for v in done.values() for e in v) or "none")
+    return 0
+
+
+def cmd_freeze(args):
+    if cmd_check(args):
+        sys.exit("Freeze stopped: see the problems above.")
+    if fk.FREEZE_FILE.exists():
+        old = re.search(r"freeze `([^`]+)`", fk.FREEZE_FILE.read_text(encoding="utf-8")).group(1)
+        if not args.supersede:
+            sys.exit(f"FREEZE.md ({old}) already exists. A new freeze needs a decision log entry, "
+                     "a new tag and --supersede.")
+        if old == args.tag:
+            sys.exit(f"tag {old} is already used")
+        fk.FREEZE_FILE.rename(fk.GT / f"FREEZE_{old}.md")
+    print("Rerunning all automated checks (a few minutes)...")
+    p = subprocess.run([sys.executable, str(fk.DATASET / "Freeze" / "run_checks.py")], cwd=fk.REPO)
+    if p.returncode:
+        sys.exit("Freeze stopped: an automated check failed.")
+    report, (_, _, pinfo) = readiness()
+    today = date.today().isoformat()
+    frozen = [r for r in fk.MAIN_IDS + fk.PILOT_IDS if report[r][0] == "REVIEWED_BY_HUMAN"]
+    by_register = {}
+    for rid in frozen:
+        fk.set_status(rid, "FROZEN")
+        by_register.setdefault(fk.REGISTERS[rid], []).append(rid)
+    for path, ids in by_register.items():
+        fk.append_log(path, today, ", ".join(ids),
+                      f"FROZEN as `{args.tag}`; signed by {pinfo['signers']}; hashes in [FREEZE.md](FREEZE.md).")
+    files = fk.frozen_files()
+    lines = [
+        f"# Ground truth freeze `{args.tag}`",
+        "",
+        f"Date: {today}. Written by `Freeze/freeze.py`. Signed by: {pinfo['signers']} "
+        f"([protocol form](Review/review_protocol.md)).",
+        "",
+        "Main runs may start once this file is committed and the tag is pushed. Any later change to a file "
+        "below needs a dated entry in the decision log of its register and a new freeze tag. "
+        "Check the files with `python Dataset/Freeze/freeze.py verify`.",
+        "",
+        "## References",
+        "",
+        "| Reference | Status |",
+        "|---|---|",
+        *[f"| {r} | {'FROZEN' if r in frozen or report[r][0] == 'FROZEN' else report[r][0] + ' (not frozen)'} |"
+          for r in fk.MAIN_IDS + fk.PILOT_IDS],
+        "",
+        f"## Locked files ({len(files)})",
+        "",
+        "Paths are relative to `Dataset/`.",
+        "",
+        "| File | SHA-256 |",
+        "|---|---|",
+        *[f"| `{f}` | `{fk.sha256(fk.DATASET / f)}` |" for f in files],
+        "",
+    ]
+    fk.FREEZE_FILE.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    print(f"wrote {fk.FREEZE_FILE.relative_to(fk.REPO)}: {len(frozen)} references frozen, {len(files)} files locked")
+    print("\nNext, after a last look at the diff:")
+    print(f'  git add -A Dataset')
+    print(f'  git commit -m "Freeze ground truth ({args.tag})"')
+    print(f'  git tag -a {args.tag} -m "Ground truth freeze {today}"')
+    print(f'  git push origin main {args.tag}')
+    return 0
+
+
+def cmd_verify(_):
+    if not fk.FREEZE_FILE.exists():
+        sys.exit("No FREEZE.md yet.")
+    recorded = dict(re.findall(r"^\| `([^`]+)` \| `([0-9a-f]{64})` \|", fk.FREEZE_FILE.read_text(encoding="utf-8"), re.M))
+    changed = [f for f, h in recorded.items() if not (fk.DATASET / f).exists() or fk.sha256(fk.DATASET / f) != h]
+    added = [f for f in fk.frozen_files() if f not in recorded]
+    for f in changed:
+        print("CHANGED", f)
+    for f in added:
+        print("NEW (not in the freeze)", f)
+    print("OK: all locked files match FREEZE.md" if not changed else f"{len(changed)} locked files differ from FREEZE.md")
+    return 1 if changed else 0
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("check")
+    sub.add_parser("mark-reviewed")
+    f = sub.add_parser("freeze")
+    f.add_argument("--tag", required=True, help="for example gt-freeze-v1")
+    f.add_argument("--supersede", action="store_true", help="replace an earlier freeze (keeps it as FREEZE_<tag>.md)")
+    sub.add_parser("verify")
+    args = ap.parse_args()
+    handler = {"check": cmd_check, "mark-reviewed": cmd_mark_reviewed, "freeze": cmd_freeze, "verify": cmd_verify}
+    sys.exit(handler[args.cmd](args))
+
+
+if __name__ == "__main__":
+    main()
