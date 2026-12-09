@@ -6,7 +6,7 @@ Run from the existing project root with CPython 3.13 or 3.14 and PowerShell 7.5 
 python -B Dataset/ReferenceImpl/verify_R01_R05.py
 ~~~
 
-If PowerShell is installed outside PATH, pass its executable via `--pwsh`. Any failed verification exits with a nonzero status and identifies the failing check.
+If PowerShell is installed outside PATH, pass its executable via `--pwsh`. Without PowerShell 7, `--skip-dotnet` checks the fixtures and the Python oracles of R03–R05 only; R01 and R02 then get no .NET comparison and cannot reach VERIFIED_BY_CODE. Any failed verification exits with a nonzero status and identifies the failing check.
 
 | Requirement | Candidate implementation | Separate verification source |
 |---|---|---|

@@ -137,6 +137,8 @@ def verify_oracles(cases, pwsh):
             check(expected, {"value": expected_status}, context)
         compare(requirement, value, expected, context)
 
+    if pwsh is None:
+        return counts, "skipped", "skipped"
     process = subprocess.run(
         [pwsh, "-NoLogo", "-NoProfile", "-NonInteractive", "-File", str(HERE / "dotnet_oracles.ps1")],
         input=json.dumps(dotnet_requests, allow_nan=False),
@@ -157,22 +159,28 @@ def verify_oracles(cases, pwsh):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pwsh", default="pwsh", help="Path to the PowerShell 7.5+ executable")
+    parser.add_argument("--skip-dotnet", action="store_true",
+                        help="Check fixtures and the Python oracles only; R01 and R02 get no .NET comparison")
     args = parser.parse_args()
     dataset = json.loads(CASES.read_text(encoding="utf-8"))
     check(dataset["version"], "0.1", "Fixture version")
     check(dataset["contract_version"], "0.1", "Contract version")
     cases = dataset["requirements"]
     verify_fixtures(cases)
-    counts, dotnet, powershell = verify_oracles(cases, args.pwsh)
+    counts, dotnet, powershell = verify_oracles(cases, None if args.skip_dotnet else args.pwsh)
 
+    note = " (.NET comparison skipped: R01 and R02 were checked against their fixtures only)" if args.skip_dotnet else ""
     print(f"PASS | {platform.python_implementation()} {platform.python_version()} | "
-          f"PowerShell {powershell} | .NET {dotnet}")
+          f"PowerShell {powershell} | .NET {dotnet}{note}")
     for requirement, group in cases.items():
         _, partitions = PREDICATES[requirement]
         excluded = sum(case["partition"] is None for case in group)
+        compared = ("0 oracle comparisons (.NET skipped)" if args.skip_dotnet and requirement not in PYTHON_ORACLES
+                    else f"{counts[requirement]} oracle comparisons")
         print(f"{requirement}: {len(partitions)} obligations, {len(group) - excluded} "
-              f"in-domain fixtures, {excluded} scope guards, {counts[requirement]} oracle comparisons")
-    print(f"Total oracle comparisons: {sum(counts.values())}")
+              f"in-domain fixtures, {excluded} scope guards, {compared}")
+    total = sum(n for r, n in counts.items() if not (args.skip_dotnet and r not in PYTHON_ORACLES))
+    print(f"Total oracle comparisons: {total}")
     print(f"Ground Truth status: {dataset['status']}")
 
 
