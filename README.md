@@ -17,7 +17,8 @@ The repository is private until submission. It will become the replication packa
 | `Dataset/GroundTruth/` | Reference partitions, fixtures and review decisions |
 | `Dataset/ReferenceImpl/` | Oracles and the verification scripts for the ground truth |
 | `Dataset/Evaluation/` | Annotation format and the metrics script |
-| `Dataset/Result/` | Raw run outputs |
+| [Dataset/Runner/](Dataset/Runner/README.md) | Run kit: qwen runner script, Sonnet run files generator, run log sync (guide in Vietnamese) |
+| `Dataset/Result/` | Raw run outputs: `Pilot/`, `FormatCheck/`, `Main/` per model |
 | `Dataset/Reports/` | Verification and pilot reports |
 | [Dataset/MANIFEST.md](Dataset/MANIFEST.md) | File inventory and change history |
 
