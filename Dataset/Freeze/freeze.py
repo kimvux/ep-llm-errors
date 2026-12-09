@@ -144,7 +144,10 @@ def cmd_freeze(args):
             sys.exit(f"tag {old} is already used")
         fk.FREEZE_FILE.rename(fk.GT / f"FREEZE_{old}.md")
     print("Rerunning all automated checks (a few minutes)...")
-    p = subprocess.run([sys.executable, str(fk.DATASET / "Freeze" / "run_checks.py")], cwd=fk.REPO)
+    cmd = [sys.executable, str(fk.DATASET / "Freeze" / "run_checks.py"), "--python", args.python]
+    if args.pwsh:
+        cmd += ["--pwsh", args.pwsh]
+    p = subprocess.run(cmd, cwd=fk.REPO)
     if p.returncode:
         sys.exit("Freeze stopped: an automated check failed.")
     report, (_, _, pinfo) = readiness()
@@ -216,6 +219,8 @@ def main():
     sub.add_parser("mark-reviewed")
     f = sub.add_parser("freeze")
     f.add_argument("--tag", required=True, help="for example gt-freeze-v1")
+    f.add_argument("--python", default=sys.executable, help="interpreter for the final checks, e.g. \"py -3.14\"")
+    f.add_argument("--pwsh", default=None, help="PowerShell 7 for the .NET comparison of R01 and R02")
     f.add_argument("--supersede", action="store_true", help="replace an earlier freeze (keeps it as FREEZE_<tag>.md)")
     sub.add_parser("verify")
     args = ap.parse_args()

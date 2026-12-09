@@ -18,22 +18,15 @@ python Dataset/Freeze/run_checks.py --record
 
 Lệnh chạy mọi verifier, bảng predicate, mutation test và selftest (khoảng 4 phút), ghi báo cáo `Reports/code_verification_<ngày>.md`, và chuyển các bài đạt sang VERIFIED_BY_CODE.
 
-Lần chạy 2026-12-09 đã chuyển 12 bài. Sáu bài còn lại cần môi trường đúng:
+Ngày 2026-12-09 cả 18 bài đã qua bước này: lần chạy đầu trên Python 3.13.2 chuyển 12 bài, lần chạy thứ hai trên Python 3.14.10 với PowerShell 7.7.0 (.NET 11.0.0) chuyển nốt P01, R01–R03, R06, R07 ([báo cáo](../Reports/code_verification_2026-12-09_2.md)). Contract R01 và R02 trích tài liệu .NET 10, còn lần so sánh chạy trên .NET 11; kết quả vẫn khớp mọi fixture và probe. Reviewer của R01, R02 nên biết điểm này.
 
-| Bài | Còn thiếu | Cách xử lý |
-|---|---|---|
-| R01, R02 | So sánh với API .NET cần PowerShell 7 | Cài PowerShell 7 (lệnh dưới), rồi chạy lại `run_checks.py --record` |
-| P01, R03, R06, R07 | Contract trích Python 3.14, máy đang dùng 3.13.2 | Cài Python 3.14 rồi chạy `run_checks.py --python "py -3.14" --record`; hoặc nhóm quyết định chấp nhận khác biệt rồi chạy với `--accept-runtime-difference` |
+Nếu máy khác cần chạy lại: cài Python 3.14 và PowerShell 7, mở terminal mới rồi chạy
 
 ```
-winget install Microsoft.PowerShell
+python Dataset/Freeze/run_checks.py --python "py -3.14" --pwsh pwsh --record
 ```
 
-```
-winget install Python.Python.3.14
-```
-
-Cài xong thì mở terminal mới. Nếu dùng cả hai, chạy một lần: `python Dataset/Freeze/run_checks.py --python "py -3.14" --pwsh "C:/Program Files/PowerShell/7/pwsh.exe" --record`.
+Không có PowerShell 7 thì R01 và R02 không qua được bước này. Không có Python 3.14 thì P01, R03, R06, R07 chỉ qua được khi nhóm quyết định chấp nhận khác biệt phiên bản (`--accept-runtime-difference`).
 
 ## Bước 2. REVIEWED_BY_HUMAN (người review độc lập)
 
@@ -65,7 +58,7 @@ Lệnh chuyển các bài có phiếu đủ và đang ở VERIFIED_BY_CODE sang 
 Khi `freeze.py check` báo `READY to freeze R01-R15`:
 
 ```
-python Dataset/Freeze/freeze.py freeze --tag gt-freeze-v1
+python Dataset/Freeze/freeze.py freeze --tag gt-freeze-v1 --python "py -3.14" --pwsh pwsh
 ```
 
 Lệnh chạy lại toàn bộ kiểm tra, chuyển các bài đã review sang FROZEN, và ghi [GroundTruth/FREEZE.md](../GroundTruth/FREEZE.md) với SHA-256 của mọi file bị khóa. Script không tự commit; nó in ra các lệnh git. Xem lại diff, rồi chạy các lệnh đó (commit, tạo tag, push cả tag).

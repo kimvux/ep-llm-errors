@@ -16,6 +16,7 @@ passed and its runtime condition is met; the change is logged in its register.
 
 import argparse
 from datetime import date
+from pathlib import Path
 import shlex
 import shutil
 import subprocess
@@ -79,14 +80,18 @@ def main():
         verdict[rid] = (failed, open_items)
 
     report = fk.REPORTS / f"code_verification_{today}.md"
+    n = 2
+    while report.exists():  # keep earlier reports of the same day; registers link to them
+        report = fk.REPORTS / f"code_verification_{today}_{n}.md"
+        n += 1
     lines = [
-        f"# Code verification {today}",
+        f"# Code verification {report.stem.removeprefix('code_verification_')}",
         "",
         "Written by `Freeze/run_checks.py`. This is the VERIFIED_BY_CODE step of the "
         "[status transitions](../GroundTruth/review_decisions.md#status-transitions-and-evidence).",
         "",
         f"- Python: {version}" + ("" if args.python == sys.executable else f" (`{args.python}`)"),
-        f"- PowerShell for .NET oracles: {args.pwsh or 'not found; .NET comparison skipped'}",
+        f"- PowerShell for .NET oracles: {Path(args.pwsh).name if args.pwsh else 'not found; .NET comparison skipped'}",
         f"- Runtime difference for Python 3.14 contracts accepted by the group: "
         f"{'yes' if args.accept_runtime_difference else 'no'}",
         "",
