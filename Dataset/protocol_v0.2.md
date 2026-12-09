@@ -69,6 +69,8 @@ The proposed eligible-run gate requires both stage outcomes to be recorded and s
 
 **No human pilot annotation.** On 2026-12-09 the group decided not to have two annotators label the pilot runs before the freeze. The rubric was checked against the pilot only through the AI draft re-annotation and against the qwen format check, which replaces the reconciliation with real pilot examples asked for under Frequencies and assessability. P01 granularity and the P02 feature reading are decided in the protocol approval form without a trial. Cases that the frozen rules do not settle during Main annotation are resolved by adjudication and logged with the run and unit IDs; a change to a rule requires a new freeze and re-annotation of the affected runs. This is reported as a threat to construct validity.
 
+**Ground truth review.** The references were drafted with LLM-based coding assistants. They are reviewed by the authors, preferably together in a meeting, on the forms in `GroundTruth/Review/`. Before opening a reference, the reviewers write their own partition of the contract on the form. Reviewers may use AI tools for support, such as translating a question, and record that use on the form; the decisions are theirs. This replaces the requirement in the review registers of a reviewer independent of the draft. The independent evidence for the references is their agreement with the library and grammar oracles and the freeze before any Main output is inspected.
+
 **Freeze gate.** Main runs start only after the freeze tag (`gt-freeze-*`) exists. The qwen runner refuses R01–R15 without it; Sonnet runners check the tag in the repository before their first Main run.
 
 ## Review and freeze

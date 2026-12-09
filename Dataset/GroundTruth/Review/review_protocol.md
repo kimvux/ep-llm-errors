@@ -1,8 +1,8 @@
 # Phiếu duyệt protocol và ký duyệt freeze
 
-Cả nhóm cùng xem phiếu này trước khi freeze. Freeze khóa cả luật chấm, prompt và quy trình chạy, không chỉ ground truth. Cách điền: xem [Freeze/README.md](../../Freeze/README.md).
+Cả nhóm cùng xem phiếu này trước khi freeze. Freeze khóa cả luật chấm, prompt và quy trình chạy, không chỉ ground truth. Cách điền: xem [Freeze/review_guide.md](../../Freeze/review_guide.md).
 
-Protocol được duyệt: [protocol_v0.2.md](../../protocol_v0.2.md), SHA-256 lúc tạo phiếu `649c13b854a110400641f1bd181b59304483c4e92b2806e1c8054c84e682456b`.
+Protocol được duyệt: [protocol_v0.2.md](../../protocol_v0.2.md), SHA-256 lúc tạo phiếu `fb022c7df6aacc7fcb34638753ce20cf9679b837da9d375c1bbaa1e603ff6dc1`.
 
 ## A. Các luật cần duyệt
 
@@ -20,6 +20,7 @@ Protocol được duyệt: [protocol_v0.2.md](../../protocol_v0.2.md), SHA-256 l
 | P10 | Độ mịn của P01: 3 obligation hành vi (n!, ValueError, TypeError) thay cho 7 lớp A1–A7. ([xem](../../GroundTruth/Pilot/P01.md)) | [Đồng ý / Không đồng ý] | |
 | P11 | Cách đọc độ phủ của P02 theo 17 feature (chốt mà không chấm thử pilot). ([xem](../../GroundTruth/Pilot/P02.md)) | [Đồng ý / Không đồng ý] | |
 | P12 | Không cho hai người chấm thử pilot trước freeze; ca chưa rõ khi chấm Main được phân xử và ghi log (quyết định 2026-12-09). ([xem](../../protocol_v0.2.md#amendment-2026-12-09-models-and-main-run-procedure)) | [Đồng ý / Không đồng ý] | |
+| P13 | Ground truth được các tác giả review trong buổi họp nhóm; mỗi phiếu ghi bản nháp tự chia và việc dùng AI. ([xem](../../protocol_v0.2.md#amendment-2026-12-09-models-and-main-run-procedure)) | [Đồng ý / Không đồng ý] | |
 
 ## B. Bất đồng và cách xử lý
 

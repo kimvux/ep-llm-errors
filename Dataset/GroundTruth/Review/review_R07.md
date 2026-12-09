@@ -1,14 +1,22 @@
 # Phiếu review ground truth: R07 — Strict IPv4 network
 
-Cách điền: xem [Freeze/README.md](../../Freeze/README.md). Thay mọi ô `[...]`. Mục nào "Không đồng ý" thì ghi lý do ở cột Ghi chú; sau khi nhóm thảo luận, ghi cách xử lý ở mục C.
+Cách điền: xem [Freeze/review_guide.md](../../Freeze/review_guide.md). Thay mọi ô `[...]`. Mục nào "Không đồng ý" thì ghi lý do ở cột Ghi chú; sau khi nhóm thảo luận, ghi cách xử lý ở mục C.
 
 ## Thông tin
 
 - Requirement: R07
-- Reviewer: [mã reviewer, ví dụ M3]
-- Không tham gia soạn ground truth này: [Có / Không]
+- Hình thức: [họp nhóm / cá nhân]
+- Người review: [mã những người tham gia, ví dụ M1, M2, M3]
+- Người soạn ground truth bài này có tham gia review: [Có / Không]
+- Dùng AI: [Không / Có: dùng để làm gì, ví dụ dịch câu hỏi]
 - Ngày review: [YYYY-MM-DD]
 - Kết luận: [REVIEWED_BY_HUMAN / CẦN SỬA]
+
+## Bản nháp tự chia
+
+Ghi các partition nhóm tự chia từ contract **trước khi** xem bảng chuẩn, mỗi dòng một partition (điều kiện và hành vi). Không chép từ bảng chuẩn hay từ AI.
+
+[điền ở đây]
 
 ## Tài liệu đã xem
 
