@@ -12,9 +12,9 @@ P01-Q-T0,P01,trial,qwen3.5:4b,2026-12-07,0.2,,,,,,,,,,,,,,,,trial only; not scor
 P01-S-F,P01,formatcheck,,,0.2,,,,,,,,,,,,,,,,,Result/FormatCheck/sonnet/P01_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
 P02-S-F,P02,formatcheck,,,0.2,,,,,,,,,,,,,,,,,Result/FormatCheck/sonnet/P02_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
 P03-S-F,P03,formatcheck,,,0.2,,,,,,,,,,,,,,,,,Result/FormatCheck/sonnet/P03_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-P01-Q-F,P01,formatcheck,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-P02-Q-F,P02,formatcheck,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-P03-Q-F,P03,formatcheck,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+P01-Q-F,P01,formatcheck,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/FormatCheck/qwen/P01_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T09:14:46+07:00,2026-12-09T09:15:32+07:00,1,ok,M1
+P02-Q-F,P02,formatcheck,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/FormatCheck/qwen/P02_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T09:15:32+07:00,2026-12-09T09:17:04+07:00,1,ok,M1
+P03-Q-F,P03,formatcheck,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/FormatCheck/qwen/P03_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T09:17:04+07:00,2026-12-09T09:18:32+07:00,1,ok,M1
 R01-S-1,R01,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R01_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
 R01-S-2,R01,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R01_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
 R01-S-3,R01,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R01_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
