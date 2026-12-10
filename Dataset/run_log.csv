@@ -15,21 +15,21 @@ P03-S-F,P03,formatcheck,,,0.2,,,,,,,,,,,,,,,,,Result/FormatCheck/sonnet/P03_Run0
 P01-Q-F,P01,formatcheck,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/FormatCheck/qwen/P01_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T09:14:46+07:00,2026-12-09T09:15:32+07:00,1,ok,M1
 P02-Q-F,P02,formatcheck,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/FormatCheck/qwen/P02_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T09:15:32+07:00,2026-12-09T09:17:04+07:00,1,ok,M1
 P03-Q-F,P03,formatcheck,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/FormatCheck/qwen/P03_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T09:17:04+07:00,2026-12-09T09:18:32+07:00,1,ok,M1
-R01-S-1,R01,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R01_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R01-S-2,R01,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R01_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R01-S-3,R01,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R01_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R02-S-1,R02,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R02_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R02-S-2,R02,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R02_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R02-S-3,R02,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R02_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R03-S-1,R03,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R03_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R03-S-2,R03,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R03_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R03-S-3,R03,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R03_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R04-S-1,R04,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R04_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R04-S-2,R04,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R04_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R04-S-3,R04,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R04_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R05-S-1,R05,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R05_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R05-S-2,R05,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R05_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R05-S-3,R05,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R05_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
+R01-S-1,R01,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R01_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,incognito chat,2026-12-10 16:06,2026-12-10 16:08,1,ok,M2
+R01-S-2,R01,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R01_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:17,2026-12-10 16:18,1,ok,M2
+R01-S-3,R01,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R01_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:20,2026-12-10 16:21,1,ok,M2
+R02-S-1,R02,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R02_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:25,2026-12-10 16:25,1,ok,M2
+R02-S-2,R02,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R02_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:27,2026-12-10 16:27,1,ok,M2
+R02-S-3,R02,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R02_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:29,2026-12-10 16:29,1,ok,M2
+R03-S-1,R03,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R03_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:31,2026-12-10 16:31,1,ok,M2
+R03-S-2,R03,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R03_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:33,2026-12-10 16:33,1,ok,M2
+R03-S-3,R03,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R03_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:35,2026-12-10 16:36,1,ok,M2
+R04-S-1,R04,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R04_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:38,2026-12-10 16:39,1,ok,M2
+R04-S-2,R04,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R04_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:40,2026-12-10 16:41,1,ok,M2
+R04-S-3,R04,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R04_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:42,2026-12-10 16:43,1,ok,M2
+R05-S-1,R05,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R05_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:44,2026-12-10 16:44,1,ok,M2
+R05-S-2,R05,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R05_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:45,2026-12-10 16:46,1,ok,M2
+R05-S-3,R05,main,Claude Sonnet 5.5,2026-12-10,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R05_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,off,off,off,2026-12-10 16:47,2026-12-10 16:47,1,ok,M2
 R06-S-1,R06,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R06_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
 R06-S-2,R06,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R06_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
 R06-S-3,R06,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R06_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
