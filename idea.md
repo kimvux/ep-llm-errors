@@ -52,5 +52,5 @@ Câu hỏi nghiên cứu:
   1. Nhóm đọc [AI review](Dataset/Reports/ai_prereview/README.md) của 18 bài, ghi quyết định cho 9 điểm nó nêu ra ([decisions.md](Dataset/Reports/ai_prereview/decisions.md)), duyệt và ký phiếu protocol, rồi freeze (các bước ở [Dataset/Freeze](Dataset/Freeze/README.md)). Tác giả không review riêng từng bài; cả 18 bài đã qua bước kiểm bằng code ngày 2026-12-09.
   2. Chạy format check Sonnet P01–P03 (qwen đã xong; bộ công cụ chạy và hướng dẫn ở [Dataset/Runner](Dataset/Runner/README.md)).
   3. Chạy 90 run Main (45 run cho mỗi model), chỉ sau khi có tag freeze.
-  4. Hai người chấm độc lập rồi đối chiếu.
+  4. Hai người chấm độc lập trên bản đã che tên model rồi phân xử ([hướng dẫn chấm](Dataset/Evaluation/annotation_guide.md), script `Dataset/Evaluation/blind.py`).
   5. Viết Results, Discussion và Conclusion.
