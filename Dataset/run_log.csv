@@ -45,21 +45,21 @@ R09-S-3,R09,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R09_Run03.md,"claude.a
 R10-S-1,R10,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R10_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
 R10-S-2,R10,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R10_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
 R10-S-3,R10,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R10_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R11-S-1,R11,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R11_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R11-S-2,R11,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R11_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R11-S-3,R11,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R11_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R12-S-1,R12,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R12_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R12-S-2,R12,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R12_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R12-S-3,R12,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R12_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R13-S-1,R13,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R13_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R13-S-2,R13,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R13_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R13-S-3,R13,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R13_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R14-S-1,R14,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R14_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R14-S-2,R14,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R14_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R14-S-3,R14,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R14_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R15-S-1,R15,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R15_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R15-S-2,R15,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R15_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
-R15-S-3,R15,main,,,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R15_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,,,,,,1,,
+R11-S-1,R11,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R11_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 16:42,2026-12-11 16:48,1,ok,M4
+R11-S-2,R11,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R11_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 16:59,2026-12-11 17:03,1,ok,M4
+R11-S-3,R11,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R11_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:08,2026-12-11 17:11,1,ok,M4
+R12-S-1,R12,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R12_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:14,2026-12-11 17:16,1,ok,M4
+R12-S-2,R12,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R12_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:20,2026-12-11 17:22,1,ok,M4
+R12-S-3,R12,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R12_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:24,2026-12-11 17:25,1,ok,M4
+R13-S-1,R13,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R13_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:28,2026-12-11 17:30,1,ok,M4
+R13-S-2,R13,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R13_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:32,2026-12-11 17:33,1,ok,M4
+R13-S-3,R13,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R13_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:35,2026-12-11 17:36,1,ok,M4
+R14-S-1,R14,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R14_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:39,2026-12-11 17:40,1,ok,M4
+R14-S-2,R14,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R14_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:42,2026-12-11 17:43,1,ok,M4
+R14-S-3,R14,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R14_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:44,2026-12-11 17:46,1,ok,M4
+R15-S-1,R15,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R15_Run01.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:48,2026-12-11 17:49,1,ok,M4
+R15-S-2,R15,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R15_Run02.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:52,2026-12-11 17:53,1,ok,M4
+R15-S-3,R15,main,Sonnet 5.5,2026-12-11,0.2,,,,,,,,,,,,,,,,,Result/Main/sonnet/R15_Run03.md,"claude.ai (web, Free plan)",not shown by the interface,on,off,incognito chat,2026-12-11 17:54,2026-12-11 17:56,1,ok,M4
 R01-Q-1,R01,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R01_Run01.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T18:56:03+07:00,2026-12-09T18:56:39+07:00,1,ok,M1
 R01-Q-2,R01,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R01_Run02.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T18:56:39+07:00,2026-12-09T18:57:12+07:00,1,ok,M1
 R01-Q-3,R01,main,qwen3.5:4b,2026-12-09,0.2,,,,,,,,,,,,,,,,,Result/Main/qwen/R01_Run03.md,"Ollama API 0.40.21 (local), script Runner/run_qwen.py","d8b0f5e9760c, Q4_K_M",off,n/a,n/a,2026-12-09T18:57:12+07:00,2026-12-09T18:57:44+07:00,1,ok,M1
