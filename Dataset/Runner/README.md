@@ -18,7 +18,7 @@ Các file Sonnet đã được tạo sẵn, có đủ prompt và contract. Mỗi
 **Trước mỗi buổi:**
 
 1. `git pull` để có file mới nhất. Trước run Main đầu tiên, kiểm tra đã có tag freeze: `git tag -l "gt-freeze-*"`.
-2. Trong Settings của claude.ai: tắt web search, tắt extended thinking, tắt memory (hoặc dùng chat ẩn danh). Để trống preferences cá nhân, style để mặc định.
+2. Trong Settings của claude.ai: tắt web search, tắt memory (hoặc dùng chat ẩn danh). Để trống preferences cá nhân, style để mặc định. Thinking của Sonnet 5.5 không tắt được: để mặc định và ghi `Thinking: on` (kèm mức effort nếu thấy).
 
 **Mỗi run:**
 

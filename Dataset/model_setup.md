@@ -77,7 +77,7 @@ Thông tin đọc từ `ollama show`, `ollama list` và `/api/tags` ngày 2026-1
 
 1. Trước mỗi buổi, kiểm tra trong Settings của claude.ai:
    - web search tắt;
-   - extended thinking tắt (đồng bộ với qwen);
+   - thinking: claude.ai **không cho tắt** thinking với Sonnet 5.5 (xác nhận 2026-12-12). Để mặc định, ghi `Thinking: on` và mức effort nếu giao diện hiển thị;
    - memory tắt, hoặc dùng chat ẩn danh nếu có;
    - phần preferences cá nhân để trống, style để mặc định.
 2. Mỗi run là một cuộc chat mới, không đặt trong Project. Chọn Sonnet 5.5 trong ô chọn model trước khi gửi.
@@ -100,7 +100,7 @@ Chạy bằng script [Runner/run_qwen.py](Runner/run_qwen.py); các bước nằ
 ## Còn chờ quyết định
 
 - [x] Chốt số model: 2, là Claude Sonnet 5.5 (claude.ai Free) và `qwen3.5:4b` (2026-12-09).
-- [x] Chốt chế độ thinking: tắt cho cả hai model (2026-12-09).
+- [x] Chốt chế độ thinking (2026-12-09): tắt cho cả hai model. Sửa 2026-12-12: chỉ qwen tắt được; Sonnet 5.5 trên claude.ai luôn bật thinking, nên mọi run Sonnet chạy với thinking bật. Bài báo phải nêu điều kiện khác nhau này.
 - [ ] Format check Sonnet 5.5 trên P01–P03 (`P01-S-F` … `P03-S-F`), file đã tạo sẵn trong `Result/FormatCheck/sonnet/`.
 - [ ] Format check qwen bằng script trên P01–P03 (`P01-Q-F` … `P03-Q-F`). Lần thử `P01-Q-T0` (`Result/Pilot/test_ollama.md`) dùng ứng dụng và bật thinking, không tính.
 - [ ] Khi viết về pilot trong bài báo, ghi "ChatGPT (web), model không được hiển thị", không ghi GPT-6. Các file run pilot giữ nguyên vì đã có hash trong MANIFEST.
